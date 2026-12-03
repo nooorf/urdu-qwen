@@ -54,6 +54,9 @@ Each step's command, in order. Steps marked GPU run on Kaggle or Colab.
 
 # Step 2: English replay buffer from FineWeb sample-10BT (100 / 5 / 5 MB train / val / test, revision pinned)
 .venv/bin/python prep/english_replay.py    # streams about 110 MB; writes data/english/ and results/english_replay.json
+
+# Step 3: CPT token streams (Qwen ids, uint32): u50/u75/u100 at 30M tokens each + held-out val/test, Urdu and English
+.venv/bin/python prep/build_cpt_data.py    # needs Steps 1-2; writes data/cpt/ and results/cpt_data.json
 ```
 
 ## Credits
