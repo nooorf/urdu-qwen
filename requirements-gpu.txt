@@ -7,4 +7,5 @@ datasets==5.2.0
 accelerate==1.16.0
 huggingface-hub==2.5.0
 numpy==2.5.5
+pyarrow==26.0.1
 regex==2026.12.2

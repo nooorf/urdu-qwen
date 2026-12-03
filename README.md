@@ -51,6 +51,9 @@ Each step's command, in order. Steps marked GPU run on Kaggle or Colab.
 ```bash
 # Step 1: check the A1 corpus (integrity, leftover markup and noise, duplicates and leaks, Qwen tokenizer coverage)
 .venv/bin/python prep/audit_a1.py          # about 10 min on an M2; writes results/a1_audit.json
+
+# Step 2: English replay buffer from FineWeb sample-10BT (100 / 5 / 5 MB train / val / test, revision pinned)
+.venv/bin/python prep/english_replay.py    # streams about 110 MB; writes data/english/ and results/english_replay.json
 ```
 
 ## Credits
