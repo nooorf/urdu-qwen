@@ -44,6 +44,15 @@ The Urdu corpus is the cleaned corpus from Assignment 1 (1,299.86 MB, 961,176 do
 cd data/a1 && shasum -a 256 -c SHA256SUMS --ignore-missing
 ```
 
+## Pipeline
+
+Each step's command, in order. Steps marked GPU run on Kaggle or Colab.
+
+```bash
+# Step 1: check the A1 corpus (integrity, leftover markup and noise, duplicates and leaks, Qwen tokenizer coverage)
+.venv/bin/python prep/audit_a1.py          # about 10 min on an M2; writes results/a1_audit.json
+```
+
 ## Credits
 
 The Urdu corpus and `normalize.py` come from Assignment 1, joint work with Syed Abdul Ahad: <https://github.com/syed-ahad13/LLM> (MIT).
