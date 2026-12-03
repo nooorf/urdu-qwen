@@ -1,0 +1,96 @@
+"""What a run records about where it ran: versions, GPU, git commit; and a JSONL log callback."""
+
+from __future__ import annotations
+
+import json
+import math
+import platform
+import subprocess
+import time
+from pathlib import Path
+from typing import Any
+
+import torch
+from transformers import TrainerCallback
+
+
+def environment() -> dict[str, Any]:
+    import peft
+    import transformers
+    info: dict[str, Any] = {
+        "python": platform.python_version(), "torch": torch.__version__, "transformers": transformers.__version__,
+        "peft": peft.__version__, "cuda": torch.version.cuda, "platform": platform.platform(),
+    }
+    try:
+        import trl
+        info["trl"] = trl.__version__
+    except ImportError:
+        pass
+    if torch.cuda.is_available():
+        info["gpus"] = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+        info["bf16_supported"] = torch.cuda.is_bf16_supported()
+    root = Path(__file__).resolve().parents[1]
+    try:
+        info["git_commit"] = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True,
+                                            check=True).stdout.strip()
+        info["git_dirty"] = bool(subprocess.run(["git", "status", "--porcelain"], cwd=root, capture_output=True,
+                                                text=True, check=True).stdout.strip())
+    except (OSError, subprocess.CalledProcessError):
+        info["git_commit"] = None
+    return info
+
+
+def pick_precision(requested: str) -> str:
+    """auto: bf16 where the GPU supports it, else fp16 on CUDA (T4, P100), else fp32."""
+    if requested != "auto":
+        return requested
+    if torch.cuda.is_available():
+        return "bf16" if torch.cuda.is_bf16_supported() else "fp16"
+    return "fp32"
+
+
+class JsonlLogger(TrainerCallback):
+    """Appends every log entry (train loss, lr, eval losses) to a JSONL file as it happens, so the loss curves
+    survive a session that dies mid-run; also times the training steps alone (no evaluation, no saving) and
+    stops the run if the training loss is not finite."""
+
+    def __init__(self, path: Path, tokens_per_step: int) -> None:
+        self.path = Path(path)
+        self.tokens_per_step = tokens_per_step
+        self.train_seconds = 0.0
+        self.steps_timed = 0
+        self._t: float | None = None
+
+    def _sync(self) -> None:
+        if torch.cuda.is_available():
+            torch.cuda.synchronize()
+
+    def on_step_begin(self, args, state, control, **kw):  # noqa: ANN001
+        self._sync()
+        self._t = time.perf_counter()
+
+    def on_step_end(self, args, state, control, **kw):  # noqa: ANN001
+        if self._t is not None:
+            self._sync()
+            self.train_seconds += time.perf_counter() - self._t
+            self.steps_timed += 1
+            self._t = None
+
+    def on_log(self, args, state, control, logs=None, **kw):  # noqa: ANN001
+        logs = dict(logs or {})
+        if "loss" in logs and not math.isfinite(float(logs["loss"])):
+            control.should_training_stop = True
+            logs["stopped"] = "non-finite training loss"
+        for key in [k for k in logs if k.startswith("eval_") and k.endswith("_loss")]:
+            logs[key.removesuffix("_loss") + "_ppl"] = math.exp(min(50.0, logs[key]))
+        if self.steps_timed:
+            logs["train_tokens_per_second"] = round(self.steps_timed * self.tokens_per_step / self.train_seconds, 1)
+        if state.is_world_process_zero:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with open(self.path, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"step": state.global_step, "epoch": state.epoch, "time": time.time(), **logs}) + "\n")
+
+
+def write_json(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8")

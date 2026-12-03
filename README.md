@@ -57,6 +57,10 @@ Each step's command, in order. Steps marked GPU run on Kaggle or Colab.
 
 # Step 3: CPT token streams (Qwen ids, uint32): u50/u75/u100 at 30M tokens each + held-out val/test, Urdu and English
 .venv/bin/python prep/build_cpt_data.py    # needs Steps 1-2; writes data/cpt/ and results/cpt_data.json
+
+# Step 4 (GPU): CPT trainer; first a throughput benchmark, then one run per mix. Kaggle cells: docs/kaggle.md
+python train/cpt.py --mix u75 --max-steps 20 --run-name bench     # throughput, memory, step-0 val losses
+accelerate launch --num_processes 2 train/cpt.py --mix u75 --merge # full run on 2 GPUs -> runs/cpt-u75/
 ```
 
 ## Credits
