@@ -1,0 +1,10 @@
+# Kaggle / Colab GPU runs. torch is the platform's preinstalled CUDA build, so it is not pinned here;
+# each run records the torch and CUDA versions it used in its config.json.
+transformers==5.25.1
+peft==0.22.0
+trl==1.19.0
+datasets==5.2.0
+accelerate==1.16.0
+huggingface-hub==2.5.0
+numpy==2.5.5
+regex==2026.12.2

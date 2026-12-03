@@ -1,0 +1,49 @@
+# Bilingual Urdu–English Qwen2.5-0.5B
+
+Semester project, CS 417 (NUST SEECS). We adapt [Qwen/Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B) into a bilingual Urdu–English chat model in two stages:
+1. **Continual pre-training (CPT):** next-token training with LoRA on our Assignment 1 Urdu corpus, mixed with an English replay buffer from FineWeb.
+2. **Supervised fine-tuning (SFT):** ChatML instruction tuning on open Urdu and English instruction data.
+
+We compare the result with the base model and with Qwen2.5-0.5B-Instruct, using Urdu perplexity and LLM-as-a-judge scores on 60+ bilingual prompts. The ablations ask two questions: how the Urdu share of CPT data trades Urdu against English, and whether CPT followed by SFT beats SFT alone.
+
+- The brief is in [docs/project_brief.md](docs/project_brief.md).
+- The plan and the step list are in [docs/plan.md](docs/plan.md).
+- Each decision and its evidence is in [docs/decisions.md](docs/decisions.md).
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `normalize.py` | Urdu normalization, reused from Assignment 1. Applied to the Urdu SFT data and the eval prompts so that they match the CPT corpus |
+| `prep/` | corpus intake and audit, English replay buffer, CPT mixes, SFT data |
+| `train/` | CPT and SFT trainers (transformers, peft, trl) |
+| `eval/` | perplexity, generation, LLM-as-a-judge, language consistency; the eval prompts |
+| `demo/` | Gradio bilingual chat |
+| `report/` | technical report (4–6 pages) |
+| `docs/` | brief, plan, decisions, the Assignment 1 data card and source licences |
+| `tests/` | `pytest -q` |
+| `data/`, `runs/`, `results/` | data and checkpoints (gitignored); `results/` holds the JSON every reported number comes from |
+
+## Setup
+
+Python 3.12 with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv venv --python 3.12
+uv pip install -r requirements.txt
+.venv/bin/python -m pytest -q
+```
+
+On a Kaggle or Colab GPU, keep the preinstalled torch and run `pip install -r requirements-gpu.txt`.
+
+## Data
+
+The Urdu corpus is the cleaned corpus from Assignment 1 (1,299.86 MB, 961,176 documents; [data card](docs/a1_data_card.md)). It is not in this repository. One source, Makhzan, may not be republished, so the files are shared privately. Put `train.txt`, `val.txt`, `test.txt`, `manifest.json` and `SHA256SUMS` in `data/a1/`, then check them:
+
+```bash
+cd data/a1 && shasum -a 256 -c SHA256SUMS --ignore-missing
+```
+
+## Credits
+
+The Urdu corpus and `normalize.py` come from Assignment 1, joint work with Syed Abdul Ahad: <https://github.com/syed-ahad13/LLM> (MIT).

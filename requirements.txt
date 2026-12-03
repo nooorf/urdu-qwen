@@ -1,0 +1,13 @@
+# Laptop: data preparation, tests, smoke tests of the trainers, demo. Versions pinned (CLAUDE.md, rule 5).
+torch==2.15.0
+transformers==5.25.1
+peft==0.22.0
+trl==1.19.0
+datasets==5.2.0
+accelerate==1.16.0
+huggingface-hub==2.5.0
+numpy==2.5.5
+regex==2026.12.2
+matplotlib==3.11.2
+gradio==6.33.0
+pytest==9.2.0

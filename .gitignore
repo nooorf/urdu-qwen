@@ -1,0 +1,40 @@
+# Corpus, derived data, training runs and weights never go in git (CLAUDE.md, rule 1).
+/data/
+/runs/
+/logs/
+/checkpoints/
+*.bin
+*.safetensors
+*.pt
+*.gguf
+
+# Secrets: API keys for the judge, Hugging Face tokens
+.env
+*.local
+
+# Python
+/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# LaTeX build files
+report/**/*.aux
+report/**/*.bbl
+report/**/*.bcf
+report/**/*.blg
+report/**/*.fdb_latexmk
+report/**/*.fls
+report/**/*.log
+report/**/*.out
+report/**/*.run.xml
+report/**/*.synctex.gz
+report/**/*.xdv
+
+# Gradio
+.gradio/
+flagged/
+
+# OS
+.DS_Store
