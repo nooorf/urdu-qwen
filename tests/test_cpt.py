@@ -70,6 +70,7 @@ def test_packed_blocks(tmp_path: Path) -> None:
 def test_grad_accumulation() -> None:
     assert grad_accumulation(65_536, 8, 1024, 1) == 8
     assert grad_accumulation(65_536, 8, 1024, 2) == 4
+    assert grad_accumulation(65_536, 4, 1024, 2) == 8 and grad_accumulation(65_536, 2, 1024, 2) == 16
     with pytest.raises(SystemExit):
         grad_accumulation(65_536, 6, 1024, 1)
 

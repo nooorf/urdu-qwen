@@ -101,8 +101,9 @@ def test_batch_arithmetic() -> None:
     assert grad_accumulation(64, 8, 1) == 8 and grad_accumulation(64, 8, 2) == 4
     with pytest.raises(SystemExit):
         grad_accumulation(64, 6, 1)
-    # The real SFT set: 612 steps per epoch on one GPU or two (4,889 micro-batches of 8, the last one short).
+    # The real SFT set: 612 steps per epoch whatever the GPUs and micro-batch (the global batch of 64 is fixed).
     assert steps_per_epoch(39_106, 8, 1, 8) == 612 and steps_per_epoch(39_106, 8, 2, 4) == 612
+    assert steps_per_epoch(39_106, 4, 1, 16) == 612 and steps_per_epoch(39_106, 4, 2, 8) == 612
     assert steps_per_epoch(20, 4, 1, 2) == 3                       # 5 micro-batches: the last step has one
     assert steps_per_epoch(21, 4, 1, 2) == 3                       # 6 micro-batches, the last with one example
 

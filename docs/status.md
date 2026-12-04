@@ -2,20 +2,22 @@
 
 Last updated 2026-12-04 (end of day). The plan is in [plan.md](plan.md), and the reasons behind each choice are in [decisions.md](decisions.md).
 
-## Resume here (session 2026-12-04, Kaggle automation)
+## Resume here (session 2026-12-04, Kaggle session1 fixes)
 
 **Done in this session:**
-- Step 9 committed (`6d7644f`).
-- **Claude now launches the Kaggle runs itself** (user decision 2026-12-04). It has standing permission for the runs in plan.md, and asks first only for runs outside the plan or over the week's 30 GPU hours. CLAUDE.md is updated; how it works is in decisions.md, "Kaggle runs launched by Claude", and `kaggle_runs/`.
-- Private datasets uploaded and ready: `urdu-qwen-cpt`, `urdu-qwen-sft`, and `urdu-qwen-code` (commit `6d7644f`).
-- **Job `session1` launched** on GPU T4 x2: the Step 4 CPT and SFT benchmarks, perplexity and replies for base and Instruct, and the 2-prompt judge smoke test. Check it with `.venv/bin/python kaggle_runs/push.py status session1`.
+- **session1 finished and was fetched** (`logs/kaggle/session1/`). Evaluation and the judge smoke test worked; all four benchmarks failed. The causes and fixes are in decisions.md, "Kaggle session1":
+  - CPT ran out of memory at micro-batch 8, so the default is now 4;
+  - SFTTrainer refuses DataParallel, so the 1-GPU benchmarks run with `CUDA_VISIBLE_DEVICES=0`;
+  - a T4 claims bf16 support, so bf16 is now used only at compute capability 8.0 and up (fp16 training and fp32 evaluation on a T4).
+- session1's bf16 perplexity and replies are moved to `logs/kaggle/session1/results-bf16/` and not used.
+- The new job `session2` is in `kaggle_runs/jobs.py`: the benchmarks again (plus micro-batch 2 on 2 GPUs) and fp32 perplexity and replies for base and Instruct. It should take about 1.5 GPU hours.
 
-**Check first:** `git status`. If `kaggle_runs/`, `tests/test_kaggle_runs.py`, CLAUDE.md and the docs are uncommitted, commit them with the message in `.git/COMMIT_KAGGLE.txt`. After any commit that changes code a job runs, upload a new code version: `push.py datasets --only code`.
+**Check first:** `git status`. If the fixes are uncommitted, commit them with the message in `.git/COMMIT_SESSION1_FIXES.txt`. Then upload the code (`push.py datasets --only code`) and launch session2 (`push.py launch session2`).
 
 **Next:**
-1. When session1 has finished: `push.py fetch session1`. Read `logs/kaggle/session1/steps.json` and the logs.
-2. With the benchmark numbers, fix the CPT token budget (rebuild the mixes with `--budget` if more fits) and the SFT epochs. Check the judge smoke test: reply format, how it reads Urdu, speed.
-3. Then the next jobs, added to `kaggle_runs/jobs.py`: the three Q1 CPT runs and `sft-direct`, then `cpt-sft` and the full evaluation (Step 10).
+1. When session2 has finished: `push.py fetch session2`. Read `logs/kaggle/session2/steps.json`, the benchmark `runs/bench-*/metrics.json`, and memory use.
+2. With the benchmark numbers, fix the CPT token budget (rebuild the mixes with `--budget` if more fits) and the SFT epochs.
+3. Then the next jobs: the three Q1 CPT runs and `sft-direct`, then `cpt-sft` and the full evaluation (Step 10).
 
 **Where things are outside this repo:** the A1 clone `~/Desktop/LLM/urdu-bpe/` (with the restored raw data and `data/final/`), the raw bundle `~/Desktop/LLM/urdu-bpe-share-20261012/` (the two Drive zips are still in `~/Downloads` and can be deleted), and the unzipped A1 submission `~/Desktop/urdu_bpe_456094/`. All of it is private (Makhzan): never upload or commit it.
 

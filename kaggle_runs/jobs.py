@@ -31,4 +31,27 @@ JOBS: dict[str, dict] = {
             ["cleanup", "rm -rf $RUNS/*/final $RUNS/*/merged $RUNS/*/checkpoint-*"],
         ],
     },
+    # Session 2: session1's benchmarks again after its failures (docs/decisions.md, "Kaggle session1"): micro-batch
+    # 4 (8 ran out of memory), one visible GPU for the 1-GPU runs (else the Trainer wraps the model in DataParallel,
+    # which SFTTrainer refuses), fp16 on the T4 (no real bf16); micro-batch 2 as the fallback if 4 still does not
+    # fit. Then base and Instruct perplexity and replies again in fp32 (session1's ran in emulated bf16).
+    "session2": {
+        "datasets": ["cpt", "sft", "code"],
+        "steps": [
+            ["cpt-bench-1gpu", "CUDA_VISIBLE_DEVICES=0 python train/cpt.py --data-dir $DATA --mix u75 --max-steps 20 "
+                               "--eval-every 1000 --run-name bench-1gpu --out-dir $RUNS"],
+            ["cpt-bench-2gpu", "accelerate launch --num_processes 2 train/cpt.py --data-dir $DATA --mix u75 "
+                               "--max-steps 20 --eval-every 1000 --run-name bench-2gpu --out-dir $RUNS"],
+            ["cpt-bench-2gpu-mb2", "accelerate launch --num_processes 2 train/cpt.py --data-dir $DATA --mix u75 "
+                                   "--micro-batch 2 --max-steps 20 --eval-every 1000 --run-name bench-2gpu-mb2 "
+                                   "--out-dir $RUNS"],
+            ["sft-bench-1gpu", "CUDA_VISIBLE_DEVICES=0 python train/sft.py --data-dir $SFT --max-steps 20 "
+                               "--eval-every 1000 --run-name bench-sft-1gpu --out-dir $RUNS"],
+            ["sft-bench-2gpu", "accelerate launch --num_processes 2 train/sft.py --data-dir $SFT --max-steps 20 "
+                               "--eval-every 1000 --run-name bench-sft-2gpu --out-dir $RUNS"],
+            ["ppl-hub", "python eval/perplexity.py --data-dir $DATA --out-dir $OUT/ppl --models base instruct"],
+            ["generate-hub", "python eval/generate.py --out-dir $OUT/generations --models base instruct"],
+            ["cleanup", "rm -rf $RUNS/*/final $RUNS/*/merged $RUNS/*/checkpoint-*"],
+        ],
+    },
 }

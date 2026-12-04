@@ -54,9 +54,12 @@ def resolve(spec: str, runs_dir: Path) -> ModelSpec:
 
 
 def pick_dtype(cpu: bool = False) -> Any:
+    """bf16 only on GPUs with native bf16; fp32 elsewhere (a T4 emulates bf16, slowly, and fp16 risks overflow in
+    Qwen2.5's activations). The dtype goes into every results file (run_info)."""
     import torch
-    if not cpu and torch.cuda.is_available():
-        return torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float32
+    from train.runinfo import native_bf16
+    if not cpu and native_bf16():
+        return torch.bfloat16
     return torch.float32
 
 

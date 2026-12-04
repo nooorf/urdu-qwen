@@ -69,7 +69,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     o = p.add_argument_group("optimization")
     o.add_argument("--seq-len", type=int, default=1024)
     o.add_argument("--global-batch-tokens", type=int, default=65_536, help="tokens per optimizer step, all GPUs")
-    o.add_argument("--micro-batch", type=int, default=8, help="sequences per GPU per forward pass")
+    o.add_argument("--micro-batch", type=int, default=4,
+                   help="sequences per GPU per forward pass (8 runs out of memory on a 16 GB T4: the 152k-word logits)")
     o.add_argument("--lr", type=float, help="default 2e-4 (lora) or 2e-5 (full)")
     o.add_argument("--warmup-frac", type=float, default=0.03)
     o.add_argument("--weight-decay", type=float, default=0.0)

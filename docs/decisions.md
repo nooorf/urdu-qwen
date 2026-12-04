@@ -185,6 +185,25 @@ Each entry: the decision, the evidence or reason, and its status. The newest ent
   - Weights stay on Kaggle. `fetch` copies `results/` into the repo, each run's `config.json`, `log.jsonl` and `metrics.json` into `runs/`, and the logs into `logs/kaggle/<job>/`.
 - **The folder is `kaggle_runs/`, not `kaggle/`:** a `kaggle/` folder on the path would shadow the `kaggle` package.
 
+## Kaggle session1: what failed and the fixes (2026-12-04)
+
+session1 ran for 66 minutes on T4 x2. Evaluation and the judge smoke test worked. All four benchmarks failed. Logs: `logs/kaggle/session1/`.
+
+- **CPT ran out of memory at micro-batch 8.** The logits are 1,024 positions x 151,936 words per sequence, so at micro-batch 8 one fp32 copy is 4.64 GiB. PyTorch had 9.17 GiB allocated when it asked for the next copy, on a 14.56 GiB card. The 1-GPU run was worse: with both GPUs visible, the Trainer used DataParallel, which gathered 16 sequences of logits (9.27 GiB) on GPU 0.
+  - Fix: micro-batch 4 by default in both trainers. That halves the logits, for a peak of about 9 GiB. The global batch is fixed in tokens (CPT) or conversations (SFT), so gradient accumulation doubles and training is unchanged: still 612 SFT steps per epoch.
+  - `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` is set in the runner, against fragmentation (2.42 GiB was reserved but unused).
+  - session2 also benchmarks micro-batch 2 on two GPUs, as the fallback.
+- **SFT on one GPU: SFTTrainer refuses `nn.DataParallel`.** A plain `python` process saw both GPUs. Fix: the 1-GPU benchmarks run with `CUDA_VISIBLE_DEVICES=0`. Real runs use `accelerate launch` (DDP).
+- **SFT on two GPUs: "bf16 gemm not supported".** `torch.cuda.is_bf16_supported()` says True on a T4 (compute capability 7.5), where bf16 is only emulated, so the trainers picked bf16 and cuBLAS refused it.
+  - Fix: `train/runinfo.native_bf16()` is True only when every GPU has compute capability 8.0 or higher.
+  - Training on a T4 is now fp16 autocast over fp32 weights, with the loss scaler. The trainers stop if the loss is not finite.
+  - Evaluation (`eval/models.pick_dtype`) is now fp32 on a T4. fp16 risks overflow in Qwen2.5's activations, and fp32 is cheap at 0.5B.
+  - Tests: `tests/test_runinfo.py` fakes T4, P100, A100 and mixed GPUs.
+- **The same bug made session1's perplexity and replies run in emulated bf16.** They are moved to `logs/kaggle/session1/results-bf16/` and not used. Every reported number will come from the fp32 rerun in session2.
+  - For reference, perplexity in bf16 was: base Urdu 13.21 and English 20.80; Instruct Urdu 14.20 and English 22.17.
+  - Perplexity took 37.6 minutes and generation 18.7 minutes.
+- **The judge smoke test worked:** Gemma 4 12B in 4-bit, 4 of 4 replies parsed in 49 s, with sensible rationales.
+
 ## Corpus rebuild, Step 1 audit and Step 3 run (2026-12-04)
 
 - **Corpus rebuilt from A1's raw bundle** (the final Drive folder is not shared with us). The bundle passed its `SHA256SUMS` and, once restored into the A1 clone, `EXPECTED_SHA256`. A1's pipeline (extract, normalize and language filter, dedup, budget, split) ran in 56 minutes on the laptop. **`train.txt` sha256 is `aec4bbb7…5203c6`, the value in A1's `tokenizer/train_log.json`**, so the corpus is byte for byte A1's. Totals match A1's data card: train 941,950 docs / 1,273.55 MB, val 9,613 / 13.43, test 9,613 / 12.87.

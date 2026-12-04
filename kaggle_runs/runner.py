@@ -92,7 +92,8 @@ def main() -> None:
 
     env = dict(os.environ)
     env.update({"DATA": str(data), "SFT": str(sft), "RUNS": str(WORK / "runs"), "OUT": str(WORK / "results"),
-                "HF_HOME": str(roomiest_cache()), "PYTHONUNBUFFERED": "1", "TOKENIZERS_PARALLELISM": "false"})
+                "HF_HOME": str(roomiest_cache()), "PYTHONUNBUFFERED": "1", "TOKENIZERS_PARALLELISM": "false",
+                "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"})
     sh("nvidia-smi; df -h; python --version; cat VERSION; find /kaggle/input -maxdepth 3 | head -50",
        WORK / "environment.txt", env, repo)
     rc = sh("pip install -q -r requirements-gpu.txt && pip list 2>/dev/null | grep -iE "

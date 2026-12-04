@@ -28,7 +28,7 @@ def environment() -> dict[str, Any]:
         pass
     if torch.cuda.is_available():
         info["gpus"] = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
-        info["bf16_supported"] = torch.cuda.is_bf16_supported()
+        info["bf16_native"] = native_bf16()
     root = Path(__file__).resolve().parents[1]
     try:
         info["git_commit"] = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True,
@@ -40,12 +40,21 @@ def environment() -> dict[str, Any]:
     return info
 
 
+def native_bf16() -> bool:
+    """True only on GPUs with bf16 in hardware (compute capability 8.0+: A100, L4, RTX 30xx and later).
+    torch.cuda.is_bf16_supported() also says True on a T4 (7.5), where bf16 is emulated: slow for evaluation and
+    refused by cuBLAS in training ("bf16 gemm not supported"), as Kaggle session1 showed."""
+    if not torch.cuda.is_available():
+        return False
+    return all(torch.cuda.get_device_capability(i)[0] >= 8 for i in range(torch.cuda.device_count()))
+
+
 def pick_precision(requested: str) -> str:
-    """auto: bf16 where the GPU supports it, else fp16 on CUDA (T4, P100), else fp32."""
+    """auto: bf16 on GPUs with native bf16, else fp16 on CUDA (T4, P100: autocast over fp32 weights), else fp32."""
     if requested != "auto":
         return requested
     if torch.cuda.is_available():
-        return "bf16" if torch.cuda.is_bf16_supported() else "fp16"
+        return "bf16" if native_bf16() else "fp16"
     return "fp32"
 
 

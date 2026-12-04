@@ -76,7 +76,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     o = p.add_argument_group("optimization")
     o.add_argument("--epochs", type=float, default=2.0)
     o.add_argument("--global-batch", type=int, default=64, help="conversations per optimizer step, all GPUs")
-    o.add_argument("--micro-batch", type=int, default=8, help="conversations per GPU per forward pass")
+    o.add_argument("--micro-batch", type=int, default=4,
+                   help="conversations per GPU per forward pass (8 risks running out of memory on a T4)")
     o.add_argument("--lr", type=float, help="default 2e-4 (lora) or 2e-5 (full)")
     o.add_argument("--warmup-frac", type=float, default=0.03)
     o.add_argument("--weight-decay", type=float, default=0.0)
