@@ -2,14 +2,15 @@
 
 Texts are compared as words: normalize() (so Urdu letter variants and digits agree), casefold, then
 runs of letters, marks and digits (regex \\w+). A training text is contaminated if it shares any
-word n-gram with the index, or, for indexed texts shorter than n words, if it is word-for-word one
-of them.
+word n-gram with the index, or if it is word for word one of the indexed short texts (those under
+n words that were added with exact_short=True).
 
-Two uses (docs/decisions.md, Step 6):
-- eval prompts: n = 8 and every n-gram kept. Eval prompts are short, and one shared 8-gram is
-  enough to call an SFT example a copy;
-- held-out corpora (A1 val/test, FineWeb val/test): n = 13, the usual window for long documents,
-  and only n-grams whose hash is 0 mod `keep_mod` are kept and looked up, to bound memory. The same
+n = 13 for both uses (docs/decisions.md, Steps 6 and 8). Urdu news has stock phrases of 8 words
+("... told the BBC that", "won the toss and chose to bat first"), so 8-grams matched hundreds of
+unrelated articles; no eval 13-gram matched more than two SFT records, and those were real copies.
+- eval prompts: every n-gram kept; short questions (inputs) also match word for word;
+- held-out corpora (A1 val/test, FineWeb val/test): only n-grams whose hash is 0 mod `keep_mod`
+  are kept and looked up, to bound memory. The same
   rule applies on both sides: a shared passage of n + 15 words has 16 n-grams, and all of them are
   skipped with probability (1 - 1/keep_mod)^16, 1% for keep_mod = 4. Copied documents, the real
   risk, share hundreds.
@@ -71,13 +72,15 @@ class NgramIndex:
         self.short: set[str] = set()
         self.texts = 0
 
-    def add(self, text: str) -> None:
+    def add(self, text: str, exact_short: bool = True) -> None:
+        """Index a text. A text under n words is matched word for word only if exact_short."""
         ws = words(text)
         if not ws:
             return
         self.texts += 1
         if len(ws) < self.n:
-            self.short.add(" ".join(ws))
+            if exact_short:
+                self.short.add(" ".join(ws))
         else:
             self.grams.update(ngram_hashes(ws, self.n, self.keep_mod))
 

@@ -15,8 +15,8 @@ record is kept only if it passes, in this order (rejections are counted by reaso
    language opposite to the quoted source text). A reply counts as Urdu if at least --urdu-min of its
    letters are Arabic-script, and as English if at most --english-max are;
 6. not a duplicate of a kept example (same user turns, compared as words);
-7. no overlap with the eval prompts' inputs and references (any shared word 8-gram, or a short
-   eval text word for word);
+7. no overlap with the eval prompts' inputs and references (any shared word 13-gram, or a short
+   eval question word for word);
 8. no overlap with held-out text (A1 val/test, FineWeb val/test; shared word 13-grams);
 9. at most --max-tokens tokens in Qwen's chat template (default system prompt included). Nothing
    is truncated, so no reply is cut off.
@@ -186,8 +186,8 @@ def dedup_key(msgs: Sequence[dict[str, str]], msg_words: Sequence[list[str]]) ->
 
 # Decontamination indexes
 
-def eval_texts(path: Path) -> Iterator[str]:
-    """The input and reference of every item of eval/prompts.jsonl (Step 8).
+def eval_texts(path: Path) -> Iterator[tuple[str, bool]]:
+    """(text, is_input) for the input and reference of every item of eval/prompts.jsonl (Step 8).
 
     Not the instruction: a generic one ("Summarize the following article ...") shared with SFT
     examples is not contamination. QA items have no instruction: the question is the input.
@@ -199,7 +199,16 @@ def eval_texts(path: Path) -> Iterator[str]:
                 for k in EVAL_TEXT_KEYS:
                     v = item.get(k)
                     if isinstance(v, str) and v.strip():
-                        yield v
+                        yield v, k == "input"
+
+
+def eval_index(path: Path, n: int = 13) -> NgramIndex:
+    """Eval n-grams; short questions match word for word, short references do not (a one-word
+    reference such as "Urdu." would match every SFT reply that is that one word)."""
+    index = NgramIndex(n)
+    for text, is_input in eval_texts(path):
+        index.add(text, exact_short=is_input)
+    return index
 
 
 def heldout_files(a1_dir: Path, english_dir: Path) -> list[Path]:
@@ -243,7 +252,7 @@ def count_tokens(convs: Sequence[list[dict[str, str]]], tokenizer: Any) -> list[
 
 
 def select_source(source: Source, records: Iterable[Record], tokenizer: Any, f: Filters, quota: int | None,
-                  seen: set[bytes], eval_index: NgramIndex | None, heldout_index: NgramIndex | None,
+                  seen: set[bytes], eval_idx: NgramIndex | None, heldout_index: NgramIndex | None,
                   val_share: float, batch_size: int = 256) -> tuple[list[dict[str, Any]], SourceStats]:
     """Kept examples of one source, in hash order, and its counts. `seen` is shared across sources."""
     stats = SourceStats()
@@ -288,7 +297,7 @@ def select_source(source: Source, records: Iterable[Record], tokenizer: Any, f: 
             key = dedup_key(rec["messages"], msg_words)
             if key in seen or key in pending_keys:
                 reason = "duplicate"
-            elif eval_index is not None and any(eval_index.hit_words(ws) for ws in msg_words):
+            elif eval_idx is not None and any(eval_idx.hit_words(ws) for ws in msg_words):
                 reason = "eval_overlap"
             elif heldout_index is not None and any(heldout_index.hit_words(ws) for ws in msg_words):
                 reason = "heldout_overlap"
@@ -334,7 +343,7 @@ def totals(examples: Sequence[dict[str, Any]]) -> dict[str, Any]:
 
 
 def build(sources: Sequence[Source], quotas: dict[str, int | None], paths: dict[str, list[Path]], tokenizer: Any,
-          f: Filters, out_dir: Path, eval_index: NgramIndex | None, heldout_index: NgramIndex | None,
+          f: Filters, out_dir: Path, eval_idx: NgramIndex | None, heldout_index: NgramIndex | None,
           val_share: float, limit: int | None = None) -> dict[str, Any]:
     """Select every source, write train.jsonl and val.jsonl, and return the counts."""
     seen: set[bytes] = set()
@@ -345,7 +354,7 @@ def build(sources: Sequence[Source], quotas: dict[str, int | None], paths: dict[
         records: Iterable[Record] = s.load(paths[s.name])
         if limit:
             records = (r for i, r in zip(range(limit), records))
-        kept, stats = select_source(s, list(records), tokenizer, f, quotas[s.name], seen, eval_index, heldout_index, val_share)
+        kept, stats = select_source(s, list(records), tokenizer, f, quotas[s.name], seen, eval_idx, heldout_index, val_share)
         if quotas[s.name] is not None and len(kept) < quotas[s.name]:
             log.warning("%s: only %d of the %d quota passed the filters", s.name, len(kept), quotas[s.name])
         examples += kept
@@ -427,10 +436,10 @@ def main() -> int:
         quotas[name] = None if value == "all" else int(value)
     f = Filters(args.urdu_min, args.english_max, args.max_tokens)
 
-    eval_index = None
+    eval_idx = None
     if args.eval_prompts.exists():
-        eval_index = NgramIndex(8).add_all(eval_texts(args.eval_prompts))
-        log.info("eval prompts: %s", eval_index.describe())
+        eval_idx = eval_index(args.eval_prompts)
+        log.info("eval prompts: %s", eval_idx.describe())
     elif not args.allow_no_eval:
         raise SystemExit(f"{args.eval_prompts} is missing: write the eval prompts (Step 8) first, or pass --allow-no-eval for a test build")
     held = heldout_files(args.a1_dir, args.english_dir)
@@ -445,8 +454,8 @@ def main() -> int:
     tok = AutoTokenizer.from_pretrained(args.tokenizer, revision=args.tokenizer_revision)
     paths = {s.name: fetch(s, args.cache_dir) for s in sources}
 
-    result = build(sources, quotas, paths, tok, f, args.out_dir, eval_index, heldout_index, args.val_share, args.limit)
-    final = eval_index is not None and not missing and args.limit is None
+    result = build(sources, quotas, paths, tok, f, args.out_dir, eval_idx, heldout_index, args.val_share, args.limit)
+    final = eval_idx is not None and not missing and args.limit is None
     meta: dict[str, Any] = {
         "step": 6, "final": final, "filters": asdict(f), "val_share": args.val_share,
         "tokenizer": {"name": args.tokenizer, "revision": args.tokenizer_revision,
@@ -454,8 +463,8 @@ def main() -> int:
         **result,
         "decontamination": {
             "eval": {"file": str(args.eval_prompts.relative_to(ROOT)) if args.eval_prompts.is_relative_to(ROOT) else str(args.eval_prompts),
-                     "sha256": sha256_file(args.eval_prompts) if eval_index else None,
-                     **(eval_index.describe() if eval_index else {"n": 8, "keep_mod": 1, "texts": 0, "ngrams": 0, "short_texts": 0})},
+                     "sha256": sha256_file(args.eval_prompts) if eval_idx else None,
+                     **(eval_idx.describe() if eval_idx else {"n": 13, "keep_mod": 1, "texts": 0, "ngrams": 0, "short_texts": 0})},
             "heldout": {"files": [f"{'a1' if h.parent == args.a1_dir else 'english'}/{h.name}" for h in present], "missing": missing,
                         **(heldout_index.describe() if heldout_index else {"n": 13, "keep_mod": 4, "texts": 0, "ngrams": 0, "short_texts": 0})},
         },

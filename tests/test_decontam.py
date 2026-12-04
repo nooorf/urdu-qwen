@@ -68,3 +68,11 @@ def test_runs_of_numbers_do_not_count() -> None:
     assert idx.hit_words(words("in 1789 and 1790 the old king of france lost his crown and then his head in paris")) is False
     text = "in 1789 and 1790 the old king of france lost his crown and then his head in paris"
     assert NgramIndex(13).add_all([text]).hit("they say " + text)
+
+
+def test_short_texts_can_be_indexed_without_exact_matching() -> None:
+    idx = NgramIndex(13)
+    idx.add("Urdu.", exact_short=False)
+    idx.add("Which language is spoken in Lahore?")
+    assert not idx.hit("urdu") and idx.hit("which language is spoken in lahore")
+    assert idx.describe()["texts"] == 2 and idx.describe()["short_texts"] == 1

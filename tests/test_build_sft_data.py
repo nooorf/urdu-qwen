@@ -15,7 +15,7 @@ import pyarrow.parquet as pq
 
 from normalize import normalize
 from prep import sft_sources as S
-from prep.build_sft_data import (Filters, boilerplate_patterns, build, clean, data_card, eval_texts, language_of,
+from prep.build_sft_data import (Filters, boilerplate_patterns, build, clean, data_card, eval_index, eval_texts, language_of,
                                  language_reason, normalize_paragraphs, reject_reason, select_source,
                                  translation_target, urdu_share)
 from prep.decontam import NgramIndex
@@ -289,7 +289,21 @@ def test_eval_texts_are_inputs_and_references(tmp_path: Path) -> None:
     rows = [{"id": "s1", "lang": "en", "task": "summarization", "instruction": "Summarize this.", "input": "I", "prompt": "Summarize this.\n\nI", "reference": "R"},
             {"id": "q1", "lang": "en", "task": "qa", "instruction": "", "input": "Q?", "prompt": "Q?", "reference": ""}]
     p.write_text("".join(json.dumps(r) + "\n" for r in rows) + "\n")
-    assert list(eval_texts(p)) == ["I", "R", "Q?"]
+    assert list(eval_texts(p)) == [("I", True), ("R", False), ("Q?", True)]
+
+
+def test_eval_index_matches_short_questions_but_not_short_references(tmp_path: Path) -> None:
+    p = tmp_path / "prompts.jsonl"
+    long_ref = "the old king of france lost his crown in the year seventeen ninety two after the revolution began"
+    rows = [{"id": "q1", "task": "qa", "lang": "en", "instruction": "", "input": "What is the national language of Pakistan?", "reference": "Urdu."},
+            {"id": "s1", "task": "summarization", "lang": "en", "instruction": "Sum.", "input": "x", "reference": long_ref}]
+    p.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    idx = eval_index(p)
+    assert idx.hit("what is the national language of Pakistan")
+    assert not idx.hit("Urdu")  # a one-word reply to some other question
+    assert idx.hit("They say " + long_ref)
+    # 13-grams: a stock 8-word phrase shared with the reference is not enough.
+    assert not idx.hit("we heard that the old king of france lost his crown in a war")
 
 
 def test_heldout_texts_read_a1_and_fineweb_files(tmp_path: Path) -> None:
