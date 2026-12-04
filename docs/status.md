@@ -2,16 +2,20 @@
 
 Last updated 2026-12-04 (end of day). The plan is in [plan.md](plan.md), and the reasons behind each choice are in [decisions.md](decisions.md).
 
-## Resume here (session 2026-12-04, Step 7)
+## Resume here (session 2026-12-04, Step 9)
 
-**Done in this session:** Step 7, the SFT trainer `train/sft.py`. It uses TRL `SFTTrainer` with the loss on assistant turns only, checked on real examples, and is tested with a tiny model plus 2 steps of the real Qwen2.5-0.5B on the CPU. `docs/kaggle.md` now has the SFT data upload, an SFT benchmark and the Q2 run commands. The reasons are in decisions.md, "Step 7". Nothing is running in the background.
+**Done in this session:** Step 9, the evaluation code, written and tested (`tests/test_eval.py`; real base and Instruct checked on 6 prompts on the CPU):
+- `eval/perplexity.py`, `eval/generate.py` and `eval/judge.py` run on Kaggle;
+- `eval/auto_metrics.py` and `judge.py summarize` run on the laptop.
 
-**Check first:** `git status`. If the Step 7 files are uncommitted, commit them with the message in `.git/COMMIT_STEP7.txt` (the command is at the end of the last session's reply).
+Two user decisions (2026-12-04): **no paid API**, so the judge is the open `google/gemma-4-12B-it`, 4-bit on a free Kaggle T4; and **Instruct gets its own default system prompt**. The reasons are in decisions.md, "Step 9". `docs/kaggle.md` section 6 has the evaluation cells. Nothing is running in the background.
+
+**Check first:** `git status`. If the Step 9 files are uncommitted, commit them with the message in `.git/COMMIT_STEP9.txt`.
 
 **Next:**
-1. User: Kaggle setup and the Step 4 benchmark (items 2 and 3 below). It now also uploads `data/sft` as a private dataset `urdu-qwen-sft` and runs a 20-step SFT benchmark. Send back the four `metrics.json` files and the two `log.jsonl` files named in docs/kaggle.md.
-2. Claude: Step 9, the eval code (perplexity, generation, judge, language consistency). It needs no GPU to write. The judge must score summaries against the article (decisions, Step 8), and the system prompt for each model is decided there (decisions, Step 7).
-3. User decision before Step 9's judge runs: the judge model (a hosted model that reads Urdu well, plus an API key).
+1. User, on Kaggle, in one session: the Step 4 benchmark (docs/kaggle.md sections 1–3), then the base and Instruct part of section 6 (perplexity, replies, and the 2-prompt judge smoke test). Send back the benchmark files, `results/`, and the judge smoke file with how long it took.
+2. Claude, with those: fix the CPT token budget and SFT epochs; check the judge's raw replies (format, Urdu reading, speed) before the full judge run.
+3. Step 10 adds a human check of the judge: the user rates a blind sample of judgments, for the report's judge-agreement figure. Claude writes the sampling script when the judge results exist.
 
 **Where things are outside this repo:** the A1 clone `~/Desktop/LLM/urdu-bpe/` (with the restored raw data and `data/final/`), the raw bundle `~/Desktop/LLM/urdu-bpe-share-20261012/` (the two Drive zips are still in `~/Downloads` and can be deleted), and the unzipped A1 submission `~/Desktop/urdu_bpe_456094/`. All of it is private (Makhzan): never upload or commit it.
 
@@ -25,8 +29,9 @@ Last updated 2026-12-04 (end of day). The plan is in [plan.md](plan.md), and the
 | 3 | `prep/build_cpt_data.py`: u50/u75/u100 mixes (30M tokens each) and held-out val/test streams | **run** 2026-12-04: `data/cpt/`; `results/cpt_data.json` |
 | 4 | `train/cpt.py`: LoRA CPT trainer; `docs/kaggle.md`: how to run it on Kaggle | committed; checked on the laptop with real Qwen2.5-0.5B (3 CPU steps); **Kaggle benchmark not run yet** |
 | 6 | `prep/build_sft_data.py`, `prep/sft_sources.py`, `prep/decontam.py`: bilingual SFT data (8 pinned open sources, ~20k examples per language) | **built** 2026-12-04: train 39,106 examples (12.05M tokens, Urdu 47.8% of tokens), val 1,019; `data/sft/`, `results/sft_data.json`, `docs/sft_data_card.md` |
-| 7 | `train/sft.py`: SFT trainer (TRL, loss on assistant turns only, LoRA r 64, 2 epochs, 64 conversations per step, per-language val loss) | written and tested; checked on the laptop (tiny model tests; real Qwen2.5-0.5B, 2 CPU steps); **Kaggle SFT benchmark not run yet** |
+| 7 | `train/sft.py`: SFT trainer (TRL, loss on assistant turns only, LoRA r 64, 2 epochs, 64 conversations per step, per-language val loss) | committed; checked on the laptop (tiny model tests; real Qwen2.5-0.5B, 2 CPU steps); **Kaggle SFT benchmark not run yet** |
 | 8 | `eval/build_prompts.py`: 72 eval prompts (QA, summarization, translation x Urdu, English x 12) in `eval/prompts.jsonl` | built and reviewed (Claude excluded 2; the user checked all 72 and the QA references on 2026-12-04) |
+| 9 | `eval/`: `models.py`, `perplexity.py`, `generate.py`, `auto_metrics.py`, `judge.py` (Gemma 4 12B, pointwise + Q2 pairwise) | written and tested; real base and Instruct checked on 6 prompts (CPU); **not run on Kaggle yet** |
 
 `pytest -q`: 5,169 passed.
 
@@ -46,13 +51,13 @@ Rebuilt 2026-12-04 from A1's raw bundle (the final Drive folder is not shared wi
 5. **Steps that need no GPU and can go in parallel:**
    - **Step 7:** done (`train/sft.py`). `sft-direct` (Q2) does not depend on CPT and can run on Kaggle once the benchmark is in.
    - **Step 8:** done and reviewed. To change an item later: put its id in `eval/excluded.json` with a reason (or fix `eval/qa_items.jsonl`), then rerun `.venv/bin/python eval/build_prompts.py`.
-   - **Step 9:** eval code (perplexity, generation, judge, language consistency).
-   - **Next:** Step 9 (eval code). Its judge must score summaries against the article, not only XL-Sum's reference (see decisions, Step 8).
+   - **Step 9:** done (`eval/`). Perplexity and replies of base and Instruct can run on Kaggle now (docs/kaggle.md section 6).
+   - **Next:** the Kaggle runs; then Step 10 (Q2 runs, the full evaluation, the human check of the judge).
 6. Steps 10–13: Q2 runs and final evaluation, Hub upload, Gradio demo, report.
 
 ## Decisions still open
 
-- **Judge model for LLM-as-a-judge.** Needs a strong hosted model that reads Urdu, an API key, and a few dollars for about 400 judgments. Needed by Step 9.
+- ~~Judge model~~: decided 2026-12-04, no paid API: `google/gemma-4-12B-it`, 4-bit on Kaggle (decisions, Step 9).
 - **GPU.** Kaggle T4 x2 is assumed. A university GPU or Colab Pro would allow a bigger budget or full fine-tuning.
 
 ## Working notes

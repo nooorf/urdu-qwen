@@ -120,6 +120,57 @@ Each entry: the decision, the evidence or reason, and its status. The newest ent
 - **SFT decontamination uses only `input` and `reference`.** The instruction is left out: a generic instruction shared with SFT examples is not contamination, and including it would drop every SFT example that happens to use the same phrase. QA items have no instruction, so their question is the input.
 - **Licences.** `eval/prompts.jsonl` holds XL-Sum text (CC BY-NC-SA 4.0: attribution, non-commercial, same licence) and WMT24++ text (Apache-2.0); `results/eval_prompts.json` records the sources and revisions. Fine for a research repository.
 
+## Step 9: evaluation code
+
+- **Five scripts.** `eval/perplexity.py`, `eval/generate.py` and `eval/judge.py` need a GPU (Kaggle). `eval/auto_metrics.py` and `judge.py summarize` run on the laptop. `eval/models.py` names the models of plan.md. `base` and `instruct` are pinned Hub revisions (Instruct: `7ae55760…`); a trained run is its `merged/` folder. Each script writes one results file per model and skips models already done, so Kaggle sessions can add models one at a time.
+- **Precision: bf16 where the GPU has it, else fp32; never fp16.** A 0.5B model fits in fp32 on a T4, and fp32 avoids the fp16 overflow risk. The CPT trainer's val losses ran under fp16 autocast, so the reported perplexities come from `perplexity.py` alone.
+- **Perplexity:** the Step 3 test streams (A1 `test.txt`, FineWeb test; 1M tokens each, never trained on), in 1,024-token blocks, as in CPT validation. Per-token perplexity compares directly across models, because all of them use Qwen's tokenizer unchanged.
+- **Prompting (user decision, 2026-12-04): each model gets its own template's default system prompt.**
+  - base, sft-direct and cpt-sft get "You are a helpful assistant." (the base tokenizer's default, used in SFT).
+  - Instruct gets its own: "You are Qwen, created by Alibaba Cloud. You are a helpful assistant." Each model is prompted the way it was trained, so the official baseline is not handicapped.
+  - base has no chat training; it gets the same ChatML prompt as a reference point (plan.md).
+- **Decoding, the same for every model:**
+  - greedy, so one deterministic reply per prompt;
+  - repetition penalty 1.1, the value Qwen2.5-0.5B-Instruct ships with: greedy decoding of a 0.5B model loops without one;
+  - at most 512 new tokens, stopping at `<|im_end|>` or `<|endoftext|>`.
+
+  Generation runs one prompt at a time. transformers' repetition penalty also counts padding tokens, and Qwen's pad token is `<|endoftext|>`, a stop token, so batching would make a reply depend on its batch. 72 prompts take minutes per model.
+- **Language consistency and code-switching** (`auto_metrics.py`) use Step 6's script share: Arabic-script letters / (Arabic-script + Latin letters).
+  - A reply is in language if Urdu is at least 0.5 (for Urdu prompts) or at most 0.1 (for English prompts), as in Step 6.
+  - Buckets show code-switching: Urdu ≥ 0.8, mostly Urdu 0.5–0.8, mixed 0.1–0.5, English ≤ 0.1. Measured on the references: the human Urdu translations range from 0.825 to 1.0 (names stay in Latin script), and every other reference is 1.0 or 0.0. The results file shows the references' own buckets beside the models'.
+- **chrF++ against the references** (sacrebleu 2.6.0, corpus level), for translation and summarization: free and deterministic, and a check on the judge.
+  - Urdu replies are put in `normalize()` form first, as the references are, so character variants (Arabic yeh, presentation forms) do not count as errors.
+  - For summarization chrF++ is a rough signal only: XL-Sum's reference is the article's first sentence (Step 8).
+- **Judge: an open model on a free GPU, not a paid API (user decision, 2026-12-04: no spending on the project).** `google/gemma-4-12B-it`, revision `43c9d014…`.
+  - Searched the Hub (2026-12-04) for Gemma 4 instruction models: 31B (62.5 GB), 26B-A4B (a mixture of experts, 51.6 GB), 12B (23.9 GB), and small E4B/E2B. All are Apache-2.0 and not gated. Gemma is trained on many languages, Urdu among them.
+  - It is not a Qwen model, so it has no reason to favour the Qwen models it judges.
+  - 12B is the largest that downloads and fits comfortably on a Kaggle T4: 4-bit NF4 weights (bitsandbytes 0.50.2) with fp32 compute. The T4 has no bf16, and Gemma models have a known history of fp16 overflow.
+  - Greedy decoding, with the template's thinking turned off: thinking would cost a long hidden reasoning pass per judgment on a T4. Instead, the judge writes a short rationale before its scores.
+  - **Limitation:** a 4-bit 12B judge reads Urdu less reliably than a frontier model. The report says so. Step 10 adds a human check: the user, who reads Urdu, rates a blind sample of judgments, and the report gives the agreement. chrF++ and the script-based metrics do not depend on the judge.
+- **Pointwise scores.** Every reply of base, Instruct, sft-direct and cpt-sft gets three 1–5 scores (overall = their mean) and a yes/no hallucination flag, with task-specific definitions:
+  - accuracy: correct answer (QA); faithfulness to the article and its main point (summarization, scored against the article, not XL-Sum's reference, per Step 8); full meaning kept (translation);
+  - fluency in the required language;
+  - instruction following: right language, right form (one or two sentences; only the translation), no unrelated extra text. A reply not in the required language gets at most 2 for fluency and instructions.
+  - An empty reply gets 1s without a judge call.
+  - The judge sees the task as the model saw it, the reference and the reply, never a model name.
+  - Reported with 95% bootstrap intervals over items: 12 items per task-language cell is small, and the intervals show it.
+- **Pairwise for Q2: cpt-sft against sft-direct, every item in both orders** (A/B, then B/A), so position bias cancels.
+  - An item counts as a win if the model wins more orders than it loses, as a tie otherwise.
+  - Wins against losses get an exact two-sided sign test. The order-agreement rate measures the judge's own consistency.
+  - About 430 judgments in all: 288 pointwise, 144 pairwise.
+- **Bookkeeping.**
+  - Each judgment is keyed by a hash of the judge, the prompt version (`v1`) and the full judge prompt. A rerun skips judgments already made, and two GPUs split the work (`--shard`).
+  - Regenerated replies get new judgments, and the summary keeps only the newest per model and prompt.
+  - The summary refuses a folder that mixes judges or prompt versions.
+- **Laptop check (2026-12-04).** The tests use a tiny random Qwen2 with the real tokenizer:
+  - perplexity equals a direct cross-entropy computation;
+  - generation writes every prompt in order and is deterministic;
+  - auto metrics, and the judge's parsing, resuming, sharding, order handling and summaries, run against a fake judge (`tests/test_eval.py`).
+  - Real base and Instruct, 6 Urdu QA prompts on the CPU (at most 128 new tokens; not results, a check of the code):
+    - base, never chat-trained, produces broken Urdu and the stray piece "ughty". It does the same without the repetition penalty, so the decoding settings are not the cause.
+    - Instruct stops by itself when it is done: "The capital of Pakistan is Islamabad." took 7 tokens. In Urdu it rambles in lists and drifts into Persian forms ("است", "کرده‌ام", "دارد"). In English it adds false detail: the Indus "flows through Punjab, Haryana, and Uttar Pradesh".
+    - These are the failure cases the report needs. The Persian drift does not show in the script-share metric (same alphabet), so the judge's fluency score has to catch it.
+
 ## Corpus rebuild, Step 1 audit and Step 3 run (2026-12-04)
 
 - **Corpus rebuilt from A1's raw bundle** (the final Drive folder is not shared with us). The bundle passed its `SHA256SUMS` and, once restored into the A1 clone, `EXPECTED_SHA256`. A1's pipeline (extract, normalize and language filter, dedup, budget, split) ran in 56 minutes on the laptop. **`train.txt` sha256 is `aec4bbb7…5203c6`, the value in A1's `tokenizer/train_log.json`**, so the corpus is byte for byte A1's. Totals match A1's data card: train 941,950 docs / 1,273.55 MB, val 9,613 / 13.43, test 9,613 / 12.87.

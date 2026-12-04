@@ -9,6 +9,7 @@ huggingface-hub==2.5.0
 numpy==2.5.5
 pyarrow==26.0.1
 regex==2026.12.2
+sacrebleu==2.6.0
 matplotlib==3.11.2
 gradio==6.33.0
 pytest==9.2.0

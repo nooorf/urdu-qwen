@@ -9,3 +9,5 @@ huggingface-hub==2.5.0
 numpy==2.5.5
 pyarrow==26.0.1
 regex==2026.12.2
+# 4-bit loading of the judge model (eval/judge.py), Kaggle only: it needs CUDA.
+bitsandbytes==0.50.2

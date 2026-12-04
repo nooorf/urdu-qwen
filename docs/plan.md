@@ -43,5 +43,5 @@ The brief is [project_brief.md](project_brief.md). Decisions and their evidence 
 
 ## Open questions for the user
 
-- **Judge model.** It must read Urdu well, so a strong hosted model. An API key and a few dollars cover about 400 judgments. Decided before Step 9.
+- ~~Judge model~~: decided 2026-12-04. No paid API, so an open model on the free GPU: `google/gemma-4-12B-it` in 4-bit (decisions, Step 9).
 - **GPU.** Kaggle (30 h/week, 12 h sessions) is assumed. A university GPU or Colab Pro changes the token budget and could allow full fine-tuning.

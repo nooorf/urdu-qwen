@@ -90,3 +90,51 @@ SFT = "/kaggle/input/urdu-qwen-sft/sft"
 ```
 
 Point `--model` at the `merged/` folder inside the CPT run folder, with that run's `metrics.json` beside it: `config.json` then records which CPT run the SFT started from. `--resume` works as for CPT. Bring back `config.json`, `log.jsonl` and `metrics.json` of each run; keep `final/` and `merged/` on Kaggle for the evaluation.
+
+## 6. Evaluation (Steps 9 and 10)
+
+The evaluation scripts write into `/kaggle/working/results/`. Bring that folder back into the repo's `results/`: every reported number comes from it. `base` and `instruct` come from the Hub, so their part can run now, in the same session as the benchmark. A trained model is named `name=folder`, with the folder holding `merged/`:
+
+```python
+DATA = "/kaggle/input/urdu-qwen-cpt/cpt"
+OUT = "/kaggle/working/results"
+RUNS = "/kaggle/input/urdu-qwen-runs"      # once the trained runs are there
+# Perplexity on the held-out test streams (1M tokens per language): a few minutes per model.
+!python eval/perplexity.py --data-dir {DATA} --out-dir {OUT}/ppl --models base instruct
+!python eval/perplexity.py --data-dir {DATA} --out-dir {OUT}/ppl --models cpt-u75={RUNS}/cpt-u75/merged sft-direct={RUNS}/sft-direct/merged cpt-sft={RUNS}/cpt-sft/merged
+# Replies to the 72 eval prompts: greedy, one prompt at a time.
+!python eval/generate.py --out-dir {OUT}/generations --models base instruct
+!python eval/generate.py --out-dir {OUT}/generations --models sft-direct={RUNS}/sft-direct/merged cpt-sft={RUNS}/cpt-sft/merged
+```
+
+A script skips a model whose results file already exists, so rerunning a cell after a dead session only does what is missing.
+
+**The judge** is `google/gemma-4-12B-it` (Apache-2.0, no licence click-through), loaded in 4-bit. The first run downloads 24 GB, so check the free disk first with `!df -h /root /kaggle/working`. Try it on 2 prompts first, in a separate folder, and read the raw replies:
+
+```python
+!python eval/judge.py run --mode pointwise --models base instruct --limit 2 --generations {OUT}/generations --out-dir {OUT}/judge-smoke
+!head -c 3000 {OUT}/judge-smoke/pointwise.jsonl
+```
+
+Send back that file and the time it took. The full judgment uses both GPUs, one process each, and resumes where it stopped if rerun:
+
+```python
+%%bash
+cd /kaggle/working/urdu-qwen
+OUT=/kaggle/working/results
+for i in 0 1; do
+  (CUDA_VISIBLE_DEVICES=$i python eval/judge.py run --mode pointwise --models base instruct sft-direct cpt-sft \
+     --generations $OUT/generations --out-dir $OUT/judge --shard $i/2 \
+   && CUDA_VISIBLE_DEVICES=$i python eval/judge.py run --mode pairwise --pairs cpt-sft:sft-direct \
+     --generations $OUT/generations --out-dir $OUT/judge --shard $i/2) > /kaggle/working/judge$i.log 2>&1 &
+done
+wait
+tail -3 /kaggle/working/judge*.log
+```
+
+The summaries need no GPU; run them on the laptop once `results/` is back:
+
+```bash
+.venv/bin/python eval/auto_metrics.py        # language consistency, code-switching, chrF++ -> results/auto_metrics.json
+.venv/bin/python eval/judge.py summarize     # judge scores and the Q2 win rate -> results/judge_scores.json
+```

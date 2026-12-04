@@ -71,6 +71,15 @@ accelerate launch --num_processes 2 train/cpt.py --mix u75 --merge # full run on
 # Step 7 (GPU): SFT trainer, loss on assistant turns only. Q2 runs it from the base and from the chosen CPT checkpoint
 accelerate launch --num_processes 2 train/sft.py --run-name sft-direct --merge
 accelerate launch --num_processes 2 train/sft.py --model runs/cpt-u75/merged --run-name cpt-sft --merge
+
+# Step 9 (GPU): held-out perplexity, replies to the eval prompts, and the LLM judge (Gemma 4 12B, 4-bit, free on Kaggle)
+python eval/perplexity.py --models base instruct cpt-u50 cpt-u75 cpt-u100 sft-direct cpt-sft   # -> results/ppl/
+python eval/generate.py --models base instruct sft-direct cpt-sft                              # -> results/generations/
+python eval/judge.py run --mode pointwise --models base instruct sft-direct cpt-sft            # -> results/judge/
+python eval/judge.py run --mode pairwise --pairs cpt-sft:sft-direct                           # Q2, both orders
+# Step 9 (laptop): summaries
+.venv/bin/python eval/auto_metrics.py        # language consistency, code-switching, chrF++ -> results/auto_metrics.json
+.venv/bin/python eval/judge.py summarize     # -> results/judge_scores.json
 ```
 
 ## Credits
