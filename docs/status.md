@@ -18,8 +18,8 @@ Last updated 2026-12-04. The plan is in [plan.md](plan.md), and the reasons behi
 
 Steps 1 and 3 need `train.txt`, `val.txt`, `test.txt` and `manifest.json` (and `SHA256SUMS`, if available) in `data/a1/`. None of them are on this Mac.
 
-- **Preferred: the final Drive folder.** A1 uploaded the finished split (train/val/test.txt, train/val.bin, meta.json, manifest.json, SHA256SUMS) to a Drive folder shared with course staff. The link is with Syed or in the README of the A1 submission zip (`urdu_bpe_456094.zip`). It has not been found yet.
-- **Fallback, in progress: rebuild from the raw bundle.** A Drive folder shared with us, "Urdu BPE: raw data bundle (2026-10-12)", holds A1's raw inputs: the Wikipedia dump, UFAL, Urdu News 1M, FineWeb-2 Urdu, Makhzan and our VOA/Hum Sub scrape. It is being downloaded. A1's cleaning is deterministic, so the rebuild should reproduce the corpus byte for byte. It needs about 1–1.5 h and about 15 GB of disk. In the A1 clone:
+- **Preferred: the final Drive folder.** A1 uploaded the finished split (train/val/test.txt, train/val.bin, meta.json, manifest.json, SHA256SUMS) to a Drive folder shared with course staff. **Found 2026-12-04, but we have no access:** the link is in the "Data access" section of `~/Desktop/urdu_bpe_456094/README.md` (the unzipped A1 submission), and the folder is not shared with us. So we rebuild (below).
+- **Fallback, in progress: rebuild from the raw bundle.** A Drive folder shared with us, "Urdu BPE: raw data bundle (2026-10-12)", holds A1's raw inputs: the Wikipedia dump, UFAL, Urdu News 1M, FineWeb-2 Urdu, Makhzan and our VOA/Hum Sub scrape. It is being downloaded. Its `SHA256SUMS` (12 raw files) is in `~/Downloads`. Checked 2026-12-04: the A1 clone's `clean/` code is identical to the submitted zip, its `.venv` is set up, and its tests pass (5,644 passed; `tests/test_analysis.py` and `tests/test_bpe_analysis.py` need `requirements-analysis.txt` and are not needed for the rebuild). A1's cleaning is deterministic, so the rebuild should reproduce the corpus byte for byte. It needs about 1–1.5 h and about 15 GB of disk. In the A1 clone:
 
   ```bash
   cd ~/Desktop/LLM/urdu-bpe
