@@ -61,6 +61,11 @@ def roomiest_cache() -> Path:
     return max(candidates, key=lambda c: shutil.disk_usage(c).free) / "huggingface"
 
 
+def say(text: str) -> None:
+    """Progress on stdout: `kaggle kernels logs <kernel>` shows it while the session runs."""
+    print(f"[{time.strftime('%H:%M:%S')}] {text}", flush=True)
+
+
 def sh(cmd: str, log: Path, env: dict[str, str], cwd: Path) -> int:
     with open(log, "w", encoding="utf-8") as f:
         f.write(f"$ {cmd}\n")
@@ -94,11 +99,18 @@ def main() -> None:
             "'^(torch|transformers|peft|trl|accelerate|datasets|bitsandbytes|numpy) '",
             WORK / "logs" / "00-pip.log", env, repo)
     status["pip"] = rc
+    say(f"inputs {status['inputs']}; pip exit {rc}")
     for i, (name, cmd) in enumerate(STEPS, 1):
         t0 = time.time()
-        rc = sh(cmd, WORK / "logs" / f"{i:02d}-{name}.log", env, repo)
-        status["steps"].append({"step": name, "exit": rc, "minutes": round((time.time() - t0) / 60, 1)})
+        say(f"step {i}/{len(STEPS)} {name}: started")
+        log = WORK / "logs" / f"{i:02d}-{name}.log"
+        rc = sh(cmd, log, env, repo)
+        minutes = round((time.time() - t0) / 60, 1)
+        status["steps"].append({"step": name, "exit": rc, "minutes": minutes})
         (WORK / "steps.json").write_text(json.dumps(status, indent=2))
+        say(f"step {i}/{len(STEPS)} {name}: exit {rc} after {minutes} min")
+        if rc != 0:      # the end of the log shows in `kaggle kernels logs` while the session still runs
+            say("".join(log.read_text(errors="replace").splitlines(keepends=True)[-15:]))
     shutil.rmtree(repo, ignore_errors=True)        # the code is already a dataset; keep the output small
 
 
