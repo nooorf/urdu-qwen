@@ -1,0 +1,127 @@
+{
+  "budget": 30000000,
+  "shares": [
+    0.5,
+    0.75,
+    1.0
+  ],
+  "eos_id": 151643,
+  "dtype": "uint32 little-endian",
+  "urdu_sample": {
+    "keep_below": 0.081788,
+    "margin": 1.3,
+    "attempts": [
+      {
+        "keep_below": 0.081788,
+        "tokens": 30003040
+      }
+    ],
+    "bytes_per_token_assumed": 2.6708,
+    "read": 941950,
+    "sampled": 76670,
+    "dropped:suspicious_char": 18,
+    "dropped:replacement_char": 7,
+    "dropped:html_tag": 2,
+    "kept": 76643,
+    "bytes_per_token_source": "/Users/noorfatima/Desktop/urdu-qwen/results/a1_audit.json"
+  },
+  "mixes": {
+    "u50": {
+      "urdu_share": 0.5,
+      "file": "train.bin",
+      "tokens": 30000000,
+      "docs": 51591,
+      "sha256": "b3f1f1b8baf106620a7d259e2c2b54c32f9d56cb866a30d79eb635df3612833f",
+      "urdu": {
+        "docs": 30329,
+        "tokens": 15000000,
+        "text_bytes_of_docs_used": 40218510
+      },
+      "english": {
+        "docs": 21262,
+        "tokens": 15000000,
+        "text_bytes_of_docs_used": 68422112
+      }
+    },
+    "u75": {
+      "urdu_share": 0.75,
+      "file": "train.bin",
+      "tokens": 30000000,
+      "docs": 56194,
+      "sha256": "9d66ad5b4e6d062d0c128834362ff48de49cf53e0f070a8006eb875851149e16",
+      "urdu": {
+        "docs": 45632,
+        "tokens": 22500000,
+        "text_bytes_of_docs_used": 60132514
+      },
+      "english": {
+        "docs": 10562,
+        "tokens": 7500000,
+        "text_bytes_of_docs_used": 34232089
+      }
+    },
+    "u100": {
+      "urdu_share": 1.0,
+      "file": "train.bin",
+      "tokens": 30000000,
+      "docs": 60618,
+      "sha256": "f0d24f194317178406e03020e8431d48d75d4a3f710fce4a60fcdbc4eabb990f",
+      "urdu": {
+        "docs": 60618,
+        "tokens": 30000000,
+        "text_bytes_of_docs_used": 80183347
+      },
+      "english": {
+        "docs": 0,
+        "tokens": 0,
+        "text_bytes_of_docs_used": 0
+      }
+    }
+  },
+  "heldout": {
+    "val_ur": {
+      "file": "val_ur.bin",
+      "tokens": 1000000,
+      "docs": 1982,
+      "sha256": "28b5567fbb68d8109d1d9553e72000efccb67ec389e07e2594cb90e21f36518d",
+      "text_bytes_of_docs_used": 2670625,
+      "available_docs": 9610
+    },
+    "test_ur": {
+      "file": "test_ur.bin",
+      "tokens": 1000000,
+      "docs": 2259,
+      "sha256": "88524a3ac941316699b3c73ac41a50def0268e78db70eb708f129fcf1f7f7d2b",
+      "text_bytes_of_docs_used": 2670610,
+      "available_docs": 9610
+    },
+    "val_en": {
+      "file": "val_en.bin",
+      "tokens": 1000000,
+      "docs": 1427,
+      "sha256": "01056cc09a28c672f39257d3610772d8adac2233ddcb5f759c1f643a6c712554",
+      "text_bytes_of_docs_used": 4573538,
+      "available_docs": 1566
+    },
+    "test_en": {
+      "file": "test_en.bin",
+      "tokens": 1000000,
+      "docs": 1438,
+      "sha256": "05e50707dce7552470ff52ca13c051742c8171c7b1a632bd0efa00d4ea7f67a3",
+      "text_bytes_of_docs_used": 4572981,
+      "available_docs": 1549
+    }
+  },
+  "seconds": 59.3,
+  "tokenizer": {
+    "name": "Qwen/Qwen2.5-0.5B",
+    "vocab_size": 151665,
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987"
+  },
+  "inputs": {
+    "a1_dir": "/Users/noorfatima/Desktop/urdu-qwen/data/a1",
+    "english_dir": "/Users/noorfatima/Desktop/urdu-qwen/data/english"
+  },
+  "command": "prep/build_cpt_data.py",
+  "created_utc": "2026-12-04T07:59:12Z"
+}

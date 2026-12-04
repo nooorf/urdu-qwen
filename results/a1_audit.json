@@ -1,0 +1,301 @@
+{
+  "corpus_dir": "/Users/noorfatima/Desktop/urdu-qwen/data/a1",
+  "limit": null,
+  "splits": {
+    "train": {
+      "docs": 941950,
+      "bytes": 1261306469,
+      "chars": 716263108,
+      "words": 150358660,
+      "latin_letter_share": 0.01722,
+      "exact_duplicate_docs": 0,
+      "checks": {
+        "html_tag": {
+          "docs": 26,
+          "occurrences": 246
+        },
+        "html_entity": {
+          "docs": 17,
+          "occurrences": 42
+        },
+        "wiki_markup": {
+          "docs": 598,
+          "occurrences": 1004
+        },
+        "url": {
+          "docs": 979,
+          "occurrences": 1624
+        },
+        "email": {
+          "docs": 248,
+          "occurrences": 313
+        },
+        "special_token": {
+          "docs": 0,
+          "occurrences": 0
+        },
+        "replacement_char": {
+          "docs": 55,
+          "occurrences": 84
+        },
+        "suspicious_char": {
+          "docs": 380,
+          "occurrences": 3971
+        },
+        "invalid_utf8": {
+          "docs": 0,
+          "occurrences": 0
+        },
+        "empty": {
+          "docs": 0,
+          "occurrences": 0
+        },
+        "not_normalized": {
+          "docs": 0,
+          "occurrences": 0
+        },
+        "mostly_latin": {
+          "docs": 5126,
+          "occurrences": 5126
+        }
+      },
+      "suspicious_char_codes": {
+        "U+0602 Cf": 2560,
+        "U+0601 Cf": 577,
+        "U+E002 Co": 64,
+        "U+FDE4 Cn": 59,
+        "U+F076 Co": 49,
+        "U+F05A Co": 42,
+        "U+F067 Co": 26,
+        "U+FDEB Cn": 23,
+        "U+F0D8 Co": 20,
+        "U+E003 Co": 19,
+        "U+06DD Cf": 18,
+        "U+F0EC Co": 18,
+        "U+F07A Co": 17,
+        "U+F02A Co": 15,
+        "U+E000 Co": 14,
+        "U+F08A Co": 13,
+        "U+FDDC Cn": 13,
+        "U+F077 Co": 12,
+        "U+F0A7 Co": 11,
+        "U+F058 Co": 10,
+        "U+0600 Cf": 10,
+        "U+F021 Co": 9,
+        "U+F0C6 Co": 9,
+        "U+F0C5 Co": 9,
+        "U+F0BB Co": 9,
+        "U+F06B Co": 8,
+        "U+F0B6 Co": 8,
+        "U+E014 Co": 7,
+        "U+FDEC Cn": 7,
+        "U+F020 Co": 7
+      },
+      "seconds": 425.7
+    },
+    "val": {
+      "docs": 9613,
+      "bytes": 13309774,
+      "chars": 7557185,
+      "words": 1586464,
+      "latin_letter_share": 0.01698,
+      "exact_duplicate_docs": 0,
+      "checks": {
+        "html_tag": {
+          "docs": 2,
+          "occurrences": 5
+        },
+        "html_entity": {
+          "docs": 0,
+          "occurrences": 0
+        },
+        "wiki_markup": {
+          "docs": 4,
+          "occurrences": 13
+        },
+        "url": {
+          "docs": 10,
+          "occurrences": 17
+        },
+        "email": {
+          "docs": 4,
+          "occurrences": 7
+        },
+        "special_token": {
+          "docs": 0,
+          "occurrences": 0
+        },
+        "replacement_char": {
+          "docs": 0,
+          "occurrences": 0
+        },
+        "suspicious_char": {
+          "docs": 1,
+          "occurrences": 2
+        },
+        "invalid_utf8": {
+          "docs": 0,
+          "occurrences": 0
+        },
+        "empty": {
+          "docs": 0,
+          "occurrences": 0
+        },
+        "not_normalized": {
+          "docs": 0,
+          "occurrences": 0
+        },
+        "mostly_latin": {
+          "docs": 52,
+          "occurrences": 52
+        }
+      },
+      "suspicious_char_codes": {
+        "U+06DD Cf": 2
+      },
+      "seconds": 4.4
+    },
+    "test": {
+      "docs": 9613,
+      "bytes": 12749954,
+      "chars": 7245050,
+      "words": 1520007,
+      "latin_letter_share": 0.01894,
+      "exact_duplicate_docs": 0,
+      "checks": {
+        "html_tag": {
+          "docs": 0,
+          "occurrences": 0
+        },
+        "html_entity": {
+          "docs": 0,
+          "occurrences": 0
+        },
+        "wiki_markup": {
+          "docs": 8,
+          "occurrences": 12
+        },
+        "url": {
+          "docs": 8,
+          "occurrences": 12
+        },
+        "email": {
+          "docs": 3,
+          "occurrences": 3
+        },
+        "special_token": {
+          "docs": 0,
+          "occurrences": 0
+        },
+        "replacement_char": {
+          "docs": 2,
+          "occurrences": 13
+        },
+        "suspicious_char": {
+          "docs": 1,
+          "occurrences": 1
+        },
+        "invalid_utf8": {
+          "docs": 0,
+          "occurrences": 0
+        },
+        "empty": {
+          "docs": 0,
+          "occurrences": 0
+        },
+        "not_normalized": {
+          "docs": 0,
+          "occurrences": 0
+        },
+        "mostly_latin": {
+          "docs": 56,
+          "occurrences": 56
+        }
+      },
+      "suspicious_char_codes": {
+        "U+0602 Cf": 1
+      },
+      "seconds": 4.2
+    }
+  },
+  "integrity": {
+    "train": {
+      "sha256": "aec4bbb7735e623f8dada27c77eb6a93adf722de241357f0137926919c5203c6",
+      "bytes": 1273551819,
+      "docs": 941950,
+      "trailing_bytes_after_last_eot": 0,
+      "checked_against": [
+        "manifest.json"
+      ],
+      "problems": [],
+      "ok": true
+    },
+    "val": {
+      "sha256": "349df240a72cc5765231053df45422b71270568e614e357c3de6c83159f9fa39",
+      "bytes": 13434743,
+      "docs": 9613,
+      "trailing_bytes_after_last_eot": 0,
+      "checked_against": [
+        "manifest.json"
+      ],
+      "problems": [],
+      "ok": true
+    },
+    "test": {
+      "sha256": "aa7ce324c4ce39e58110ad9ad97d63881b473cebbb7f3c45e9fe85933b847566",
+      "bytes": 12874923,
+      "docs": 9613,
+      "trailing_bytes_after_last_eot": 0,
+      "checked_against": [
+        "manifest.json"
+      ],
+      "problems": [],
+      "ok": true
+    }
+  },
+  "cross_split_duplicates": {
+    "train&val": 0,
+    "train&test": 0,
+    "val&test": 0
+  },
+  "qwen_tokenizer": {
+    "tokenizer": {
+      "name": "Qwen/Qwen2.5-0.5B",
+      "vocab_size": 151665,
+      "revision": null
+    },
+    "sample": {
+      "split": "train",
+      "rule": "documents with blake2b-64(doc) % rate == 0",
+      "rate": 127
+    },
+    "urdu": {
+      "docs": 7349,
+      "bytes": 9847742,
+      "chars": 5599162,
+      "words": 1174640,
+      "tokens": 3687160,
+      "bytes_per_token": 2.6708,
+      "chars_per_token": 1.5186,
+      "tokens_per_word": 3.139,
+      "partial_char_token_share": 0.0038,
+      "distinct_tokens": 8242,
+      "doc_tokens": {
+        "mean": 501.7,
+        "median": 136,
+        "p90": 1264,
+        "p99": 5085,
+        "max": 50116
+      },
+      "share_docs_over_1024_tokens": 0.1275
+    },
+    "estimated_tokens": {
+      "train": 472257926,
+      "val": 4983441,
+      "test": 4773833
+    }
+  },
+  "ok": true,
+  "command": "prep/audit_a1.py",
+  "created_utc": "2026-12-04T07:57:44Z"
+}
