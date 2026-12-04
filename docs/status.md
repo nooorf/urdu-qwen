@@ -2,22 +2,24 @@
 
 Last updated 2026-12-04 (end of day). The plan is in [plan.md](plan.md), and the reasons behind each choice are in [decisions.md](decisions.md).
 
-## Resume here (session 2026-12-04, Kaggle session1 fixes)
+## Resume here (session 2026-12-04, Q1 launch)
 
 **Done in this session:**
-- **session1 finished and was fetched** (`logs/kaggle/session1/`). Evaluation and the judge smoke test worked; all four benchmarks failed. The causes and fixes are in decisions.md, "Kaggle session1":
-  - CPT ran out of memory at micro-batch 8, so the default is now 4;
-  - SFTTrainer refuses DataParallel, so the 1-GPU benchmarks run with `CUDA_VISIBLE_DEVICES=0`;
-  - a T4 claims bf16 support, so bf16 is now used only at compute capability 8.0 and up (fp16 training and fp32 evaluation on a T4).
-- session1's bf16 perplexity and replies are moved to `logs/kaggle/session1/results-bf16/` and not used.
-- The new job `session2` is in `kaggle_runs/jobs.py`: the benchmarks again (plus micro-batch 2 on 2 GPUs) and fp32 perplexity and replies for base and Instruct. It should take about 1.5 GPU hours.
+- session1's failures fixed (`b6740aa`). **session2 passed every step** (97 min). Its numbers are in decisions.md, "Kaggle session2":
+  - CPT runs at 3,300 tokens/s on T4 x2, so a 30M-token run takes about 2.5 h, and 30M stays.
+  - SFT is about 45 min an epoch, and 2 epochs stay.
+  - fp32 perplexity: base Urdu 13.20, English 20.79; Instruct 14.18, 22.15.
+  - The fp32 replies of base and Instruct are in `results/generations/`.
+- The new job `session3` (Q1: cpt-u75, cpt-u50, cpt-u100, and their perplexity) is in `kaggle_runs/jobs.py`. It should take about 8.7 h.
 
-**Check first:** `git status`. If the fixes are uncommitted, commit them with the message in `.git/COMMIT_SESSION1_FIXES.txt`. Then upload the code (`push.py datasets --only code`) and launch session2 (`push.py launch session2`).
+**Check first:** `git status`. If session3 is uncommitted, commit it with the message in `.git/COMMIT_SESSION3.txt`. Then upload the code (`push.py datasets --only code`), wait for `kaggle datasets status noorfatima4428/urdu-qwen-code` to say ready, and run `push.py launch session3`.
 
 **Next:**
-1. When session2 has finished: `push.py fetch session2`. Read `logs/kaggle/session2/steps.json`, the benchmark `runs/bench-*/metrics.json`, and memory use.
-2. With the benchmark numbers, fix the CPT token budget (rebuild the mixes with `--budget` if more fits) and the SFT epochs.
-3. Then the next jobs: the three Q1 CPT runs and `sft-direct`, then `cpt-sft` and the full evaluation (Step 10).
+1. When session3 has finished: `push.py fetch session3`. Write `results/q1.json` (a script: Urdu vs English PPL per share, with base as the reference). Pick the CPT checkpoint for cpt-sft and record why in decisions.md.
+2. Session4 needs `push.py` to support `kernel_sources` (the session3 output as an input) and the runner to find `runs/<name>/merged` in it. Its contents:
+   - sft-direct and cpt-sft (`--model <session3>/runs/cpt-uXX/merged`);
+   - perplexity and replies for both;
+   - the judge: pointwise for base, Instruct, sft-direct and cpt-sft, and pairwise cpt-sft:sft-direct.
 
 **Where things are outside this repo:** the A1 clone `~/Desktop/LLM/urdu-bpe/` (with the restored raw data and `data/final/`), the raw bundle `~/Desktop/LLM/urdu-bpe-share-20261012/` (the two Drive zips are still in `~/Downloads` and can be deleted), and the unzipped A1 submission `~/Desktop/urdu_bpe_456094/`. All of it is private (Makhzan): never upload or commit it.
 

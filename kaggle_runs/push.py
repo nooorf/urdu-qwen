@@ -157,10 +157,16 @@ def collect(output: Path, root: Path = ROOT, job: str = "") -> dict[str, list[st
     return copied
 
 
+# Download everything but model weights (they stay on Kaggle, where the next session reads them): collect() would
+# not copy them anyway, and a Q1 session holds about 3.5 GB of them.
+SKIP_WEIGHTS = r"^(?!.*(final|merged|checkpoint-[0-9]+)/).*$"
+
+
 def fetch(job: str, stage: Path) -> dict[str, list[str]]:
     out = stage / "output"
     out.mkdir(parents=True)
-    run(["kaggle", "kernels", "output", f"{OWNER}/{kernel_slug(job)}", "-p", str(out), "-o", "-q"])
+    run(["kaggle", "kernels", "output", f"{OWNER}/{kernel_slug(job)}", "-p", str(out), "-o", "-q",
+         "--file-pattern", SKIP_WEIGHTS])
     copied = collect(out, ROOT, job)
     print(json.dumps({k: len(v) for k, v in copied.items()}))
     return copied

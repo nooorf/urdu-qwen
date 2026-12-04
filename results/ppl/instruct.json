@@ -1,0 +1,44 @@
+{
+  "model": {
+    "name": "instruct",
+    "path": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "dtype": "float32"
+  },
+  "split": "test",
+  "seq_len": 1024,
+  "max_blocks": null,
+  "languages": {
+    "ur": {
+      "blocks": 976,
+      "tokens_scored": 998448,
+      "loss": 2.6518953774796157,
+      "ppl": 14.180891331419131,
+      "sha256": "88524a3ac941316699b3c73ac41a50def0268e78db70eb708f129fcf1f7f7d2b",
+      "seconds": 436.3
+    },
+    "en": {
+      "blocks": 976,
+      "tokens_scored": 998448,
+      "loss": 3.0977748280665915,
+      "ppl": 22.148611937890436,
+      "sha256": "05e50707dce7552470ff52ca13c051742c8171c7b1a632bd0efa00d4ea7f67a3",
+      "seconds": 436.8
+    }
+  },
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.25.1",
+    "peft": "0.22.0",
+    "cuda": "13.0",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "trl": "1.19.0",
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "bf16_native": false,
+    "git_commit": null
+  }
+}

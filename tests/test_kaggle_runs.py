@@ -85,6 +85,22 @@ def test_upload_is_never_public(tmp_path: Path, monkeypatch) -> None:
     assert calls[-1][:3] == ["kaggle", "datasets", "version"] and "-m" in calls[-1]
 
 
+def test_fetch_skips_weights() -> None:
+    import re
+    keep = ["results/ppl/cpt-u75.json", "runs/cpt-u75/log.jsonl", "logs/01-cpt-u75.log", "steps.json"]
+    skip = ["runs/cpt-u75/merged/model.safetensors", "runs/cpt-u75/final/adapter_model.safetensors",
+            "runs/cpt-u75/checkpoint-400/optimizer.pt"]
+    assert all(re.search(push.SKIP_WEIGHTS, f) for f in keep)
+    assert not any(re.search(push.SKIP_WEIGHTS, f) for f in skip)
+
+
+def test_session3_keeps_the_q1_weights_for_session4() -> None:
+    steps = dict(JOBS["session3"]["steps"])
+    assert [n for n in steps if n.startswith("cpt-")] == ["cpt-u75", "cpt-u50", "cpt-u100"]
+    assert all("--merge" in steps[n] and "--max-steps" not in steps[n] for n in ("cpt-u75", "cpt-u50", "cpt-u100"))
+    assert "merged" not in steps["cleanup"] and "final" not in steps["cleanup"]
+
+
 def test_collect_brings_back_results_runs_and_logs(tmp_path: Path) -> None:
     out = tmp_path / "out"
     (out / "results" / "ppl").mkdir(parents=True)

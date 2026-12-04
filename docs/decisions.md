@@ -204,6 +204,43 @@ session1 ran for 66 minutes on T4 x2. Evaluation and the judge smoke test worked
   - Perplexity took 37.6 minutes and generation 18.7 minutes.
 - **The judge smoke test worked:** Gemma 4 12B in 4-bit, 4 of 4 replies parsed in 49 s, with sensible rationales.
 
+## Kaggle session2: benchmarks, and the plan for Q1 (2026-12-04)
+
+session2 ran for 97 minutes on T4 x2 (commit `b6740aa`). Every step passed. Numbers: `runs/bench-*/metrics.json`, `results/ppl/`, `logs/kaggle/session2/`.
+
+**CPT (u75, 20 steps of 65,536 tokens, fp16):**
+
+| Run | Tokens/s | Peak GPU memory | Mean train loss |
+|---|---|---|---|
+| 1 GPU, micro-batch 4 | 1,635 | 10.67 GB | 2.6190 |
+| 2 GPUs, micro-batch 4 | 3,303 | 10.81 GB | 2.6188 |
+| 2 GPUs, micro-batch 2 | 3,270 | 6.89 GB | 2.6190 |
+
+- Two GPUs are 2.0x one GPU. The three runs reach the same loss and the same val perplexities to the third decimal, so the GPU count and micro-batch do not change training, as intended.
+- Micro-batch 4 stays the default: it fits with 3.7 GB to spare, and micro-batch 2 is no faster.
+- **Token budget: 30M per CPT run stays.** At 3,300 tokens/s on 2 GPUs a run takes about 2.5 h, inside the plan's 2–3 h. The three Q1 runs come to about 7.6 h of the week's 30, and sft-direct, cpt-sft and the full evaluation need about 6 h more. A larger budget would not leave room for a failed run.
+
+**SFT (20 steps of 64 conversations, fp16):**
+- 1 GPU: 2,631 tokens/s, 13.5 s a step.
+- 2 GPUs: 4,626 tokens/s, 5.1 s a step.
+- Peak memory is 3.5 GB.
+- The two runs saw different conversations in their first 20 steps (710k vs 470k tokens): the length-grouped sampler depends on the number of processes. Their losses are therefore not comparable.
+- **Epochs: 2 stays.** The train set is 12.05M tokens, so an epoch on 2 GPUs is about 45 min, and two are about 1.5 h; 5.1 s a step x 1,224 steps (1.7 h) is the upper bound, since the first batches are the longest.
+
+**Evaluation in fp32:** perplexity takes 7.3 min per model and language, and generation 10.5 min (base) and 8.7 min (Instruct) for 72 prompts.
+
+| Model | Urdu test PPL | English test PPL |
+|---|---|---|
+| base | 13.20 | 20.79 |
+| Instruct | 14.18 | 22.15 |
+
+- These are the reference points for Q1. They match session1's bf16 numbers to within 0.1%.
+- Replies that hit the 512-token limit: base 31 of 72, Instruct 18 of 72.
+
+**Session3 is Q1:** cpt-u75, cpt-u50 and cpt-u100 (in that order, so u75 is done first), then their perplexity. That is about 8.7 h of the 12 h session limit.
+- The merged weights stay in the session's output. Session4 (sft-direct, cpt-sft from the chosen checkpoint, and the full evaluation) attaches it as an input.
+- `push.py fetch` now skips `final/`, `merged/` and `checkpoint-*/` files, so the weights are not downloaded.
+
 ## Corpus rebuild, Step 1 audit and Step 3 run (2026-12-04)
 
 - **Corpus rebuilt from A1's raw bundle** (the final Drive folder is not shared with us). The bundle passed its `SHA256SUMS` and, once restored into the A1 clone, `EXPECTED_SHA256`. A1's pipeline (extract, normalize and language filter, dedup, budget, split) ran in 56 minutes on the laptop. **`train.txt` sha256 is `aec4bbb7…5203c6`, the value in A1's `tokenizer/train_log.json`**, so the corpus is byte for byte A1's. Totals match A1's data card: train 941,950 docs / 1,273.55 MB, val 9,613 / 13.43, test 9,613 / 12.87.

@@ -1,0 +1,44 @@
+{
+  "model": {
+    "name": "base",
+    "path": "Qwen/Qwen2.5-0.5B",
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "dtype": "float32"
+  },
+  "split": "test",
+  "seq_len": 1024,
+  "max_blocks": null,
+  "languages": {
+    "ur": {
+      "blocks": 976,
+      "tokens_scored": 998448,
+      "loss": 2.5800161449635617,
+      "ppl": 13.197351228693055,
+      "sha256": "88524a3ac941316699b3c73ac41a50def0268e78db70eb708f129fcf1f7f7d2b",
+      "seconds": 436.0
+    },
+    "en": {
+      "blocks": 976,
+      "tokens_scored": 998448,
+      "loss": 3.0344292101312855,
+      "ppl": 20.789108299877178,
+      "sha256": "05e50707dce7552470ff52ca13c051742c8171c7b1a632bd0efa00d4ea7f67a3",
+      "seconds": 434.7
+    }
+  },
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.25.1",
+    "peft": "0.22.0",
+    "cuda": "13.0",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "trl": "1.19.0",
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "bf16_native": false,
+    "git_commit": null
+  }
+}

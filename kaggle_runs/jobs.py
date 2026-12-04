@@ -54,4 +54,18 @@ JOBS: dict[str, dict] = {
             ["cleanup", "rm -rf $RUNS/*/final $RUNS/*/merged $RUNS/*/checkpoint-*"],
         ],
     },
+    # Session 3: Q1 (plan Step 5). Three CPT runs that differ only in the Urdu share, 30M tokens each (457 steps;
+    # session2 measured 3,300 tokens/s on T4 x2, so about 2.5 h a run), then their held-out perplexity. About 8.7 h
+    # of the 12 h session limit. u75 goes first: it is the likeliest pick for cpt-sft, so it should be done even if
+    # the session dies. final/ and merged/ stay in the session's output: session4 starts cpt-sft from the chosen one.
+    "session3": {
+        "datasets": ["cpt", "code"],
+        "steps": [
+            *[[f"cpt-{mix}", f"accelerate launch --num_processes 2 train/cpt.py --data-dir $DATA --mix {mix} --merge "
+                             f"--out-dir $RUNS"] for mix in ("u75", "u50", "u100")],
+            ["ppl-q1", "python eval/perplexity.py --data-dir $DATA --runs-dir $RUNS --out-dir $OUT/ppl "
+                       "--models cpt-u50 cpt-u75 cpt-u100"],
+            ["cleanup", "rm -rf $RUNS/*/checkpoint-*"],
+        ],
+    },
 }
