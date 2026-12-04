@@ -14,7 +14,8 @@ The brief is docs/project_brief.md; the plan and step list is docs/plan.md. Do n
 ## How we work
 - Python 3.12 with uv. Plain scripts with argparse CLIs and --help; type hints; logging, not prints, in long jobs.
 - Stream big files; never load the 1.3 GB corpus into memory.
-- GPU jobs (CPT, SFT, evaluation over every model) are not run by Claude. Write the script, smoke-test it on the laptop with a tiny model or --limit, then give the exact command or notebook cell for Kaggle.
+- GPU jobs (CPT, SFT, evaluation over every model) run on Kaggle, and Claude launches them itself (user decision, 2026-12-04): write the script, smoke-test it on the laptop with a tiny model or --limit, then push it with `kaggle_runs/push.py` (Kaggle CLI; docs/kaggle.md), watch it and bring the results back. Standing permission covers the runs in docs/plan.md; ask first for anything outside the plan or anything that would go over the week's 30 GPU hours.
+- Kaggle datasets are always private (never `--public`): the CPT data comes from the A1 corpus (rule 1). The code goes up as a dataset made from committed files only.
 - Every module gets tests in tests/; run pytest -q before calling a step done.
 - Log each decision with its evidence in docs/decisions.md.
 - The user commits. Claude never runs git commit; after each commit-sized chunk it writes the message to a file and gives `git add` + `git commit -F <file>`.

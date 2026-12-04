@@ -2,6 +2,20 @@
 
 GPU jobs (CPT, SFT, evaluation) run in a Kaggle notebook. Settings: **Accelerator: GPU T4 x2**, **Internet: on**. The free quota is 30 GPU hours a week, and a session lasts at most 12 hours.
 
+## How runs are launched now
+
+Since 2026-12-04 Claude launches the runs from the laptop with the Kaggle CLI (decisions, "Kaggle runs launched by Claude"):
+
+```bash
+.venv/bin/python kaggle_runs/push.py datasets              # private datasets urdu-qwen-cpt, -sft, -code
+.venv/bin/python kaggle_runs/push.py datasets --only code  # after each commit that changes code a job runs
+.venv/bin/python kaggle_runs/push.py launch session1       # a job of kaggle_runs/jobs.py, GPU T4 x2
+.venv/bin/python kaggle_runs/push.py status session1
+.venv/bin/python kaggle_runs/push.py fetch session1        # results/, runs/*/{config,log,metrics}, logs/kaggle/
+```
+
+The notebook cells below do the same by hand, and still work if the CLI is unavailable.
+
 ## 1. Data: a private Kaggle dataset
 
 On the laptop, after Step 3:

@@ -171,6 +171,20 @@ Each entry: the decision, the evidence or reason, and its status. The newest ent
     - Instruct stops by itself when it is done: "The capital of Pakistan is Islamabad." took 7 tokens. In Urdu it rambles in lists and drifts into Persian forms ("است", "کرده‌ام", "دارد"). In English it adds false detail: the Indus "flows through Punjab, Haryana, and Uttar Pradesh".
     - These are the failure cases the report needs. The Persian drift does not show in the script-share metric (same alphabet), so the judge's fluency score has to catch it.
 
+## Kaggle runs launched by Claude (2026-12-04)
+
+- **User decision:** Claude uploads the data and launches the GPU runs itself, with standing permission for the runs in plan.md. It asks first only for runs outside the plan or over the week's 30 GPU hours. CLAUDE.md is updated to match.
+- **How:** the Kaggle CLI, already logged in on the laptop. `kaggle_runs/push.py` stages and uploads the datasets, pushes a job and fetches its output. `kaggle_runs/jobs.py` lists each session's steps, and `kaggle_runs/runner.py` runs them on Kaggle.
+- **Datasets are private, always.** `kaggle datasets create` is private by default, and `push.py` never passes `--public` (a test checks).
+  - `urdu-qwen-cpt` holds A1 tokens, Makhzan included (rule 1).
+  - `urdu-qwen-sft` holds non-commercial and share-alike sources (Step 6).
+  - `urdu-qwen-code` is `git archive HEAD` with a `VERSION` file naming the commit, so only committed code runs on Kaggle, and every result can be traced to a commit. No GitHub token is needed.
+- **One session per job, as a script kernel on GPU T4 x2 with internet.**
+  - A failed step is logged, and the next one still runs: a benchmark failure should not cost the evaluation behind it.
+  - The Hugging Face cache goes to the largest disk outside `/kaggle/working`, because the judge model is 24 GB and `/kaggle/working` is the saved output.
+  - Weights stay on Kaggle. `fetch` copies `results/` into the repo, each run's `config.json`, `log.jsonl` and `metrics.json` into `runs/`, and the logs into `logs/kaggle/<job>/`.
+- **The folder is `kaggle_runs/`, not `kaggle/`:** a `kaggle/` folder on the path would shadow the `kaggle` package.
+
 ## Corpus rebuild, Step 1 audit and Step 3 run (2026-12-04)
 
 - **Corpus rebuilt from A1's raw bundle** (the final Drive folder is not shared with us). The bundle passed its `SHA256SUMS` and, once restored into the A1 clone, `EXPECTED_SHA256`. A1's pipeline (extract, normalize and language filter, dedup, budget, split) ran in 56 minutes on the laptop. **`train.txt` sha256 is `aec4bbb7…5203c6`, the value in A1's `tokenizer/train_log.json`**, so the corpus is byte for byte A1's. Totals match A1's data card: train 941,950 docs / 1,273.55 MB, val 9,613 / 13.43, test 9,613 / 12.87.

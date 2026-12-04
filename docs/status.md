@@ -2,20 +2,20 @@
 
 Last updated 2026-12-04 (end of day). The plan is in [plan.md](plan.md), and the reasons behind each choice are in [decisions.md](decisions.md).
 
-## Resume here (session 2026-12-04, Step 9)
+## Resume here (session 2026-12-04, Kaggle automation)
 
-**Done in this session:** Step 9, the evaluation code, written and tested (`tests/test_eval.py`; real base and Instruct checked on 6 prompts on the CPU):
-- `eval/perplexity.py`, `eval/generate.py` and `eval/judge.py` run on Kaggle;
-- `eval/auto_metrics.py` and `judge.py summarize` run on the laptop.
+**Done in this session:**
+- Step 9 committed (`6d7644f`).
+- **Claude now launches the Kaggle runs itself** (user decision 2026-12-04). It has standing permission for the runs in plan.md, and asks first only for runs outside the plan or over the week's 30 GPU hours. CLAUDE.md is updated; how it works is in decisions.md, "Kaggle runs launched by Claude", and `kaggle_runs/`.
+- Private datasets uploaded and ready: `urdu-qwen-cpt`, `urdu-qwen-sft`, and `urdu-qwen-code` (commit `6d7644f`).
+- **Job `session1` launched** on GPU T4 x2: the Step 4 CPT and SFT benchmarks, perplexity and replies for base and Instruct, and the 2-prompt judge smoke test. Check it with `.venv/bin/python kaggle_runs/push.py status session1`.
 
-Two user decisions (2026-12-04): **no paid API**, so the judge is the open `google/gemma-4-12B-it`, 4-bit on a free Kaggle T4; and **Instruct gets its own default system prompt**. The reasons are in decisions.md, "Step 9". `docs/kaggle.md` section 6 has the evaluation cells. Nothing is running in the background.
-
-**Check first:** `git status`. If the Step 9 files are uncommitted, commit them with the message in `.git/COMMIT_STEP9.txt`.
+**Check first:** `git status`. If `kaggle_runs/`, `tests/test_kaggle_runs.py`, CLAUDE.md and the docs are uncommitted, commit them with the message in `.git/COMMIT_KAGGLE.txt`. After any commit that changes code a job runs, upload a new code version: `push.py datasets --only code`.
 
 **Next:**
-1. User, on Kaggle, in one session: the Step 4 benchmark (docs/kaggle.md sections 1–3), then the base and Instruct part of section 6 (perplexity, replies, and the 2-prompt judge smoke test). Send back the benchmark files, `results/`, and the judge smoke file with how long it took.
-2. Claude, with those: fix the CPT token budget and SFT epochs; check the judge's raw replies (format, Urdu reading, speed) before the full judge run.
-3. Step 10 adds a human check of the judge: the user rates a blind sample of judgments, for the report's judge-agreement figure. Claude writes the sampling script when the judge results exist.
+1. When session1 has finished: `push.py fetch session1`. Read `logs/kaggle/session1/steps.json` and the logs.
+2. With the benchmark numbers, fix the CPT token budget (rebuild the mixes with `--budget` if more fits) and the SFT epochs. Check the judge smoke test: reply format, how it reads Urdu, speed.
+3. Then the next jobs, added to `kaggle_runs/jobs.py`: the three Q1 CPT runs and `sft-direct`, then `cpt-sft` and the full evaluation (Step 10).
 
 **Where things are outside this repo:** the A1 clone `~/Desktop/LLM/urdu-bpe/` (with the restored raw data and `data/final/`), the raw bundle `~/Desktop/LLM/urdu-bpe-share-20261012/` (the two Drive zips are still in `~/Downloads` and can be deleted), and the unzipped A1 submission `~/Desktop/urdu_bpe_456094/`. All of it is private (Makhzan): never upload or commit it.
 
@@ -31,7 +31,7 @@ Two user decisions (2026-12-04): **no paid API**, so the judge is the open `goog
 | 6 | `prep/build_sft_data.py`, `prep/sft_sources.py`, `prep/decontam.py`: bilingual SFT data (8 pinned open sources, ~20k examples per language) | **built** 2026-12-04: train 39,106 examples (12.05M tokens, Urdu 47.8% of tokens), val 1,019; `data/sft/`, `results/sft_data.json`, `docs/sft_data_card.md` |
 | 7 | `train/sft.py`: SFT trainer (TRL, loss on assistant turns only, LoRA r 64, 2 epochs, 64 conversations per step, per-language val loss) | committed; checked on the laptop (tiny model tests; real Qwen2.5-0.5B, 2 CPU steps); **Kaggle SFT benchmark not run yet** |
 | 8 | `eval/build_prompts.py`: 72 eval prompts (QA, summarization, translation x Urdu, English x 12) in `eval/prompts.jsonl` | built and reviewed (Claude excluded 2; the user checked all 72 and the QA references on 2026-12-04) |
-| 9 | `eval/`: `models.py`, `perplexity.py`, `generate.py`, `auto_metrics.py`, `judge.py` (Gemma 4 12B, pointwise + Q2 pairwise) | written and tested; real base and Instruct checked on 6 prompts (CPU); **not run on Kaggle yet** |
+| 9 | `eval/`: `models.py`, `perplexity.py`, `generate.py`, `auto_metrics.py`, `judge.py` (Gemma 4 12B, pointwise + Q2 pairwise) | committed; real base and Instruct checked on 6 prompts (CPU); base/Instruct part running in Kaggle job `session1` |
 
 `pytest -q`: 5,169 passed.
 
