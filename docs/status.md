@@ -14,7 +14,9 @@ Last updated 2026-12-04. The plan is in [plan.md](plan.md), and the reasons behi
 
 | 6 | `prep/build_sft_data.py`, `prep/sft_sources.py`, `prep/decontam.py`: bilingual SFT data (8 pinned open sources, ~20k examples per language) | written; smoke build OK (3,000 records per source); **final build waits for Step 8 (eval prompts) and the corpus (A1 val/test decontamination)** |
 
-`pytest -q`: 5,149 passed.
+| 8 | `eval/build_prompts.py`: 72 eval prompts (QA, summarization, translation x Urdu, English x 12) in `eval/prompts.jsonl` | built; Claude read all of them and excluded 2; **the user's review is still to do** (`data/eval/review.md`) |
+
+`pytest -q`: 5,158 passed.
 
 ## Blocked on: the A1 corpus
 
@@ -56,9 +58,9 @@ Steps 1 and 3 need `train.txt`, `val.txt`, `test.txt` and `manifest.json` (and `
 6. **Steps that don't need the corpus or a GPU and can go in parallel:**
    - **Step 6:** code done. Final build, once Step 8 and the corpus are in: `.venv/bin/python prep/build_sft_data.py` (about 15 min; it downloads about 0.6 GB of sources). It writes `data/sft/`, `results/sft_data.json` and `docs/sft_data_card.md`.
    - **Step 7:** SFT trainer (TRL, loss on assistant turns only).
-   - **Step 8:** the 60+ bilingual eval prompts.
+   - **Step 8:** built. **Review** `data/eval/review.md`: put any rejected id in `eval/excluded.json` with a reason (or fix `eval/qa_items.jsonl`), then rerun `.venv/bin/python eval/build_prompts.py`.
    - **Step 9:** eval code (perplexity, generation, judge, language consistency).
-   - **Next:** Step 8 (the eval prompts), which the final SFT build needs. XL-Sum Urdu val/test and urdu-instruct's test split are unused by SFT and can supply Urdu summarization and QA items with references.
+   - **Next:** Step 7 (SFT trainer) or Step 9 (eval code). Step 9's judge must score summaries against the article, not only XL-Sum's reference (see decisions, Step 8).
 7. Steps 10–13: Q2 runs and final evaluation, Hub upload, Gradio demo, report.
 
 ## Decisions still open

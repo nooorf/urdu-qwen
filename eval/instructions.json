@@ -1,0 +1,21 @@
+{
+  "_about": "Fixed instructions of the eval prompts, one per task and language (eval/build_prompts.py). Kept here so that source code holds no Urdu characters (CLAUDE.md). Written with ensure_ascii, so the file itself is ASCII. QA prompts are the question alone.",
+  "summarization": {
+    "en": {
+      "text": "Summarize the following news article in one or two sentences."
+    },
+    "ur": {
+      "text": "\u0645\u0646\u062f\u0631\u062c\u06c1 \u0630\u06cc\u0644 \u062e\u0628\u0631 \u06a9\u0627 \u0627\u06cc\u06a9 \u06cc\u0627 \u062f\u0648 \u062c\u0645\u0644\u0648\u06ba \u0645\u06cc\u06ba \u062e\u0644\u0627\u0635\u06c1 \u06a9\u0631\u06cc\u06ba\u06d4",
+      "gloss": "Summarize the following news in one or two sentences."
+    }
+  },
+  "translation": {
+    "en": {
+      "text": "Translate the following Urdu text into English."
+    },
+    "ur": {
+      "text": "\u0645\u0646\u062f\u0631\u062c\u06c1 \u0630\u06cc\u0644 \u0627\u0646\u06af\u0631\u06cc\u0632\u06cc \u0645\u062a\u0646 \u06a9\u0627 \u0627\u0631\u062f\u0648 \u0645\u06cc\u06ba \u062a\u0631\u062c\u0645\u06c1 \u06a9\u0631\u06cc\u06ba\u06d4",
+      "gloss": "Translate the following English text into Urdu."
+    }
+  }
+}

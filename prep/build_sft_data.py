@@ -15,7 +15,8 @@ record is kept only if it passes, in this order (rejections are counted by reaso
    language opposite to the quoted source text). A reply counts as Urdu if at least --urdu-min of its
    letters are Arabic-script, and as English if at most --english-max are;
 6. not a duplicate of a kept example (same user turns, compared as words);
-7. no overlap with the eval prompts (any shared word 8-gram, or a short eval text word for word);
+7. no overlap with the eval prompts' inputs and references (any shared word 8-gram, or a short
+   eval text word for word);
 8. no overlap with held-out text (A1 val/test, FineWeb val/test; shared word 13-grams);
 9. at most --max-tokens tokens in Qwen's chat template (default system prompt included). Nothing
    is truncated, so no reply is cut off.
@@ -67,7 +68,7 @@ LATIN_LETTER = regex.compile(r"[\p{Script=Latin}&&\p{L}]", regex.V1)
 CONTROL = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f]")
 BOILERPLATE_EN = re.compile(r"(?i)\b(?:open ?ai|chat ?gpt|gpt-?3(?:\.5)?|gpt-?4|as an ai\b|ai language model"
                             r"|language model (?:trained|developed|created) by)")
-EVAL_META_KEYS = frozenset({"id", "lang", "language", "task", "category", "source", "license", "licence", "notes"})
+EVAL_TEXT_KEYS = ("input", "reference")
 
 
 @dataclass(frozen=True)
@@ -186,22 +187,19 @@ def dedup_key(msgs: Sequence[dict[str, str]], msg_words: Sequence[list[str]]) ->
 # Decontamination indexes
 
 def eval_texts(path: Path) -> Iterator[str]:
-    """Every string in eval/prompts.jsonl except metadata fields (ids, language, task, ...)."""
-    def strings(v: Any) -> Iterator[str]:
-        if isinstance(v, str):
-            yield v
-        elif isinstance(v, list):
-            for x in v:
-                yield from strings(x)
-        elif isinstance(v, dict):
-            for k, x in v.items():
-                if k not in EVAL_META_KEYS:
-                    yield from strings(x)
+    """The input and reference of every item of eval/prompts.jsonl (Step 8).
 
+    Not the instruction: a generic one ("Summarize the following article ...") shared with SFT
+    examples is not contamination. QA items have no instruction: the question is the input.
+    """
     with open(path, encoding="utf-8") as fh:
         for line in fh:
             if line.strip():
-                yield from strings(json.loads(line))
+                item = json.loads(line)
+                for k in EVAL_TEXT_KEYS:
+                    v = item.get(k)
+                    if isinstance(v, str) and v.strip():
+                        yield v
 
 
 def heldout_files(a1_dir: Path, english_dir: Path) -> list[Path]:

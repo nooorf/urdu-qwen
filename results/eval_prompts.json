@@ -1,0 +1,86 @@
+{
+  "step": 8,
+  "items": 72,
+  "cells": {
+    "qa/ur": {
+      "items": 12,
+      "prompt_tokens_p50": 25,
+      "prompt_tokens_max": 52,
+      "reference_chars_p50": 20
+    },
+    "qa/en": {
+      "items": 12,
+      "prompt_tokens_p50": 10,
+      "prompt_tokens_max": 16,
+      "reference_chars_p50": 22
+    },
+    "summarization/ur": {
+      "items": 12,
+      "prompt_tokens_p50": 509,
+      "prompt_tokens_max": 599,
+      "reference_chars_p50": 115
+    },
+    "summarization/en": {
+      "items": 12,
+      "prompt_tokens_p50": 438,
+      "prompt_tokens_max": 574,
+      "reference_chars_p50": 129
+    },
+    "translation/ur": {
+      "items": 12,
+      "prompt_tokens_p50": 78,
+      "prompt_tokens_max": 89,
+      "reference_chars_p50": 213
+    },
+    "translation/en": {
+      "items": 12,
+      "prompt_tokens_p50": 98,
+      "prompt_tokens_max": 179,
+      "reference_chars_p50": 143
+    }
+  },
+  "excluded": {
+    "sum-en-uk-england-london-46184145": "the article starts with a byline and Twitter handle, and the reference is in the first person (\"told me\")",
+    "tr-en-test-en-literary_fight_above_the_trees_chunk_2_words_991-865": "all-caps shouting around an invented word (\"CORRUPTIIDS\"): the English reference tests casing more than translation"
+  },
+  "sources": {
+    "qa": "eval/qa_items.jsonl (hand-written)",
+    "xlsum": {
+      "repo": "csebuetnlp/xlsum",
+      "license": "CC-BY-NC-SA-4.0",
+      "ur": {
+        "file": "data/urdu_XLSum_v2.0.tar.bz2",
+        "revision": "30fece425f9a3866e04321773ca7a80056d55ca6"
+      },
+      "en": {
+        "file": "english/test/0000.parquet",
+        "revision": "ab04842511fc357feae53281fd104aa3c36dff07",
+        "note": "the Hub's parquet conversion (refs/convert/parquet) of the same test split"
+      }
+    },
+    "wmt24pp": {
+      "repo": "google/wmt24pp",
+      "license": "Apache-2.0",
+      "file": "en-ur_PK.jsonl",
+      "revision": "fd7405c06494bc66a57b25f55d217a72f96e60dc",
+      "domains": [
+        "news",
+        "literary"
+      ]
+    }
+  },
+  "filters": {
+    "per_cell": 12,
+    "min_tokens": 150,
+    "max_tokens": 600,
+    "min_words": 12,
+    "max_words": 45,
+    "per_doc": 2
+  },
+  "file": {
+    "path": "eval/prompts.jsonl",
+    "sha256": "4b6d3214e38efbfe4778211c4cc2f870321784e13ae63913530df53ea7578efc"
+  },
+  "command": "eval/build_prompts.py",
+  "created_utc": "2026-12-04T06:35:19Z"
+}

@@ -284,10 +284,12 @@ def test_build_writes_both_halves_and_a_card(tmp_path: Path) -> None:
     assert "org/u" in card and "CC-BY-4.0" in card and f"{t['train']['examples']:,}" in card
 
 
-def test_eval_texts_skip_metadata(tmp_path: Path) -> None:
+def test_eval_texts_are_inputs_and_references(tmp_path: Path) -> None:
     p = tmp_path / "prompts.jsonl"
-    p.write_text(json.dumps({"id": "q1", "lang": "ur", "task": "qa", "prompt": "P", "reference": "R", "references": ["A", "B"]}) + "\n\n")
-    assert sorted(eval_texts(p)) == ["A", "B", "P", "R"]
+    rows = [{"id": "s1", "lang": "en", "task": "summarization", "instruction": "Summarize this.", "input": "I", "prompt": "Summarize this.\n\nI", "reference": "R"},
+            {"id": "q1", "lang": "en", "task": "qa", "instruction": "", "input": "Q?", "prompt": "Q?", "reference": ""}]
+    p.write_text("".join(json.dumps(r) + "\n" for r in rows) + "\n")
+    assert list(eval_texts(p)) == ["I", "R", "Q?"]
 
 
 def test_heldout_texts_read_a1_and_fineweb_files(tmp_path: Path) -> None:
