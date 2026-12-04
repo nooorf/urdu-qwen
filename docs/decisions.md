@@ -76,6 +76,35 @@ Each entry: the decision, the evidence or reason, and its status. The newest ent
 - **Split.** 2.5% of each source goes to val, by hash of the example id, for the SFT validation loss. train is written in hash order, so the languages are interleaved.
 - **Known limits.** Urdu has no multi-turn data; Urdu multi-turn ability rests on transfer from the English conversations. A tenth of urdu-instruct is short ethics refusals (9,002 of 51,686 in the source), which may make the model refuse more in Urdu; Step 10 checks for this in the failure cases.
 
+## Step 7: SFT trainer
+
+- **TRL `SFTTrainer` with loss on assistant turns only** (`assistant_only_loss`). Qwen's template has no `{% generation %}` markers, so TRL 1.19 swaps in its training copy of the Qwen2.5-base template. Checked on real SFT examples:
+  - it renders the same token ids as Qwen's own template;
+  - the trained tokens are each reply plus its closing `<|im_end|>\n`, so the model learns to stop;
+  - nothing of the system or user turns is trained.
+
+  The saved tokenizer keeps Qwen's own template. A test counts the trained tokens independently.
+- **System prompt: the template's default, "You are a helpful assistant."** It is the Qwen2.5-0.5B (base) tokenizer's default, the one Step 6 counted tokens with, so every example fits in 1,024 tokens. The SFT data has no system turns (Step 6 folded smol-summarize's into the user turn), so every example gets the same one. Step 9 must prompt `sft-direct`, `cpt-sft` and `base` with this template. Qwen2.5-0.5B-Instruct's own default is different ("You are Qwen, created by Alibaba Cloud. …"); Step 9 decides which one it gets.
+- **Same LoRA as CPT: r = 64, alpha = 128, dropout 0.05, all seven projections** (35.2M trainable parameters, checked on the real model). One LoRA setting for the whole project means one fewer choice to justify. At 0.5B a lower rank would save almost nothing.
+- **Optimization:** AdamW at 2e-4, 3% warmup, cosine to 0, no weight decay, clipping at 1.0, seed 1337: the CPT values.
+  - 2 epochs. 39,106 examples is a mid-sized set for a 0.5B model; SmolLM2's SFT used 2 epochs on SmolTalk.
+  - A global batch of 64 conversations (about 19.7k tokens on average), so 612 steps per epoch and 1,224 in all. Accumulation adapts to one or two GPUs.
+  - The loss is the mean over the step's trained tokens, so long and short replies weigh per token.
+  - The final checkpoint is kept, not the best by val loss: Q2 compares both runs at the same step.
+- **Batching: length-grouped, padded, no truncation.**
+  - Padding-free and packed batches need flash attention to keep examples apart, and the T4 has none. Random batches of 8 would be about two thirds padding (median 250–450 tokens, maximum 1,024), so batches are grouped by length (`group_by_length`).
+  - An example longer than 1,024 tokens stops the run instead of being cut; Step 6 already drops them.
+  - All examples are used: the last micro-batch of an epoch is short. `dataloader_drop_last` would also have dropped val examples.
+- **Validation:** loss on the Urdu and English halves of `val.jsonl` (457 and 562 conversations), at step 0 (the starting model) and every 100 steps, logged to `log.jsonl` as for CPT.
+- **Provenance:** the trainer refuses SFT data whose sha256 differs from `meta.json` or that comes from a test build (no decontamination). `config.json` records:
+  - the sha256 of both files and the token counts (total and trained);
+  - the starting model; for a CPT `merged/` folder, also that run's name, final val losses and tokens.
+- **Generation:** `final/` and `merged/` hold a generation config that stops at `<|im_end|>` or `<|endoftext|>`. The base model's config stops only at `<|endoftext|>` and would run on past the end of the reply.
+- **Q2.** `sft-direct` starts from Qwen2.5-0.5B at the pinned revision; `cpt-sft` starts from the chosen CPT run's `merged/`. Every other argument is the same. `sft-direct` does not depend on CPT, so it can run as soon as the benchmark is done.
+- **Laptop check (2026-12-04).**
+  - Real Qwen2.5-0.5B, 2 steps on CPU with 16 real examples: it loads, trains, evaluates per language and merges. Its val losses there cover only 2 conversations per language; the Kaggle benchmark's step-0 lines give the base model's loss on the whole val set.
+  - The tests (`tests/test_sft.py`) use a tiny random Qwen2 with the real tokenizer, covering masking, logs, saving, resuming, the data checks and the length limit.
+
 ## Step 8: eval prompts
 
 - **72 prompts: 3 tasks (QA, summarization, translation) x 2 languages x 12** (`eval/build_prompts.py` writes `eval/prompts.jsonl`; numbers in `results/eval_prompts.json`). The brief asks for 50+; 12 per cell gives every task-language cell enough items to report on its own. An item's `lang` is the language of its instruction and the language its reply must be in, so the language-consistency metric (Step 9) needs no per-task rule.

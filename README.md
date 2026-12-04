@@ -61,6 +61,16 @@ Each step's command, in order. Steps marked GPU run on Kaggle or Colab.
 # Step 4 (GPU): CPT trainer; first a throughput benchmark, then one run per mix. Kaggle cells: docs/kaggle.md
 python train/cpt.py --mix u75 --max-steps 20 --run-name bench     # throughput, memory, step-0 val losses
 accelerate launch --num_processes 2 train/cpt.py --mix u75 --merge # full run on 2 GPUs -> runs/cpt-u75/
+
+# Step 8: the 72 bilingual eval prompts (QA, summarization, translation; Urdu and English)
+.venv/bin/python eval/build_prompts.py     # writes eval/prompts.jsonl and results/eval_prompts.json
+
+# Step 6: bilingual SFT data from 8 pinned open sources, decontaminated against Step 8 and the held-out text
+.venv/bin/python prep/build_sft_data.py    # needs Steps 1-3 and 8; writes data/sft/, results/sft_data.json, docs/sft_data_card.md
+
+# Step 7 (GPU): SFT trainer, loss on assistant turns only. Q2 runs it from the base and from the chosen CPT checkpoint
+accelerate launch --num_processes 2 train/sft.py --run-name sft-direct --merge
+accelerate launch --num_processes 2 train/sft.py --model runs/cpt-u75/merged --run-name cpt-sft --merge
 ```
 
 ## Credits

@@ -52,14 +52,26 @@ def pick_precision(requested: str) -> str:
 class JsonlLogger(TrainerCallback):
     """Appends every log entry (train loss, lr, eval losses) to a JSONL file as it happens, so the loss curves
     survive a session that dies mid-run; also times the training steps alone (no evaluation, no saving) and
-    stops the run if the training loss is not finite."""
+    stops the run if the training loss is not finite.
 
-    def __init__(self, path: Path, tokens_per_step: int) -> None:
+    tokens_per_step: the fixed tokens of one optimizer step (CPT). None when steps vary in length (SFT): the
+    throughput then comes from the Trainer's own count (include_num_input_tokens_seen), from this session's start."""
+
+    def __init__(self, path: Path, tokens_per_step: int | None) -> None:
         self.path = Path(path)
         self.tokens_per_step = tokens_per_step
         self.train_seconds = 0.0
         self.steps_timed = 0
+        self.tokens_at_start = 0
         self._t: float | None = None
+
+    def on_train_begin(self, args, state, control, **kw):  # noqa: ANN001
+        self.tokens_at_start = int(state.num_input_tokens_seen or 0)
+
+    def tokens_timed(self, state) -> int:  # noqa: ANN001
+        if self.tokens_per_step is not None:
+            return self.steps_timed * self.tokens_per_step
+        return int(state.num_input_tokens_seen or 0) - self.tokens_at_start
 
     def _sync(self) -> None:
         if torch.cuda.is_available():
@@ -83,8 +95,8 @@ class JsonlLogger(TrainerCallback):
             logs["stopped"] = "non-finite training loss"
         for key in [k for k in logs if k.startswith("eval_") and k.endswith("_loss")]:
             logs[key.removesuffix("_loss") + "_ppl"] = math.exp(min(50.0, logs[key]))
-        if self.steps_timed:
-            logs["train_tokens_per_second"] = round(self.steps_timed * self.tokens_per_step / self.train_seconds, 1)
+        if self.steps_timed and self.train_seconds:
+            logs["train_tokens_per_second"] = round(self.tokens_timed(state) / self.train_seconds, 1)
         if state.is_world_process_zero:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             with open(self.path, "a", encoding="utf-8") as f:
