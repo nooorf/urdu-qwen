@@ -14,7 +14,7 @@ Last updated 2026-12-04. The plan is in [plan.md](plan.md), and the reasons behi
 
 | 6 | `prep/build_sft_data.py`, `prep/sft_sources.py`, `prep/decontam.py`: bilingual SFT data (8 pinned open sources, ~20k examples per language) | written; smoke build OK (3,000 records per source); **final build waits for Step 8 (eval prompts) and the corpus (A1 val/test decontamination)** |
 
-| 8 | `eval/build_prompts.py`: 72 eval prompts (QA, summarization, translation x Urdu, English x 12) in `eval/prompts.jsonl` | built; Claude read all of them and excluded 2; **the user's review is still to do** (`data/eval/review.md`) |
+| 8 | `eval/build_prompts.py`: 72 eval prompts (QA, summarization, translation x Urdu, English x 12) in `eval/prompts.jsonl` | built and reviewed (Claude excluded 2; the user checked all 72 and the QA references on 2026-12-04) |
 
 `pytest -q`: 5,158 passed.
 
@@ -23,7 +23,7 @@ Last updated 2026-12-04. The plan is in [plan.md](plan.md), and the reasons behi
 Steps 1 and 3 need `train.txt`, `val.txt`, `test.txt` and `manifest.json` (and `SHA256SUMS`, if available) in `data/a1/`. None of them are on this Mac.
 
 - **Preferred: the final Drive folder.** A1 uploaded the finished split (train/val/test.txt, train/val.bin, meta.json, manifest.json, SHA256SUMS) to a Drive folder shared with course staff. **Found 2026-12-04, but we have no access:** the link is in the "Data access" section of `~/Desktop/urdu_bpe_456094/README.md` (the unzipped A1 submission), and the folder is not shared with us. So we rebuild (below).
-- **Fallback, in progress: rebuild from the raw bundle.** A Drive folder shared with us, "Urdu BPE: raw data bundle (2026-10-12)", holds A1's raw inputs: the Wikipedia dump, UFAL, Urdu News 1M, FineWeb-2 Urdu, Makhzan and our VOA/Hum Sub scrape. It is being downloaded. Its `SHA256SUMS` (12 raw files) is in `~/Downloads`. Checked 2026-12-04: the A1 clone's `clean/` code is identical to the submitted zip, its `.venv` is set up, and its tests pass (5,644 passed; `tests/test_analysis.py` and `tests/test_bpe_analysis.py` need `requirements-analysis.txt` and are not needed for the rebuild). A1's cleaning is deterministic, so the rebuild should reproduce the corpus byte for byte. It needs about 1–1.5 h and about 15 GB of disk. In the A1 clone:
+- **Fallback, in progress: rebuild from the raw bundle.** A Drive folder shared with us, "Urdu BPE: raw data bundle (2026-10-12)", holds A1's raw inputs: the Wikipedia dump, UFAL, Urdu News 1M, FineWeb-2 Urdu, Makhzan and our VOA/Hum Sub scrape. Downloaded 2026-12-04 (two Drive zips), extracted to `~/Desktop/LLM/urdu-bpe-share-20261012/`, and restored into the A1 clone with its `restore.sh`: every file passed `SHA256SUMS` and `EXPECTED_SHA256`. The rebuild pipeline below was started the same day. Checked 2026-12-04: the A1 clone's `clean/` code is identical to the submitted zip, its `.venv` is set up, and its tests pass (5,644 passed; `tests/test_analysis.py` and `tests/test_bpe_analysis.py` need `requirements-analysis.txt` and are not needed for the rebuild). A1's cleaning is deterministic, so the rebuild should reproduce the corpus byte for byte. It needs about 1–1.5 h and about 15 GB of disk. In the A1 clone:
 
   ```bash
   cd ~/Desktop/LLM/urdu-bpe
@@ -58,7 +58,7 @@ Steps 1 and 3 need `train.txt`, `val.txt`, `test.txt` and `manifest.json` (and `
 6. **Steps that don't need the corpus or a GPU and can go in parallel:**
    - **Step 6:** code done. Final build, once Step 8 and the corpus are in: `.venv/bin/python prep/build_sft_data.py` (about 15 min; it downloads about 0.6 GB of sources). It writes `data/sft/`, `results/sft_data.json` and `docs/sft_data_card.md`.
    - **Step 7:** SFT trainer (TRL, loss on assistant turns only).
-   - **Step 8:** built. **Review** `data/eval/review.md`: put any rejected id in `eval/excluded.json` with a reason (or fix `eval/qa_items.jsonl`), then rerun `.venv/bin/python eval/build_prompts.py`.
+   - **Step 8:** done and reviewed. To change an item later: put its id in `eval/excluded.json` with a reason (or fix `eval/qa_items.jsonl`), then rerun `.venv/bin/python eval/build_prompts.py`.
    - **Step 9:** eval code (perplexity, generation, judge, language consistency).
    - **Next:** Step 7 (SFT trainer) or Step 9 (eval code). Step 9's judge must score summaries against the article, not only XL-Sum's reference (see decisions, Step 8).
 7. Steps 10–13: Q2 runs and final evaluation, Hub upload, Gradio demo, report.
