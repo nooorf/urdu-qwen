@@ -12,7 +12,9 @@ Last updated 2026-12-04. The plan is in [plan.md](plan.md), and the reasons behi
 | 3 | `prep/build_cpt_data.py`: u50/u75/u100 mixes (30M tokens each) and held-out val/test streams | committed; **not run yet (needs the corpus and Step 1)** |
 | 4 | `train/cpt.py`: LoRA CPT trainer; `docs/kaggle.md`: how to run it on Kaggle | committed; checked on the laptop with real Qwen2.5-0.5B (3 CPU steps); **Kaggle benchmark not run yet** |
 
-`pytest -q`: 5,126 passed.
+| 6 | `prep/build_sft_data.py`, `prep/sft_sources.py`, `prep/decontam.py`: bilingual SFT data (8 pinned open sources, ~20k examples per language) | written; smoke build OK (3,000 records per source); **final build waits for Step 8 (eval prompts) and the corpus (A1 val/test decontamination)** |
+
+`pytest -q`: 5,149 passed.
 
 ## Blocked on: the A1 corpus
 
@@ -52,11 +54,11 @@ Steps 1 and 3 need `train.txt`, `val.txt`, `test.txt` and `manifest.json` (and `
 4. **Step 4 benchmark on Kaggle**: 20 steps on 1 and 2 T4s, then send back both `metrics.json` files (tokens/s, peak memory, step-0 losses). That fixes the token budget. If three runs of more than 30M tokens fit in the weekly GPU hours, rebuild the mixes with `--budget`.
 5. **Step 5**: the three Q1 CPT runs (u50, u75, u100), one Kaggle version each, with `--merge`.
 6. **Steps that don't need the corpus or a GPU and can go in parallel:**
-   - **Step 6:** SFT data: open Urdu + English instruction sets, licences checked, ChatML, Urdu side normalized, decontaminated against the eval prompts.
+   - **Step 6:** code done. Final build, once Step 8 and the corpus are in: `.venv/bin/python prep/build_sft_data.py` (about 15 min; it downloads about 0.6 GB of sources). It writes `data/sft/`, `results/sft_data.json` and `docs/sft_data_card.md`.
    - **Step 7:** SFT trainer (TRL, loss on assistant turns only).
    - **Step 8:** the 60+ bilingual eval prompts.
    - **Step 9:** eval code (perplexity, generation, judge, language consistency).
-   - **Next coding session:** start with Step 6.
+   - **Next:** Step 8 (the eval prompts), which the final SFT build needs. XL-Sum Urdu val/test and urdu-instruct's test split are unused by SFT and can supply Urdu summarization and QA items with references.
 7. Steps 10–13: Q2 runs and final evaluation, Hub upload, Gradio demo, report.
 
 ## Decisions still open

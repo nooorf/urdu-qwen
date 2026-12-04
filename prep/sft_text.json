@@ -1,0 +1,72 @@
+{
+  "_about": "Urdu strings used by prep/build_sft_data.py, kept here so that source code holds no Urdu characters (CLAUDE.md). Each entry has an English gloss. Written with ensure_ascii, so the file itself is ASCII.",
+  "reasoning_labels": [
+    {
+      "from": "Reasoning:",
+      "to": "\u0648\u0636\u0627\u062d\u062a:",
+      "gloss": "Explanation:"
+    },
+    {
+      "from": "Answer:",
+      "to": "\u062c\u0648\u0627\u0628:",
+      "gloss": "Answer:"
+    }
+  ],
+  "language_names": {
+    "en": [
+      {
+        "text": "\u0627\u0646\u06af\u0631\u06cc\u0632\u06cc",
+        "gloss": "English"
+      }
+    ],
+    "ur": [
+      {
+        "text": "\u0627\u0631\u062f\u0648",
+        "gloss": "Urdu"
+      }
+    ]
+  },
+  "translation_words": [
+    {
+      "text": "\u062a\u0631\u062c\u0645\u06c1",
+      "gloss": "translation"
+    },
+    {
+      "text": "\u0645\u06cc\u06ba",
+      "gloss": "in / into"
+    }
+  ],
+  "boilerplate_ur": [
+    {
+      "text": "AI \u0644\u06cc\u0646\u06af\u0648\u06cc\u062c",
+      "gloss": "AI language (model), as in 'as an AI language model'"
+    }
+  ],
+  "xlsum_templates": [
+    {
+      "position": "before",
+      "text": "\u062f\u0631\u062c \u0630\u06cc\u0644 \u062e\u0628\u0631 \u06a9\u0627 \u062e\u0644\u0627\u0635\u06c1 \u0627\u06cc\u06a9 \u06cc\u0627 \u062f\u0648 \u062c\u0645\u0644\u0648\u06ba \u0645\u06cc\u06ba \u0644\u06a9\u06be\u06cc\u06ba\u06d4",
+      "gloss": "Summarize the following news in one or two sentences."
+    },
+    {
+      "position": "before",
+      "text": "\u0627\u0633 \u0645\u0636\u0645\u0648\u0646 \u06a9\u0627 \u0645\u062e\u062a\u0635\u0631 \u062e\u0644\u0627\u0635\u06c1 \u067e\u06cc\u0634 \u06a9\u0631\u06cc\u06ba\u06d4",
+      "gloss": "Give a short summary of this article."
+    },
+    {
+      "position": "before",
+      "text": "\u0646\u06cc\u0686\u06d2 \u062f\u06cc \u06af\u0626\u06cc \u062a\u062d\u0631\u06cc\u0631 \u06a9\u0627 \u062e\u0644\u0627\u0635\u06c1 \u0644\u06a9\u06be\u06cc\u06ba\u06d4",
+      "gloss": "Write a summary of the text below."
+    },
+    {
+      "position": "before",
+      "text": "\u0627\u0633 \u062e\u0628\u0631 \u06a9\u06d2 \u0627\u06c1\u0645 \u0646\u06a9\u0627\u062a \u0645\u062e\u062a\u0635\u0631\u0627\u064b \u0628\u06cc\u0627\u0646 \u06a9\u0631\u06cc\u06ba\u06d4",
+      "gloss": "Briefly state the main points of this news."
+    },
+    {
+      "position": "after",
+      "text": "\u0627\u0648\u067e\u0631 \u062f\u06cc \u06af\u0626\u06cc \u062e\u0628\u0631 \u06a9\u0627 \u0645\u062e\u062a\u0635\u0631 \u062e\u0644\u0627\u0635\u06c1 \u0628\u06cc\u0627\u0646 \u06a9\u0631\u06cc\u06ba\u06d4",
+      "gloss": "State a short summary of the news above."
+    }
+  ]
+}
