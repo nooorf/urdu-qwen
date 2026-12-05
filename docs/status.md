@@ -16,11 +16,9 @@ Last updated 2026-12-05. The plan is in [plan.md](plan.md), and the reasons behi
 - `pytest -q`: 5,227 passed.
 
 **Next:**
-1. The user commits (the code dataset is built from committed files only).
-2. Claude checks the result of the laptop smoke test of the fix (`train/sft.py` on real Qwen2.5-0.5B, 30 CPU steps, run in this session): do its merged model's greedy replies stop at `<|im_end|>`?
-3. Claude uploads the code (`push.py datasets --only code`), launches `push.py launch session5`, and watches the start: the SFT log line "trainable 35,194,624" (LoRA plus the 2 rows) and the first loss.
-4. When it finishes: `push.py fetch session5`. Check `steps.json`, then the replies' `finish` counts (most should now be `stop`) and the judge log ("judge loaded: N GB", out-of-memory lines). Then `eval/auto_metrics.py`, a script for `results/q2.json`, and the human check of the judge.
-5. Then Step 11 (Hub upload from session5's `final/` and `merged/`; `final/` now also needs `token_rows.safetensors`), Step 12 (demo), Step 13 (report).
+1. ~~Commit, smoke test, launch~~: done. The laptop smoke test passed: after 30 CPU steps all 6 English QA replies stop at `<|im_end|>`. The 6 Urdu replies are still repetition loops with no junk end tokens, and `<|im_end|>` ranks 2nd or 3rd after the first sentence. **session5 was launched 2026-12-05 13:06 UTC** from commit 59aec96; it found all inputs and step 1 (cpt-sft) was still running at 13:37. Expected done about 18:30-19:00 UTC; Kaggle stops it at 01:06 UTC.
+2. When it finishes: `push.py status session5`, then `push.py fetch session5`. Check `steps.json`, then the replies' `finish` counts (most should now be `stop`) and the judge log ("judge loaded: N GB", out-of-memory lines). Then `eval/auto_metrics.py`, a script for `results/q2.json`, and the human check of the judge.
+3. Then Step 11 (Hub upload from session5's `final/` and `merged/`; `final/` now also needs `token_rows.safetensors`), Step 12 (demo), Step 13 (report).
 
 **GPU hours this week:** about 16 used (session4 took 4.5 h). Session5 should take about 5.5-6 h, bringing the week to about 22 of 30.
 
