@@ -56,6 +56,13 @@ def extract_archives() -> None:
                     t.extractall(dest, filter="data")
 
 
+def find_prev_runs() -> Path | None:
+    """The runs/ folder of an earlier job attached as a kernel source: the folder holding <name>/merged/ with the
+    run's metrics.json beside it (kaggle_runs/push.py, a job's "kernels")."""
+    run = find_dir("metrics.json", lambda d: (d / "merged" / "config.json").exists())
+    return run.parent if run is not None else None
+
+
 def roomiest_cache() -> Path:
     candidates = [c for c in (Path("/kaggle/tmp"), Path("/root/.cache"), Path("/tmp")) if c.is_dir()]
     return max(candidates, key=lambda c: shutil.disk_usage(c).free) / "huggingface"
@@ -80,8 +87,10 @@ def main() -> None:
     code = find_dir("VERSION", lambda d: (d / "eval").is_dir())
     data = find_dir("manifest.json", lambda d: (d / "heldout").is_dir())
     sft = find_dir("meta.json", lambda d: (d / "train.jsonl").exists())
+    prev_runs = find_prev_runs()
     repo = WORK / "urdu-qwen"
-    status: dict = {"job": JOB, "inputs": {"code": str(code), "cpt": str(data), "sft": str(sft)}, "steps": []}
+    status: dict = {"job": JOB, "inputs": {"code": str(code), "cpt": str(data), "sft": str(sft),
+                                           "prev_runs": str(prev_runs)}, "steps": []}
     if code is None:
         status["error"] = "code dataset not found under /kaggle/input"
         (WORK / "steps.json").write_text(json.dumps(status, indent=2))
@@ -92,9 +101,11 @@ def main() -> None:
 
     env = dict(os.environ)
     env.update({"DATA": str(data), "SFT": str(sft), "RUNS": str(WORK / "runs"), "OUT": str(WORK / "results"),
+                "PREV_RUNS": str(prev_runs),
                 "HF_HOME": str(roomiest_cache()), "PYTHONUNBUFFERED": "1", "TOKENIZERS_PARALLELISM": "false",
                 "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"})
-    sh("nvidia-smi; df -h; python --version; cat VERSION; find /kaggle/input -maxdepth 3 | head -50",
+    sh("nvidia-smi; df -h; python --version; cat VERSION; find /kaggle/input -maxdepth 3 | head -50; "
+       "find /kaggle/input -type d -name merged",
        WORK / "environment.txt", env, repo)
     rc = sh("pip install -q -r requirements-gpu.txt && pip list 2>/dev/null | grep -iE "
             "'^(torch|transformers|peft|trl|accelerate|datasets|bitsandbytes|numpy) '",

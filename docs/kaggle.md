@@ -14,6 +14,8 @@ Since 2026-12-04 Claude launches the runs from the laptop with the Kaggle CLI (d
 .venv/bin/python kaggle_runs/push.py fetch session1        # results/, runs/*/{config,log,metrics}, logs/kaggle/
 ```
 
+A job that names earlier jobs under `"kernels"` in `kaggle_runs/jobs.py` gets their output attached as an input (`kernel_sources`), and its steps find that job's `runs/` folder as `$PREV_RUNS`. Session4 uses this to start cpt-sft from session3's `cpt-u75/merged`. `push.py launch` refuses to start the job until the earlier one is COMPLETE.
+
 The notebook cells below do the same by hand, and still work if the CLI is unavailable.
 
 ## 1. Data: a private Kaggle dataset

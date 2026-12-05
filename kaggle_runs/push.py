@@ -107,12 +107,17 @@ def kernel_metadata(job: str) -> dict:
             "language": "python", "kernel_type": "script", "is_private": True, "enable_gpu": True,
             "enable_internet": True, "enable_tpu": False,
             "dataset_sources": [f"{OWNER}/{DATASETS[d]}" for d in JOBS[job]["datasets"]],
-            "competition_sources": [], "kernel_sources": [], "model_sources": []}
+            "competition_sources": [], "model_sources": [],
+            # earlier jobs whose output (runs/<name>/merged, final/) this job reads: the runner sets PREV_RUNS
+            "kernel_sources": [f"{OWNER}/{kernel_slug(k)}" for k in JOBS[job].get("kernels", [])]}
 
 
 def launch(job: str, stage: Path) -> None:
     if job not in JOBS:
         raise SystemExit(f"unknown job {job!r}; one of {sorted(JOBS)}")
+    for prev in JOBS[job].get("kernels", []):
+        if "COMPLETE" not in status(prev):
+            raise SystemExit(f"{job} reads the output of {prev}, which has not completed")
     folder = stage / kernel_slug(job)
     folder.mkdir(parents=True)
     (folder / "run.py").write_text(render_runner(job), encoding="utf-8")

@@ -1,25 +1,25 @@
 # Status
 
-Last updated 2026-12-04 (end of day). The plan is in [plan.md](plan.md), and the reasons behind each choice are in [decisions.md](decisions.md).
+Last updated 2026-12-05. The plan is in [plan.md](plan.md), and the reasons behind each choice are in [decisions.md](decisions.md).
 
-## Resume here (session 2026-12-04, Q1 launch)
+## Resume here (session 2026-12-05: Q1 done, session4 ready)
 
 **Done in this session:**
-- session1's failures fixed (`b6740aa`). **session2 passed every step** (97 min). Its numbers are in decisions.md, "Kaggle session2":
-  - CPT runs at 3,300 tokens/s on T4 x2, so a 30M-token run takes about 2.5 h, and 30M stays.
-  - SFT is about 45 min an epoch, and 2 epochs stay.
-  - fp32 perplexity: base Urdu 13.20, English 20.79; Instruct 14.18, 22.15.
-  - The fp32 replies of base and Instruct are in `results/generations/`.
-- The new job `session3` (Q1: cpt-u75, cpt-u50, cpt-u100, and their perplexity) is in `kaggle_runs/jobs.py`. It should take about 8.7 h.
-
-**Check first:** `git status`. If session3 is uncommitted, commit it with the message in `.git/COMMIT_SESSION3.txt`. Then upload the code (`push.py datasets --only code`), wait for `kaggle datasets status noorfatima4428/urdu-qwen-code` to say ready, and run `push.py launch session3`.
+- **session3 (Q1) finished with every step exiting 0** and has been fetched. Results are in decisions.md, "Kaggle session3":
+  - Urdu test PPL: base 13.20, u50 5.42, u75 5.13, u100 4.93.
+  - English test PPL: base 20.79, u50 20.50, u75 20.79, u100 23.63.
+  - fp16 held: the loss stayed finite in every logged step.
+- `eval/q1.py` writes `results/q1.json` (the table, loss and val curves, the control check, the choice). **cpt-sft starts from cpt-u75** (the user agreed).
+- **Session4 is built** (`kaggle_runs/jobs.py`): cpt-sft and sft-direct, then their perplexity and replies, and the judge (pointwise for the 4 models, pairwise for cpt-sft vs sft-direct). It reads session3's output through `kernel_sources` (`PREV_RUNS`). Estimated at 5–5.5 h.
+- `pytest -q`: 5,215 passed.
 
 **Next:**
-1. When session3 has finished: `push.py fetch session3`. Write `results/q1.json` (a script: Urdu vs English PPL per share, with base as the reference). Pick the CPT checkpoint for cpt-sft and record why in decisions.md.
-2. Session4 needs `push.py` to support `kernel_sources` (the session3 output as an input) and the runner to find `runs/<name>/merged` in it. Its contents:
-   - sft-direct and cpt-sft (`--model <session3>/runs/cpt-uXX/merged`);
-   - perplexity and replies for both;
-   - the judge: pointwise for base, Instruct, sft-direct and cpt-sft, and pairwise cpt-sft:sft-direct.
+1. The user commits this session's work: the code dataset is built from committed files only.
+2. Claude uploads the code with `push.py datasets --only code`, launches with `push.py launch session4`, and watches the first steps (input discovery, `PREV_RUNS`, SFT start).
+3. When it finishes: `push.py fetch session4`; check `steps.json` and the SFT loss; run `eval/auto_metrics.py` on the laptop; write `results/q2.json` (a script). Then the human check of the judge: the user rates a blind sample of judgments.
+4. Then Step 11 (Hub upload from session4's `final/` and `merged/`), Step 12 (demo) and Step 13 (report).
+
+**GPU hours this week:** about 11.5 used (session1 1.1, session2 1.6, session3 8.6, plus setup). Session4 should bring the total to about 17.
 
 **Where things are outside this repo:** the A1 clone `~/Desktop/LLM/urdu-bpe/` (with the restored raw data and `data/final/`), the raw bundle `~/Desktop/LLM/urdu-bpe-share-20261012/` (the two Drive zips are still in `~/Downloads` and can be deleted), and the unzipped A1 submission `~/Desktop/urdu_bpe_456094/`. All of it is private (Makhzan): never upload or commit it.
 
@@ -31,13 +31,14 @@ Last updated 2026-12-04 (end of day). The plan is in [plan.md](plan.md), and the
 | 1 | `prep/audit_a1.py`: integrity, noise/HTML/Unicode checks, duplicates and leaks, Qwen tokenizer coverage | **run** 2026-12-04: corpus clean, no new filters; Urdu 2.67 bytes/token; `results/a1_audit.json` |
 | 2 | `prep/english_replay.py`: FineWeb replay buffer | committed and **run**: `data/english/` holds 100 / 5 / 5 MB from 94 crawls; `results/english_replay.json` |
 | 3 | `prep/build_cpt_data.py`: u50/u75/u100 mixes (30M tokens each) and held-out val/test streams | **run** 2026-12-04: `data/cpt/`; `results/cpt_data.json` |
-| 4 | `train/cpt.py`: LoRA CPT trainer; `docs/kaggle.md`: how to run it on Kaggle | committed; checked on the laptop with real Qwen2.5-0.5B (3 CPU steps); **Kaggle benchmark not run yet** |
+| 4 | `train/cpt.py`: LoRA CPT trainer; `docs/kaggle.md`: how to run it on Kaggle | committed; checked on the laptop with real Qwen2.5-0.5B (3 CPU steps); benchmarked in session2 (3,300 tokens/s on T4 x2) |
+| 5 | Q1: cpt-u50, cpt-u75, cpt-u100 (30M tokens each), `eval/q1.py` | **run** in session3 (2026-12-05); `results/q1.json`; cpt-u75 chosen |
 | 6 | `prep/build_sft_data.py`, `prep/sft_sources.py`, `prep/decontam.py`: bilingual SFT data (8 pinned open sources, ~20k examples per language) | **built** 2026-12-04: train 39,106 examples (12.05M tokens, Urdu 47.8% of tokens), val 1,019; `data/sft/`, `results/sft_data.json`, `docs/sft_data_card.md` |
-| 7 | `train/sft.py`: SFT trainer (TRL, loss on assistant turns only, LoRA r 64, 2 epochs, 64 conversations per step, per-language val loss) | committed; checked on the laptop (tiny model tests; real Qwen2.5-0.5B, 2 CPU steps); **Kaggle SFT benchmark not run yet** |
+| 7 | `train/sft.py`: SFT trainer (TRL, loss on assistant turns only, LoRA r 64, 2 epochs, 64 conversations per step, per-language val loss) | committed; checked on the laptop (tiny model tests; real Qwen2.5-0.5B, 2 CPU steps); benchmarked in session2 (4,626 tokens/s on T4 x2) |
 | 8 | `eval/build_prompts.py`: 72 eval prompts (QA, summarization, translation x Urdu, English x 12) in `eval/prompts.jsonl` | built and reviewed (Claude excluded 2; the user checked all 72 and the QA references on 2026-12-04) |
-| 9 | `eval/`: `models.py`, `perplexity.py`, `generate.py`, `auto_metrics.py`, `judge.py` (Gemma 4 12B, pointwise + Q2 pairwise) | committed; real base and Instruct checked on 6 prompts (CPU); base/Instruct part running in Kaggle job `session1` |
+| 9 | `eval/`: `models.py`, `perplexity.py`, `generate.py`, `auto_metrics.py`, `judge.py` (Gemma 4 12B, pointwise + Q2 pairwise) | committed; real base and Instruct checked on 6 prompts (CPU); base and Instruct perplexity and replies run in session2 (fp32); judge smoke test passed in session1 |
 
-`pytest -q`: 5,169 passed.
+`pytest -q`: 5,215 passed.
 
 ## The A1 corpus
 

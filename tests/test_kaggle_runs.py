@@ -14,12 +14,13 @@ from kaggle_runs import push, runner
 from kaggle_runs.jobs import JOBS
 
 
-def test_rendered_runner_has_the_steps_and_compiles() -> None:
-    text = push.render_runner("session1")
+@pytest.mark.parametrize("job", sorted(JOBS))
+def test_rendered_runner_has_the_steps_and_compiles(job: str) -> None:
+    text = push.render_runner(job)
     compile(text, "run.py", "exec")
     ns: dict = {}
     exec(compile(text.split("\nINPUT = ")[0], "head", "exec"), ns)   # the constants only, not main()
-    assert ns["STEPS"] == JOBS["session1"]["steps"] and ns["JOB"] == "session1"
+    assert ns["STEPS"] == JOBS[job]["steps"] and ns["JOB"] == job
 
 
 def test_kernel_metadata_is_private_with_gpu() -> None:
@@ -33,9 +34,60 @@ def test_jobs_use_only_known_variables() -> None:
     for job in JOBS.values():
         for name, cmd in job["steps"]:
             assert name and cmd
-            for var in ("$DATA", "$SFT", "$RUNS", "$OUT"):
+            for var in ("$DATA", "$SFT", "$RUNS", "$OUT", "$PREV_RUNS",     # the runner's variables
+                        "$!", "$?", "$a", "$b", "$((ra | rb))"):              # kaggle_runs.jobs.on_both_gpus
                 cmd = cmd.replace(var, "")
             assert "$" not in cmd, name
+
+
+def test_jobs_read_only_earlier_jobs() -> None:
+    names = list(JOBS)
+    for i, (name, job) in enumerate(JOBS.items()):
+        assert set(job.get("kernels", [])) <= set(names[:i]), name
+        if any("$PREV_RUNS" in cmd for _, cmd in job["steps"]):
+            assert job.get("kernels"), name
+
+
+def test_on_both_gpus_pins_each_gpu_and_fails_if_either_fails() -> None:
+    from kaggle_runs.jobs import on_both_gpus
+    out = subprocess.run(["bash", "-c", on_both_gpus("sh -c 'echo g$CUDA_VISIBLE_DEVICES'",
+                                                     "sh -c 'echo g$CUDA_VISIBLE_DEVICES'")],
+                         capture_output=True, text=True)
+    assert out.returncode == 0 and sorted(out.stdout.split()) == ["g0", "g1"]
+    for first, second in (("true", "false"), ("false", "true"), ("exit 3", "true")):
+        assert subprocess.run(["bash", "-c", on_both_gpus(first, second)]).returncode != 0
+
+
+def test_session4_is_q2_from_the_q1_choice() -> None:
+    q1 = json.loads((push.ROOT / "results" / "q1.json").read_text())
+    from kaggle_runs.jobs import Q1_CHOICE
+    assert Q1_CHOICE == q1["choice"]["checkpoint"]
+    job = JOBS["session4"]
+    steps = dict(job["steps"])
+    assert job["kernels"] == ["session3"] and set(job["datasets"]) == {"cpt", "sft", "code"}
+    cpt_sft, direct = steps["sft-cpt-sft"], steps["sft-direct"]
+    assert f"--model $PREV_RUNS/{Q1_CHOICE}/merged" in cpt_sft and "--model" not in direct
+    # the ablation changes the start model only (CLAUDE.md rule 3)
+    strip = lambda c: c.split("--run-name")[0].replace(f"--model $PREV_RUNS/{Q1_CHOICE}/merged ", "")
+    assert strip(cpt_sft) == strip(direct)
+    assert "--merge" in cpt_sft and "--merge" in direct and "--max-steps" not in cpt_sft + direct
+    assert "merged" not in steps["cleanup"] and "final" not in steps["cleanup"]
+    meta = push.kernel_metadata("session4")
+    assert meta["kernel_sources"] == [f"{push.OWNER}/urdu-qwen-session3"]
+    assert push.kernel_metadata("session3")["kernel_sources"] == []
+
+
+def test_launch_waits_for_the_jobs_it_reads(tmp_path: Path, monkeypatch) -> None:
+    calls: list[list[str]] = []
+
+    def fake_run(cmd, check=True):
+        calls.append(cmd)
+        return subprocess.CompletedProcess(cmd, 0, 'has status "KernelWorkerStatus.RUNNING"', "")
+
+    monkeypatch.setattr(push, "run", fake_run)
+    with pytest.raises(SystemExit, match="session3"):
+        push.launch("session4", tmp_path)
+    assert not any(c[:3] == ["kaggle", "kernels", "push"] for c in calls)
 
 
 def fake_root(tmp_path: Path) -> Path:
@@ -138,3 +190,16 @@ def test_runner_finds_inputs_and_unpacks_archives(tmp_path: Path, monkeypatch) -
     found = runner.find_dir("manifest.json", lambda d: (d / "heldout").is_dir())
     assert found is not None and (found / "heldout").is_dir() and str(found).startswith(str(extract))
     assert runner.find_dir("meta.json") is None
+
+
+def test_runner_finds_the_previous_jobs_runs(tmp_path: Path, monkeypatch) -> None:
+    inp = tmp_path / "input"
+    monkeypatch.setattr(runner, "INPUT", inp)
+    monkeypatch.setattr(runner, "EXTRACT", tmp_path / "extract")
+    assert runner.find_prev_runs() is None
+    runs = inp / "notebooks" / "owner" / "urdu-qwen-session3" / "runs"
+    (runs / "cpt-u75" / "merged").mkdir(parents=True)
+    (runs / "cpt-u75" / "metrics.json").write_text("{}")
+    assert runner.find_prev_runs() is None                  # merged/ without its model files does not count
+    (runs / "cpt-u75" / "merged" / "config.json").write_text("{}")
+    assert runner.find_prev_runs() == runs

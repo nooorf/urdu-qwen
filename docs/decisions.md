@@ -254,3 +254,40 @@ session2 ran for 97 minutes on T4 x2 (commit `b6740aa`). Every step passed. Numb
 - **Step 6 final build** (`results/sft_data.json`, `docs/sft_data_card.md`, 1.5 min): train 39,106 examples, 12.05M tokens, Urdu 46.5% of examples and 47.8% of tokens; val 1,019. Every source filled its quota except Aya Urdu (366 of its 654 rows pass: 142 too long, 84 duplicates, 60 wrong language). Bactrian-X lost 716 replies to the language check; magpie lost 3,536 rows below quality "good".
   - **Eval overlap:** 2 examples dropped (the Moon-landing question in urdu-instruct, one XL-Sum write-up of an eval story); the other copies found in Step 8 lie beyond the quotas in hash order.
   - **Held-out overlap: 40 XL-Sum examples dropped, 4 of them real copies.** Four XL-Sum train articles are 61% to 96% present in A1's val split (e.g. a Galle Test report, a Saeed Ajmal story): BBC Urdu pages reached A1 through FineWeb-2. The other 36 share a single 13-word stock phrase or quote with a held-out document (median 3% of the article), such as "... told BBC Urdu service in an interview that". These are false positives, kept as drops: XL-Sum has about 27k usable articles for a quota of 2,500, so each is replaced by the next article, and a looser rule would risk missing partial copies.
+
+## Kaggle session3: Q1 results and the CPT checkpoint for cpt-sft (2026-12-05)
+
+session3 ran on T4 x2 from commit `6e4b8c3` and finished at 03:40 UTC. Every step exited 0: each CPT run took 156 min (457 steps, 29.95M tokens, 3,389 tokens/s, peak 10.81 GB), and perplexity for the three runs took 42.5 min. Logs are in `logs/kaggle/session3/`; the table and curves are in `results/q1.json` (`eval/q1.py`).
+
+- **fp16 held.** This was the first full-length fp16 run. The loss stayed finite in every logged step of all three runs. One logged step (cpt-u100, step 35) has `grad_norm: nan`. That is the loss scaler finding an overflow, skipping that update and lowering the scale; the loss and the val curve show no effect.
+- **The runs are controlled.** `eval/q1.py` compares the three `config.json` files: only `mix`, `train_bin` and `run_name` differ (CLAUDE.md rule 3). It stops if anything else differs.
+
+**Q1 (fp32 perplexity on the held-out test streams; change against base):**
+
+| Model | Urdu share | Urdu PPL | English PPL |
+|---|---|---|---|
+| base | – | 13.20 | 20.79 |
+| Instruct | – | 14.18 | 22.15 |
+| cpt-u50 | 50% | 5.42 (−58.9%) | 20.50 (−1.4%) |
+| cpt-u75 | 75% | 5.13 (−61.2%) | 20.79 (−0.0%) |
+| cpt-u100 | 100% | 4.93 (−62.7%) | 23.63 (+13.7%) |
+
+- **Urdu: most of the gain comes from any CPT at all; more Urdu adds little.** 15M Urdu tokens (u50) already cut Urdu PPL by 59%. Going from 50% to 75% Urdu gains another 5.4% relative, and going from 75% to 100% only 3.9%.
+- **English: replay prevents forgetting; no replay costs 14%.** With 25% or 50% English replay, English PPL stays at the base model's level. The English replay is FineWeb, the same source as the English test stream, which probably explains why u50 is slightly better than base. Without replay (u100), English PPL rises 13.7%.
+- **Answer to Q1:** more Urdu helps Urdu, with diminishing returns. Dropping English replay entirely costs English, while 25% replay costs nothing measurable.
+
+**Decision: cpt-sft starts from cpt-u75.**
+- **Rule** (`eval/q1.py --en-tolerance 0.02`): the lowest Urdu test PPL among mixes whose English test PPL is at most 2% above base. u50 and u75 qualify, and u75 has the lower Urdu PPL. u100's Urdu PPL is only 3.9% better than u75's, and its English is 13.7% worse.
+- The rule was written after the results came in, so it does not prove anything by itself. The choice does not depend on the 2%, though: any tolerance from 0% up to 13.6% picks u75. Only a tolerance that accepts u100's 13.7% English loss would change it.
+- It is also the brief's 20–30% replay.
+- The rule is recorded in `results/q1.json` (`choice`), and `kaggle_runs/jobs.py` (`Q1_CHOICE`) is tested against it.
+- **Status:** decided 2026-12-05. The user agreed with u75 in the session.
+
+## Session4: Q2 and the full evaluation in one Kaggle session (2026-12-05)
+
+- **One session for all of Step 10's GPU work.** It runs cpt-sft (from session3's `cpt-u75/merged`) and sft-direct (from base), with the same SFT data, settings and seed; only `--model` differs, and a test checks that. Then it runs their perplexity and replies, and the judge: pointwise for base, Instruct, cpt-sft and sft-direct, and pairwise for cpt-sft vs sft-direct.
+- **Session3's output is an input** (`kernel_sources` in the kernel metadata). The runner finds the folder holding `<run>/merged/config.json` and sets `PREV_RUNS`. `push.py launch` refuses to start a job whose source job has not completed.
+- **Both GPUs work during evaluation.** SFT uses both through DDP. Perplexity, generation and the judge are one process per GPU (`jobs.on_both_gpus`, `CUDA_VISIBLE_DEVICES=0/1`): one model per GPU, or judge shards 0/2 and 1/2. The step fails if either process fails. The judge's 24 GB weights download in a step of their own first, so two processes do not download the same file at once.
+- **base and Instruct replies are not regenerated.** The committed session2 files are copied into the output, and `generate.py` skips models already there. Decoding is greedy, so a rerun would give the same replies.
+- **Estimate** from session2's rates: SFT 1.5–1.7 h each, perplexity 15 min, replies 10 min, judge download 4 min, judge 45–90 min (432 judgments). That is about 5–5.5 h of the 12 h limit. Sessions 1–3 used about 11.5 GPU hours (1.1 + 1.6 + 8.6 plus setup), so the total stays under 30.
+- **final/ and merged/ of both SFT runs stay in the output** for the Hub upload (Step 11) and the demo (Step 12).
