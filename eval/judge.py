@@ -18,6 +18,11 @@ Blind: the judge sees the task as the model saw it, the reference, and the answe
   pairwise   two models' answers to the same prompt, shown in both orders (A/B, then B/A), so position bias cancels:
              a model wins an item if it wins more of the two orders than it loses.
 
+Memory: in 4-bit, the weights that stay unquantized (embeddings, norms) are fp32 and fill most of a T4, so long
+prompts in a batch can run out of memory (session4). Prompts are batched shortest first, a batch that runs out
+of memory is split in two down to one prompt, and a prompt that does not fit alone is recorded with
+error "out of memory" and no verdict, so the summary counts it unparsed and the next run tries it again.
+
 Resumable: each judgment is keyed by a hash of the judge, the prompt version and the full judge prompt, and a run
 skips keys already in --out-dir, so a dead session continues where it stopped, and new models add only their own
 judgments. Writes <out-dir>/<mode>[.shard<i>of<n>].jsonl, one judgment per line with the judge's raw reply.
@@ -30,6 +35,7 @@ import hashlib
 import json
 import logging
 import math
+import os
 import random
 import re
 import statistics
@@ -291,6 +297,8 @@ class TransformersJudge:
         if quant != "4bit":
             self.model.to("cuda" if not cpu and torch.cuda.is_available() else "cpu")
         self.model.eval()
+        if torch.cuda.is_available() and not cpu:
+            log.info("judge loaded: %.2f GB of GPU memory allocated", torch.cuda.memory_allocated() / 1e9)
         self.max_new_tokens = max_new_tokens
         self.batch_size = batch_size
 
@@ -299,29 +307,80 @@ class TransformersJudge:
         return self.tokenizer.apply_chat_template(messages, add_generation_prompt=True, tokenize=True,
                                                   return_dict=True, enable_thinking=False)
 
-    def __call__(self, prompts: Sequence[str]) -> list[str]:
+    def __call__(self, prompts: Sequence[str]) -> list[str | None]:
+        encoded = [self._encode(p) for p in prompts]
+        return batched_shortest_first(encoded, lambda e: len(e["input_ids"]), self._generate, self.batch_size)
+
+    def _generate(self, batch: list[dict[str, Any]]) -> list[str]:
         import torch
-        out: list[str] = []
-        for start in range(0, len(prompts), self.batch_size):
-            batch = [self._encode(p) for p in prompts[start:start + self.batch_size]]
-            enc = self.tokenizer.pad([{"input_ids": b["input_ids"], "attention_mask": b["attention_mask"]}
-                                      for b in batch], return_tensors="pt").to(self.model.device)
-            with torch.no_grad():
-                gen = self.model.generate(**enc, do_sample=False, max_new_tokens=self.max_new_tokens,
-                                          pad_token_id=self.tokenizer.pad_token_id, top_p=None, top_k=None,
-                                          temperature=None)
-            for row in gen[:, enc["input_ids"].shape[1]:]:
-                out.append(self.tokenizer.decode(row, skip_special_tokens=True).strip())
-        return out
+        enc = self.tokenizer.pad([{"input_ids": b["input_ids"], "attention_mask": b["attention_mask"]}
+                                  for b in batch], return_tensors="pt").to(self.model.device)
+        with torch.no_grad():
+            gen = self.model.generate(**enc, do_sample=False, max_new_tokens=self.max_new_tokens,
+                                      pad_token_id=self.tokenizer.pad_token_id, top_p=None, top_k=None,
+                                      temperature=None)
+        return [self.tokenizer.decode(row, skip_special_tokens=True).strip()
+                for row in gen[:, enc["input_ids"].shape[1]:]]
+
+
+def is_out_of_memory(exc: BaseException) -> bool:
+    try:
+        import torch
+        if isinstance(exc, torch.OutOfMemoryError):
+            return True
+    except ImportError:
+        pass
+    return "out of memory" in str(exc).lower()
+
+
+def batched_shortest_first(items: Sequence[Any], length: Callable[[Any], int],
+                           generate: Callable[[list[Any]], list[str]], batch_size: int) -> list[str | None]:
+    """generate() over items in batches of similar length (shortest first), in the input order. A batch that runs
+    out of memory is split in two, down to one item; an item that does not fit alone gets None."""
+    out: list[str | None] = [None] * len(items)
+    order = sorted(range(len(items)), key=lambda i: length(items[i]))
+    stack = [order[s:s + batch_size] for s in range(0, len(order), batch_size)][::-1]
+    while stack:
+        idx = stack.pop()
+        oom = False
+        try:
+            replies = generate([items[i] for i in idx])
+        except Exception as exc:       # noqa: BLE001 -- re-raised unless it is an out-of-memory error
+            if not is_out_of_memory(exc):
+                raise
+            oom = True
+        if oom:                        # outside the except block, so the failed batch's tensors can be freed
+            free_cuda_cache()
+            if len(idx) == 1:
+                log.warning("out of memory on one %d-token prompt alone: left unjudged", length(items[idx[0]]))
+                continue
+            half = len(idx) // 2
+            log.warning("out of memory on a batch of %d (longest %d tokens): splitting it", len(idx),
+                        max(length(items[i]) for i in idx))
+            stack += [idx[half:], idx[:half]]
+            continue
+        for i, reply in zip(idx, replies):
+            out[i] = reply
+    return out
+
+
+def free_cuda_cache() -> None:
+    try:
+        import torch
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except ImportError:
+        pass
 
 
 # ---------------------------------------------------------------- run
 
-def run_units(units: list[Unit], backend: Callable[[Sequence[str]], list[str]], judge: str, out_path: Path,
+def run_units(units: list[Unit], backend: Callable[[Sequence[str]], list[str | None]], judge: str, out_path: Path,
               done: set[str], chunk: int = 16) -> dict[str, int]:
     """Judges the units not in `done`, appending each chunk's records to out_path as soon as it is ready."""
     todo = [u for u in units if unit_key(u, judge) not in done]
-    counts = {"total": len(units), "skipped": len(units) - len(todo), "judged": 0, "empty": 0, "unparsed": 0}
+    counts = {"total": len(units), "skipped": len(units) - len(todo), "judged": 0, "empty": 0, "unparsed": 0,
+              "out_of_memory": 0}
     out_path.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
     for start in range(0, len(todo), chunk):
@@ -343,6 +402,10 @@ def run_units(units: list[Unit], backend: Callable[[Sequence[str]], list[str]], 
             records.append(rec)
         replies = backend([u.prompt for u, _ in to_ask]) if to_ask else []
         for (u, rec), raw in zip(to_ask, replies):
+            if raw is None:
+                rec.update(raw=None, parsed=None, error="out of memory")
+                counts["out_of_memory"] += 1
+                continue
             rec["raw"] = raw
             rec["parsed"] = parse_pointwise(raw) if u.mode == "pointwise" else parse_pairwise(raw)
             counts["judged"] += 1
@@ -350,8 +413,8 @@ def run_units(units: list[Unit], backend: Callable[[Sequence[str]], list[str]], 
         with open(out_path, "a", encoding="utf-8") as f:
             for rec in records:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-        log.info("%d/%d judged (%.0f s); %d unparsed so far", min(start + chunk, len(todo)), len(todo),
-                 time.perf_counter() - t0, counts["unparsed"])
+        log.info("%d/%d judged (%.0f s); %d unparsed, %d out of memory so far", min(start + chunk, len(todo)),
+                 len(todo), time.perf_counter() - t0, counts["unparsed"], counts["out_of_memory"])
     return counts
 
 
@@ -365,7 +428,7 @@ def parse_pairs(values: Iterable[str]) -> list[tuple[str, str]]:
     return pairs
 
 
-def cmd_run(args: argparse.Namespace, backend: Callable[[Sequence[str]], list[str]] | None = None) -> dict[str, int]:
+def cmd_run(args: argparse.Namespace, backend: Callable[[Sequence[str]], list[str | None]] | None = None) -> dict[str, int]:
     prompts = {p["id"]: p for p in read_jsonl(args.prompts)}
     if args.limit is not None:
         prompts = dict(list(prompts.items())[:args.limit])
@@ -386,6 +449,8 @@ def cmd_run(args: argparse.Namespace, backend: Callable[[Sequence[str]], list[st
     units = shard_of(units, (i, n))
     judge = judge_id(args.judge_model, args.judge_revision, args.quant, args.compute)
     if backend is None:
+        # before CUDA starts: lets the allocator grow segments instead of failing on fragmentation
+        os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
         backend = TransformersJudge(args.judge_model, args.judge_revision, args.quant, args.compute,
                                     args.max_new_tokens, args.batch_size, args.cpu)
     suffix = f".shard{i}of{n}" if n > 1 else ""
@@ -541,7 +606,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return args
 
 
-def main(argv: list[str] | None = None, backend: Callable[[Sequence[str]], list[str]] | None = None) -> Any:
+def main(argv: list[str] | None = None, backend: Callable[[Sequence[str]], list[str | None]] | None = None) -> Any:
     args = parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     return cmd_run(args, backend) if args.command == "run" else cmd_summarize(args)

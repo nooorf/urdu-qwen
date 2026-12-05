@@ -30,6 +30,30 @@ def judge_on_both_gpus(args: str) -> str:
 Q1_CHOICE = "cpt-u75"
 Q2_MODELS = ("cpt-sft", "sft-direct")
 
+def q2_steps() -> list[list[str]]:
+    """Q2 (plan Step 10): cpt-sft and sft-direct, their perplexity and replies, and the judge over all four models."""
+    return [
+        ["sft-cpt-sft", f"accelerate launch --num_processes 2 train/sft.py --data-dir $SFT "
+                        f"--model $PREV_RUNS/{Q1_CHOICE}/merged --run-name cpt-sft --merge --out-dir $RUNS"],
+        ["sft-direct", "accelerate launch --num_processes 2 train/sft.py --data-dir $SFT --run-name sft-direct "
+                       "--merge --out-dir $RUNS"],
+        ["ppl-q2", on_both_gpus(*(f"python eval/perplexity.py --data-dir $DATA --runs-dir $RUNS "
+                                  f"--out-dir $OUT/ppl --models {m}" for m in Q2_MODELS))],
+        ["generate-q2", "mkdir -p $OUT/generations && cp results/generations/base.* "
+                        "results/generations/instruct.* $OUT/generations/ && { "
+                        + on_both_gpus(*(f"python eval/generate.py --runs-dir $RUNS --out-dir $OUT/generations "
+                                         f"--models {m}" for m in Q2_MODELS)) + "; }"],
+        ["judge-download", "python -c 'from huggingface_hub import snapshot_download; "
+                           "from eval.judge import JUDGE_MODEL, JUDGE_REVISION; "
+                           "print(snapshot_download(JUDGE_MODEL, revision=JUDGE_REVISION, allow_patterns=["
+                           "\"*.json\", \"*.jinja\", \"*.safetensors\", \"*.model\", \"*.txt\"]))'"],
+        ["judge-pointwise", judge_on_both_gpus("--mode pointwise --models base instruct cpt-sft sft-direct")],
+        ["judge-pairwise", judge_on_both_gpus("--mode pairwise --pairs cpt-sft:sft-direct")],
+        ["judge-summary", "python eval/judge.py summarize --out-dir $OUT/judge --summary $OUT/judge_scores.json"],
+        ["cleanup", "rm -rf $RUNS/*/checkpoint-*"],
+    ]
+
+
 JOBS: dict[str, dict] = {
     # Session 1: the Step 4 benchmarks, then everything that needs no trained model (base and Instruct).
     "session1": {
@@ -94,28 +118,20 @@ JOBS: dict[str, dict] = {
     # generate.py skips them), pairwise cpt-sft vs sft-direct. Estimate (session2 rates): SFT 2 x 1.5-1.7 h,
     # perplexity 15 min, replies 10 min, judge download 4 min, judge 45-90 min: about 5-5.5 h of the 12 h limit.
     # final/ and merged/ stay in the output for the Hub upload (Step 11) and the demo (Step 12).
+    # It ran on 2026-12-05: every SFT reply ran to the token limit (<|im_end|> could not be learned) and the judge
+    # ran out of memory (decisions.md, "Kaggle session4").
     "session4": {
         "datasets": ["cpt", "sft", "code"],
         "kernels": ["session3"],
-        "steps": [
-            ["sft-cpt-sft", f"accelerate launch --num_processes 2 train/sft.py --data-dir $SFT "
-                            f"--model $PREV_RUNS/{Q1_CHOICE}/merged --run-name cpt-sft --merge --out-dir $RUNS"],
-            ["sft-direct", "accelerate launch --num_processes 2 train/sft.py --data-dir $SFT --run-name sft-direct "
-                           "--merge --out-dir $RUNS"],
-            ["ppl-q2", on_both_gpus(*(f"python eval/perplexity.py --data-dir $DATA --runs-dir $RUNS "
-                                      f"--out-dir $OUT/ppl --models {m}" for m in Q2_MODELS))],
-            ["generate-q2", "mkdir -p $OUT/generations && cp results/generations/base.* "
-                            "results/generations/instruct.* $OUT/generations/ && { "
-                            + on_both_gpus(*(f"python eval/generate.py --runs-dir $RUNS --out-dir $OUT/generations "
-                                             f"--models {m}" for m in Q2_MODELS)) + "; }"],
-            ["judge-download", "python -c 'from huggingface_hub import snapshot_download; "
-                               "from eval.judge import JUDGE_MODEL, JUDGE_REVISION; "
-                               "print(snapshot_download(JUDGE_MODEL, revision=JUDGE_REVISION, allow_patterns=["
-                               "\"*.json\", \"*.jinja\", \"*.safetensors\", \"*.model\", \"*.txt\"]))'"],
-            ["judge-pointwise", judge_on_both_gpus("--mode pointwise --models base instruct cpt-sft sft-direct")],
-            ["judge-pairwise", judge_on_both_gpus("--mode pairwise --pairs cpt-sft:sft-direct")],
-            ["judge-summary", "python eval/judge.py summarize --out-dir $OUT/judge --summary $OUT/judge_scores.json"],
-            ["cleanup", "rm -rf $RUNS/*/checkpoint-*"],
-        ],
+        "steps": q2_steps(),
+    },
+    # Session 5: session4 again, with its two fixes in the code (decisions.md, "Kaggle session4"): train/sft.py now
+    # trains the <|im_start|> and <|im_end|> embedding rows (--train-tokens, on by default, in both runs), and the
+    # judge batches by length and splits a batch that runs out of memory. Estimate: SFT 2 x 1.9 h, perplexity 15 min,
+    # replies under 20 min, judge 1-1.5 h: about 5.5-6 h.
+    "session5": {
+        "datasets": ["cpt", "sft", "code"],
+        "kernels": ["session3"],
+        "steps": q2_steps(),
     },
 }

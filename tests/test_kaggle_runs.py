@@ -58,11 +58,12 @@ def test_on_both_gpus_pins_each_gpu_and_fails_if_either_fails() -> None:
         assert subprocess.run(["bash", "-c", on_both_gpus(first, second)]).returncode != 0
 
 
-def test_session4_is_q2_from_the_q1_choice() -> None:
+@pytest.mark.parametrize("name", ["session4", "session5"])
+def test_q2_sessions_start_from_the_q1_choice(name: str) -> None:
     q1 = json.loads((push.ROOT / "results" / "q1.json").read_text())
     from kaggle_runs.jobs import Q1_CHOICE
     assert Q1_CHOICE == q1["choice"]["checkpoint"]
-    job = JOBS["session4"]
+    job = JOBS[name]
     steps = dict(job["steps"])
     assert job["kernels"] == ["session3"] and set(job["datasets"]) == {"cpt", "sft", "code"}
     cpt_sft, direct = steps["sft-cpt-sft"], steps["sft-direct"]
@@ -72,9 +73,15 @@ def test_session4_is_q2_from_the_q1_choice() -> None:
     assert strip(cpt_sft) == strip(direct)
     assert "--merge" in cpt_sft and "--merge" in direct and "--max-steps" not in cpt_sft + direct
     assert "merged" not in steps["cleanup"] and "final" not in steps["cleanup"]
-    meta = push.kernel_metadata("session4")
+    # both runs train the ChatML rows (train/sft.py's default): no --train-tokens that would differ between them
+    assert "--train-tokens" not in cpt_sft + direct
+    meta = push.kernel_metadata(name)
     assert meta["kernel_sources"] == [f"{push.OWNER}/urdu-qwen-session3"]
     assert push.kernel_metadata("session3")["kernel_sources"] == []
+
+
+def test_session5_reruns_session4() -> None:
+    assert JOBS["session5"] == JOBS["session4"]
 
 
 def test_launch_waits_for_the_jobs_it_reads(tmp_path: Path, monkeypatch) -> None:

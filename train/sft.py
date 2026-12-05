@@ -13,7 +13,20 @@ with, and the one evaluation and the demo use.
 
 Loss on assistant turns only: TRL's assistant_only_loss with its training copy of the Qwen2.5 template, which marks
 each reply and its closing <|im_end|> as {% generation %}, so the model learns when to stop. The training copy
-renders the same token ids as Qwen's template. Nothing is truncated: an example longer than --max-length stops the
+renders the same token ids as Qwen's template.
+
+ChatML tokens trained too (--train-tokens): in Qwen2.5-0.5B (base) the embedding rows of <|im_start|> and <|im_end|>
+were never trained. <|im_end|>'s row points the same way as about 5,000 other untrained rows (cosine 1.0) and is
+shorter than many of them, and the output layer is tied to the embeddings. LoRA on the projections cannot change
+those rows, so a model that learned where a reply ends still ranks junk tokens such as "FilterWhere" above
+<|im_end|> and never stops (session4, decisions.md). So these rows are trained as well (2 x 896 parameters):
+the embedding matrix is trainable, but a gradient mask zeroes every other row, and with no weight decay Adam leaves a
+row with zero gradient exactly as it was. The output layer is the same tensor, so TRL's fused loss trains the rows
+on the output side too. (PEFT's trainable_token_indices would wrap lm_head, which TRL's fused loss does not
+support.) The rows are saved as token_rows.safetensors in final/ and in each checkpoint (--resume restores them),
+and merged/ holds them in its embeddings.
+
+Nothing is truncated: an example longer than --max-length stops the
 run (Step 6 already drops them).
 
 Batches: --global-batch conversations per optimizer step, on all GPUs; gradient accumulation adapts to the number of
@@ -27,7 +40,8 @@ Writes runs/<run-name>/:
     config.json     arguments, derived settings, data sha256 and token counts, starting model, versions, GPU, git
     log.jsonl       every training and eval log line as it happens (the loss curves)
     metrics.json    final losses, perplexities, tokens seen, throughput, peak GPU memory
-    final/          the LoRA adapter (or, with --mode full, the whole model in bf16), tokenizer, generation config
+    final/          the LoRA adapter and token_rows.safetensors (or, with --mode full, the whole model in bf16),
+                    tokenizer, generation config
     merged/         with --merge: start model + adapter merged, bf16, loadable without peft
     checkpoint-*/   Trainer checkpoints for --resume (the last --save-total-limit)
 """
@@ -56,6 +70,7 @@ from train.runinfo import JsonlLogger, environment, pick_precision, write_json  
 log = logging.getLogger("sft")
 
 LANGS = ("ur", "en")
+TRAIN_TOKENS = ("<|im_start|>", "<|im_end|>")
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -73,6 +88,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     m.add_argument("--lora-alpha", type=int, default=128)
     m.add_argument("--lora-dropout", type=float, default=0.05)
     m.add_argument("--lora-targets", nargs="+", default=LORA_TARGETS)
+    m.add_argument("--train-tokens", nargs="*", default=list(TRAIN_TOKENS),
+                   help="special tokens whose embedding rows LoRA also trains; give none for the plain adapter")
     o = p.add_argument_group("optimization")
     o.add_argument("--epochs", type=float, default=2.0)
     o.add_argument("--global-batch", type=int, default=64, help="conversations per optimizer step, all GPUs")
@@ -205,6 +222,77 @@ def stop_ids(tokenizer: Any) -> list[int]:
     return [i for i in dict.fromkeys(ids) if i is not None and i != tokenizer.unk_token_id]
 
 
+def token_ids(tokenizer: Any, tokens: list[str]) -> dict[str, int]:
+    """Each token's id; it must be a single known token of the vocabulary."""
+    ids = {}
+    for tok in tokens:
+        i = tokenizer.convert_tokens_to_ids(tok)
+        if i is None or (tokenizer.unk_token_id is not None and i == tokenizer.unk_token_id) \
+                or tokenizer.convert_ids_to_tokens(i) != tok:
+            raise SystemExit(f"--train-tokens: {tok!r} is not a single token of this tokenizer")
+        ids[tok] = i
+    return ids
+
+
+ROWS_FILE = "token_rows.safetensors"
+
+
+class TokenRows:
+    """Trains only some rows of the (tied) input embedding: the whole matrix requires grad, and a gradient hook zeroes
+    every other row before the gradient is accumulated (and, with DDP, reduced). Saved and loaded as
+    token_rows.safetensors: ids and the trained rows."""
+
+    def __init__(self, model: Any, ids: list[int]) -> None:
+        self.weight = model.get_input_embeddings().weight
+        out = model.get_output_embeddings()
+        self.tied = out is not None and out.weight is self.weight
+        if not self.tied:
+            raise SystemExit("--train-tokens expects tied input and output embeddings (Qwen2.5-0.5B)")
+        self.ids = torch.tensor(sorted(set(ids)), dtype=torch.long)
+        self.mask = torch.zeros(self.weight.shape[0], 1, dtype=self.weight.dtype)
+        self.mask[self.ids] = 1.0
+        self.weight.requires_grad_(True)
+        self.weight.register_hook(self._masked)
+        self.size = len(self.ids) * self.weight.shape[1]
+
+    def _masked(self, grad: torch.Tensor) -> torch.Tensor:
+        if self.mask.device != grad.device or self.mask.dtype != grad.dtype:
+            self.mask = self.mask.to(device=grad.device, dtype=grad.dtype)
+        return grad * self.mask
+
+    def rows(self) -> torch.Tensor:
+        return self.weight.detach()[self.ids.to(self.weight.device)].float().cpu().contiguous()
+
+    def save(self, folder: Path) -> None:
+        from safetensors.torch import save_file
+        folder.mkdir(parents=True, exist_ok=True)
+        save_file({"ids": self.ids.clone(), "rows": self.rows()}, str(folder / ROWS_FILE))
+
+    def load(self, folder: Path) -> None:
+        from safetensors.torch import load_file
+        path = folder / ROWS_FILE
+        if not path.exists():
+            raise SystemExit(f"{path} is missing: this checkpoint was not trained with --train-tokens")
+        data = load_file(str(path))
+        if not torch.equal(data["ids"], self.ids):
+            raise SystemExit(f"{path} holds token ids {data['ids'].tolist()}, not {self.ids.tolist()}")
+        with torch.no_grad():
+            self.weight[self.ids.to(self.weight.device)] = data["rows"].to(self.weight.device, self.weight.dtype)
+        log.info("loaded the trained rows of token ids %s from %s", self.ids.tolist(), path)
+
+
+def rows_callback(rows: TokenRows) -> Any:
+    """Writes the trained rows into each checkpoint folder, next to the adapter the Trainer saves there."""
+    from transformers import TrainerCallback
+
+    class SaveRows(TrainerCallback):
+        def on_save(self, args: Any, state: Any, control: Any, **kwargs: Any) -> None:
+            if state.is_world_process_zero:
+                rows.save(Path(args.output_dir) / f"checkpoint-{state.global_step}")
+
+    return SaveRows()
+
+
 def main(argv: list[str] | None = None) -> dict[str, Any]:
     args = parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -229,6 +317,12 @@ def main(argv: list[str] | None = None) -> dict[str, Any]:
 
     tokenizer = AutoTokenizer.from_pretrained(args.model, revision=args.revision or None)
     model, params = load_model(args)
+    train_tokens = token_ids(tokenizer, args.train_tokens) if args.mode == "lora" else {}
+    rows = TokenRows(model, list(train_tokens.values())) if train_tokens else None
+    if rows is not None:
+        params["trainable"] += rows.size
+        if resume_from:
+            rows.load(Path(resume_from))
 
     targs = SFTConfig(
         output_dir=str(run_dir), run_name=args.run_name, seed=args.seed, data_seed=args.seed,
@@ -252,7 +346,8 @@ def main(argv: list[str] | None = None) -> dict[str, Any]:
     )
     logger = JsonlLogger(run_dir / "log.jsonl", None)
     trainer = SFTTrainer(model=model, args=targs, train_dataset=train_raw, eval_dataset=eval_raw,
-                         processing_class=tokenizer, callbacks=[logger])
+                         processing_class=tokenizer,
+                         callbacks=[logger] + ([rows_callback(rows)] if rows is not None else []))
 
     tokens = {"train": token_stats(trainer.train_dataset, args.max_length, "train")}
     for lang, ds in trainer.eval_dataset.items():
@@ -275,7 +370,7 @@ def main(argv: list[str] | None = None) -> dict[str, Any]:
                     "warmup_steps": warmup, "examples_per_step": args.global_batch, "parameters": params,
                     "loss": "assistant turns only (TRL assistant_only_loss, Qwen2.5 training template)",
                     "system_prompt": default_system_prompt(tokenizer), "stop_token_ids": stop_ids(tokenizer),
-                    "sampler": "group_by_length"},
+                    "sampler": "group_by_length", "trained_token_rows": train_tokens},
         "tokens": tokens,
         "data": data,
         "start_model": start_model_info(args.model, args.revision),
@@ -295,6 +390,8 @@ def main(argv: list[str] | None = None) -> dict[str, Any]:
         from transformers import TrainerState
         log.info("%s already reached step %d of %d: loading it, no training", resume_from, resumed_step, total_steps)
         trainer._load_from_checkpoint(resume_from)
+        if rows is not None:
+            rows.load(Path(resume_from))
         trainer.state = TrainerState.load_from_json(str(Path(resume_from) / "trainer_state.json"))
         result = None
     else:
@@ -318,13 +415,13 @@ def main(argv: list[str] | None = None) -> dict[str, Any]:
         metrics["final_eval"][key.removesuffix("_loss") + "_ppl"] = math.exp(min(50.0, value))
 
     if trainer.is_world_process_zero():
-        save(trainer, tokenizer, run_dir, args)
+        save(trainer, tokenizer, run_dir, args, rows)
         write_json(run_dir / "metrics.json", metrics)
         print(json.dumps(metrics, indent=2))
     return metrics
 
 
-def save(trainer: Any, tokenizer: Any, run_dir: Path, args: argparse.Namespace) -> None:
+def save(trainer: Any, tokenizer: Any, run_dir: Path, args: argparse.Namespace, rows: TokenRows | None = None) -> None:
     """final/ (and merged/) with the tokenizer, whose template is Qwen's own (the training copy only adds
     generation markers), and a generation config that stops at the end of an assistant turn."""
     model = trainer.model
@@ -334,6 +431,8 @@ def save(trainer: Any, tokenizer: Any, run_dir: Path, args: argparse.Namespace) 
     final = run_dir / "final"
     if args.mode == "lora":
         model.save_pretrained(final)
+        if rows is not None:
+            rows.save(final)   # the adapter alone lacks them; merged/ has them in its embeddings
     else:
         model.to(torch.bfloat16).save_pretrained(final)
     gen.save_pretrained(final)

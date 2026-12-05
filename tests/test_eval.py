@@ -246,7 +246,7 @@ def test_pointwise_run_resume_and_summary(tmp_path: Path, prompts_file: Path) ->
     write_gens(tmp_path / "gen", "m2", {})
     fake = FakeJudge()
     counts = run(tmp_path, prompts_file, fake, "--mode", "pointwise", "--models", "m1", "m2")
-    assert counts == {"total": 24, "skipped": 0, "judged": 23, "empty": 1, "unparsed": 0}
+    assert counts == {"total": 24, "skipped": 0, "judged": 23, "empty": 1, "unparsed": 0, "out_of_memory": 0}
     assert len(fake.calls) == 23                                                # the empty answer is not sent
     for call in fake.calls:                                                     # blind: no model name outside the answer
         rest = re.sub(r"\[Assistant's answer\].*?\[End of assistant's answer\]", "", call, flags=re.S)
@@ -320,6 +320,64 @@ def test_missing_generations_and_bad_pairs(tmp_path: Path, prompts_file: Path) -
         run(tmp_path, prompts_file, FakeJudge(), "--mode", "pointwise", "--models", "other")
     with pytest.raises(SystemExit, match="bad pair"):
         run(tmp_path, prompts_file, FakeJudge(), "--mode", "pairwise", "--pairs", "m:m")
+
+
+class OutOfMemory(RuntimeError):
+    def __init__(self) -> None:
+        super().__init__("CUDA out of memory. Tried to allocate 414.00 MiB")
+
+
+def test_batches_go_shortest_first_and_keep_the_input_order() -> None:
+    items = ["ccc", "a", "bbbb", "dd", "e"]
+    batches: list[list[str]] = []
+
+    def gen(batch: list[str]) -> list[str]:
+        batches.append(batch)
+        return [x.upper() for x in batch]
+
+    assert judge.batched_shortest_first(items, len, gen, 2) == ["CCC", "A", "BBBB", "DD", "E"]
+    assert batches == [["a", "e"], ["dd", "ccc"], ["bbbb"]]
+
+
+def test_a_batch_out_of_memory_is_split_down_to_one_item() -> None:
+    items = ["x" * n for n in (1, 2, 3, 9)]            # anything of 9 or more characters does not fit, even alone
+    sizes: list[int] = []
+
+    def gen(batch: list[str]) -> list[str]:
+        sizes.append(len(batch))
+        if sum(map(len, batch)) > 4:
+            raise OutOfMemory()
+        return [str(len(x)) for x in batch]
+
+    assert judge.batched_shortest_first(items, len, gen, 4) == ["1", "2", "3", None]
+    assert sizes == [4, 2, 2, 1, 1]           # [1,2,3,9] fails -> [1,2] fits; [3,9] fails -> [3], [9] alone: None
+
+
+def test_other_errors_are_not_swallowed() -> None:
+    def gen(batch: list[str]) -> list[str]:
+        raise ValueError("a bug")
+
+    with pytest.raises(ValueError, match="a bug"):
+        judge.batched_shortest_first(["a"], len, gen, 1)
+
+
+def test_judgments_out_of_memory_are_recorded_and_retried(tmp_path: Path, prompts_file: Path) -> None:
+    write_gens(tmp_path / "gen", "m", {p["id"]: "a good answer" for p in prompt_rows()})
+    fake = FakeJudge()
+
+    def flaky(prompts):                         # the first prompt of every call does not fit
+        return [None, *fake(prompts[1:])]
+
+    counts = run(tmp_path, prompts_file, flaky, "--mode", "pointwise", "--models", "m")
+    assert counts["out_of_memory"] == 1 and counts["judged"] == 11 and counts["unparsed"] == 0
+    lines = [json.loads(x) for x in (tmp_path / "judge" / "pointwise.jsonl").read_text().splitlines()]
+    failed = [r for r in lines if r.get("error")]
+    assert len(failed) == 1 and failed[0]["error"] == "out of memory" and failed[0]["parsed"] is None
+    assert summarize(tmp_path)["pointwise"]["m"]["all"]["unparsed"] == 1
+    counts = run(tmp_path, prompts_file, FakeJudge(), "--mode", "pointwise", "--models", "m")
+    assert counts["skipped"] == 11 and counts["judged"] == 1                   # only the failed one again
+    res = summarize(tmp_path)["pointwise"]["m"]["all"]
+    assert res["unparsed"] == 0 and res["n"] == 12 and res["overall"] == 5.0
 
 
 def test_sign_test_and_bootstrap() -> None:

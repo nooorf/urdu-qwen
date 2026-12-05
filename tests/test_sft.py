@@ -16,9 +16,10 @@ pytest.importorskip("peft")
 pytest.importorskip("trl")
 
 from train.cpt import BASE_MODEL, BASE_REVISION  # noqa: E402
-from train.sft import (check_data, grad_accumulation, main, parse_args, start_model_info,  # noqa: E402
-                       steps_per_epoch, stop_ids)
+from train.sft import (ROWS_FILE, TokenRows, check_data, grad_accumulation, main, parse_args, start_model_info,  # noqa: E402
+                       steps_per_epoch, stop_ids, token_ids)
 
+IM_START = 151_644
 IM_END = 151_645
 EOS = 151_643
 URDU_REPLY = "".join(chr(c) for c in (0x062C, 0x0648, 0x0627, 0x0628, 0x0020, 0x06C1, 0x06D2, 0x06D4))
@@ -183,22 +184,98 @@ def test_run_writes_everything(tiny_model: Path, data_dir: Path, tmp_path: Path,
         main(base_args(tiny_model, data_dir, tmp_path, "--run-name", "s"))
 
 
+def embeddings(path: Path) -> torch.Tensor:
+    model = transformers.AutoModelForCausalLM.from_pretrained(path)
+    assert model.get_output_embeddings().weight is model.get_input_embeddings().weight      # still tied
+    return model.get_input_embeddings().weight.detach().to(torch.bfloat16).float()
+
+
+def changed_rows(before: torch.Tensor, after: torch.Tensor) -> list[int]:
+    return torch.nonzero((before != after).any(dim=1)).flatten().tolist()
+
+
+def test_only_the_chatml_rows_of_the_embeddings_are_trained(tiny_model: Path, data_dir: Path, tmp_path: Path) -> None:
+    main(base_args(tiny_model, data_dir, tmp_path, "--merge", "--run-name", "rows"))
+    run = tmp_path / "rows"
+    d = json.loads((run / "config.json").read_text())["derived"]
+    assert d["trained_token_rows"] == {"<|im_start|>": IM_START, "<|im_end|>": IM_END}
+    from safetensors.torch import load_file
+    saved = load_file(str(run / "final" / ROWS_FILE))
+    assert saved["ids"].tolist() == [IM_START, IM_END] and saved["rows"].shape == (2, 32)
+    start, merged = embeddings(tiny_model), embeddings(run / "merged")
+    # <|im_start|> is never a label, but as an input it still gets a gradient
+    assert changed_rows(start, merged) == [IM_START, IM_END]
+    assert torch.allclose(merged[[IM_START, IM_END]], saved["rows"].to(torch.bfloat16).float())
+
+
+def test_no_train_tokens_keeps_the_embeddings(tiny_model: Path, data_dir: Path, tmp_path: Path) -> None:
+    main(base_args(tiny_model, data_dir, tmp_path, "--merge", "--run-name", "plain", "--train-tokens"))
+    run = tmp_path / "plain"
+    assert json.loads((run / "config.json").read_text())["derived"]["trained_token_rows"] == {}
+    assert not (run / "final" / ROWS_FILE).exists()
+    assert changed_rows(embeddings(tiny_model), embeddings(run / "merged")) == []
+
+
+def test_token_ids(tokenizer) -> None:
+    assert token_ids(tokenizer, ["<|im_start|>", "<|im_end|>"]) == {"<|im_start|>": IM_START, "<|im_end|>": IM_END}
+    for bad in ("<|no_such_token|>", "hello world"):
+        with pytest.raises(SystemExit, match="not a single token"):
+            token_ids(tokenizer, [bad])
+
+
 def test_too_long_examples_stop_the_run(tiny_model: Path, data_dir: Path, tmp_path: Path) -> None:
     with pytest.raises(SystemExit, match="longer than --max-length 20"):
         main(base_args(tiny_model, data_dir, tmp_path, "--max-length", "20", "--run-name", "long"))
 
 
-def test_resume_after_a_crash_mid_run(tiny_model: Path, data_dir: Path, tmp_path: Path) -> None:
+def test_resume_after_a_crash_mid_run(tiny_model: Path, data_dir: Path, tmp_path: Path, caplog) -> None:
     args = base_args(tiny_model, data_dir, tmp_path, "--save-every", "2", "--eval-every", "100", "--run-name", "r")
     main(args)
     run = tmp_path / "r"
+    assert (run / "checkpoint-2" / ROWS_FILE).exists()
     for name in ("checkpoint-4", "final"):                        # died after step 2 was saved
         shutil.rmtree(run / name)
     (run / "log.jsonl").unlink()
-    metrics = main([*args, "--resume"])
+    with caplog.at_level("INFO", logger="sft"):
+        metrics = main([*args, "--resume"])
+    assert f"loaded the trained rows of token ids [{IM_START}, {IM_END}] from {run / 'checkpoint-2' / ROWS_FILE}" \
+        in caplog.text
     assert metrics["resumed_from_step"] == 2 and metrics["steps"] == 4 and metrics["steps_timed"] == 2
     assert (run / "config.resume.json").exists() and (run / "final" / "adapter_config.json").exists()
     assert all(json.loads(x)["step"] > 2 for x in (run / "log.jsonl").read_text().splitlines())
+    assert (run / "final" / ROWS_FILE).exists()
+
+
+def test_token_rows_save_and_load(tiny_model: Path, tmp_path: Path) -> None:
+    model = transformers.AutoModelForCausalLM.from_pretrained(tiny_model)
+    rows = TokenRows(model, [IM_END, IM_START, IM_END])
+    assert rows.ids.tolist() == [IM_START, IM_END] and rows.size == 2 * 32
+    weight = model.get_input_embeddings().weight
+    with torch.no_grad():
+        weight[IM_END] += 1.0
+    trained = weight.detach().clone()
+    rows.save(tmp_path / "ckpt")
+    with torch.no_grad():
+        weight[IM_END] -= 5.0
+        weight[7] += 1.0                         # not one of the rows: load leaves it alone
+    rows.load(tmp_path / "ckpt")
+    assert torch.equal(weight[[IM_START, IM_END]], trained[[IM_START, IM_END]])
+    assert not torch.equal(weight[7], trained[7])
+    with pytest.raises(SystemExit, match="not trained with --train-tokens"):
+        rows.load(tmp_path / "elsewhere")
+    with pytest.raises(SystemExit, match="holds token ids"):
+        TokenRows(model, [IM_END]).load(tmp_path / "ckpt")
+    untied = transformers.AutoModelForCausalLM.from_pretrained(tiny_model, tie_word_embeddings=False)
+    with pytest.raises(SystemExit, match="tied"):
+        TokenRows(untied, [IM_END])
+
+
+def test_the_gradient_mask_keeps_other_rows(tiny_model: Path) -> None:
+    model = transformers.AutoModelForCausalLM.from_pretrained(tiny_model)
+    TokenRows(model, [IM_END])
+    model(input_ids=torch.tensor([[1, 2, IM_END, 3]]), labels=torch.tensor([[1, 2, IM_END, 3]])).loss.backward()
+    grad = model.get_input_embeddings().weight.grad
+    assert torch.nonzero(grad.abs().sum(dim=1)).flatten().tolist() == [IM_END]
 
 
 def test_start_model_info_reads_the_cpt_run(tmp_path: Path) -> None:
