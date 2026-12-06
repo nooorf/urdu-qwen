@@ -10,12 +10,13 @@ Last updated 2026-12-05. The plan is in [plan.md](plan.md), and the reasons behi
   - Judge pointwise overall (1-5): base 2.24, Instruct 2.65, **cpt-sft 3.64**, sft-direct 3.54. Urdu: base 1.27, Instruct 1.40, cpt-sft 3.36, sft-direct 3.10.
   - Urdu test PPL: base 13.20, Instruct 14.18, cpt-sft 5.77, sft-direct 8.37.
   - **Pairwise parser bug fixed**: "Winner: Answer B" was not parsed (29 of 144). `summarize` now parses again from the stored raw replies. Q2 pairwise: 12 wins, 50 ties, 10 losses for cpt-sft (p 0.83); Urdu 10-23-3 (p 0.09).
-- `pytest -q`: 5,227 passed.
+- `eval/auto_metrics.py` was run (`results/auto_metrics.json`), and the new `eval/q2.py` writes `results/q2.json`. Paired judge difference cpt-sft minus sft-direct: all +0.10 [-0.04, 0.24]; Urdu +0.26 [0.05, 0.49] (p 0.017); English -0.08 (n.s.). Decisions: "Q2 table".
+- `pytest -q`: 5,233 passed.
 
 **Next:**
-1. `eval/auto_metrics.py` over the four models' replies; a script that writes `results/q2.json` from the perplexities, the judge summary and auto metrics.
-2. The human check of the judge (including its hallucination flag, which is "yes" on every translation item).
-3. Step 11 (Hub upload from session5's `final/` and `merged/`, with `token_rows.safetensors`), Step 12 (demo), Step 13 (report). session5's `final/` and `merged/` were not fetched (the fetch skips them); they are in the Kaggle output of `noorfatima4428/urdu-qwen-session5`.
+1. The human check of the judge: a sample of its judgments scored by hand, including its hallucination flag ("yes" on every translation item; even without translation the SFT models are flagged more than base).
+2. Step 11 (Hub upload from session5's `final/` and `merged/`, with `token_rows.safetensors`). session5's `final/` and `merged/` were not fetched (the fetch skips them); they are in the Kaggle output of `noorfatima4428/urdu-qwen-session5`.
+3. Step 12 (demo), Step 13 (report from `results/q1.json`, `results/q2.json` and the rest).
 
 **GPU hours this week:** about 21.5 of 30 used (session5 took about 5.4 h).
 
@@ -33,8 +34,9 @@ Last updated 2026-12-05. The plan is in [plan.md](plan.md), and the reasons behi
 | 7 | `train/sft.py`: SFT trainer (TRL, loss on assistant turns only, LoRA r 64, 2 epochs, 64 conversations per step, per-language val loss) | committed; checked on the laptop (tiny model tests; real Qwen2.5-0.5B, 2 CPU steps); benchmarked in session2 (4,626 tokens/s on T4 x2); 2026-12-05: also trains the `<|im_start|>`/`<|im_end|>` embedding rows (session4's models never stopped) |
 | 8 | `eval/build_prompts.py`: 72 eval prompts (QA, summarization, translation x Urdu, English x 12) in `eval/prompts.jsonl` | built and reviewed (Claude excluded 2; the user checked all 72 and the QA references on 2026-12-04) |
 | 9 | `eval/`: `models.py`, `perplexity.py`, `generate.py`, `auto_metrics.py`, `judge.py` (Gemma 4 12B, pointwise + Q2 pairwise) | committed; real base and Instruct checked on 6 prompts (CPU); base and Instruct perplexity and replies run in session2 (fp32); judge smoke test passed in session1; 2026-12-05: judge batches by length and splits on out-of-memory (session4) |
+| 10 | `eval/q2.py`: the Q2 table | **run** 2026-12-06 from session5's results: `results/q2.json`, `results/auto_metrics.json`; the human check of the judge is still to do |
 
-`pytest -q`: 5,227 passed.
+`pytest -q`: 5,233 passed.
 
 ## The A1 corpus
 

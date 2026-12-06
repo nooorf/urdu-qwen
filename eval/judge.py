@@ -553,23 +553,33 @@ def summarize_pairwise(records: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
-def cmd_summarize(args: argparse.Namespace) -> dict[str, Any]:
-    from train.runinfo import write_json
-    point = [r for p in sorted(args.out_dir.glob("pointwise*.jsonl")) for r in read_jsonl(p)]
-    pair = [r for p in sorted(args.out_dir.glob("pairwise*.jsonl")) for r in read_jsonl(p)]
+def load_judgments(out_dir: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]], str | None, str | None]:
+    """The judgments in out_dir as the summary counts them: (pointwise, pairwise, judge, prompt version). Each
+    verdict is parsed again from its stored reply, so a parser fix applies to judgments already made; records with
+    no reply (empty answers, out of memory) keep theirs. Then one judgment per model (or ordered pair) and prompt."""
+    point = [r for p in sorted(out_dir.glob("pointwise*.jsonl")) for r in read_jsonl(p)]
+    pair = [r for p in sorted(out_dir.glob("pairwise*.jsonl")) for r in read_jsonl(p)]
     judges = sorted({r["judge"] for r in point + pair})
     versions = sorted({r["prompt_version"] for r in point + pair})
     if len(judges) > 1 or len(versions) > 1:
-        raise SystemExit(f"{args.out_dir} mixes judges {judges} or prompt versions {versions}; keep one per folder")
-    # Parse again from the stored replies, so a parser fix applies to judgments already made.
+        raise SystemExit(f"{out_dir} mixes judges {judges} or prompt versions {versions}; keep one per folder")
     for r in point:
         r["parsed"] = parse_pointwise(r["raw"]) if r.get("raw") else r.get("parsed")
     for r in pair:
         r["parsed"] = parse_pairwise(r["raw"]) if r.get("raw") else r.get("parsed")
-    point, pair = latest(point), latest(pair)
-    result = {"judge": judges[0] if judges else None, "prompt_version": versions[0] if versions else None,
-              "criteria": list(CRITERIA), "scale": "1-5; overall = mean of the three criteria",
-              "pointwise": summarize_pointwise(point), "pairwise": summarize_pairwise(pair)}
+    return (latest(point), latest(pair), judges[0] if judges else None, versions[0] if versions else None)
+
+
+def summary(out_dir: Path) -> dict[str, Any]:
+    point, pair, judge_id, version = load_judgments(out_dir)
+    return {"judge": judge_id, "prompt_version": version,
+            "criteria": list(CRITERIA), "scale": "1-5; overall = mean of the three criteria",
+            "pointwise": summarize_pointwise(point), "pairwise": summarize_pairwise(pair)}
+
+
+def cmd_summarize(args: argparse.Namespace) -> dict[str, Any]:
+    from train.runinfo import write_json
+    result = summary(args.out_dir)
     write_json(args.summary, result)
     for model, cells in result["pointwise"].items():
         a = cells["all"]

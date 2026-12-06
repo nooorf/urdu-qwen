@@ -1,0 +1,1071 @@
+{
+  "thresholds": {
+    "ur_min": 0.5,
+    "en_max": 0.1,
+    "ur_pure": 0.8
+  },
+  "reference": {
+    "all": {
+      "n": 72,
+      "in_language": 72,
+      "in_language_rate": 1.0,
+      "buckets": {
+        "ur": 36,
+        "mostly_ur": 0,
+        "mixed": 0,
+        "en": 36,
+        "none": 0
+      }
+    },
+    "qa": {
+      "n": 24,
+      "in_language": 24,
+      "in_language_rate": 1.0,
+      "buckets": {
+        "ur": 12,
+        "mostly_ur": 0,
+        "mixed": 0,
+        "en": 12,
+        "none": 0
+      }
+    },
+    "ur": {
+      "n": 36,
+      "in_language": 36,
+      "in_language_rate": 1.0,
+      "buckets": {
+        "ur": 36,
+        "mostly_ur": 0,
+        "mixed": 0,
+        "en": 0,
+        "none": 0
+      }
+    },
+    "qa/ur": {
+      "n": 12,
+      "in_language": 12,
+      "in_language_rate": 1.0,
+      "buckets": {
+        "ur": 12,
+        "mostly_ur": 0,
+        "mixed": 0,
+        "en": 0,
+        "none": 0
+      }
+    },
+    "en": {
+      "n": 36,
+      "in_language": 36,
+      "in_language_rate": 1.0,
+      "buckets": {
+        "ur": 0,
+        "mostly_ur": 0,
+        "mixed": 0,
+        "en": 36,
+        "none": 0
+      }
+    },
+    "qa/en": {
+      "n": 12,
+      "in_language": 12,
+      "in_language_rate": 1.0,
+      "buckets": {
+        "ur": 0,
+        "mostly_ur": 0,
+        "mixed": 0,
+        "en": 12,
+        "none": 0
+      }
+    },
+    "summarization": {
+      "n": 24,
+      "in_language": 24,
+      "in_language_rate": 1.0,
+      "buckets": {
+        "ur": 12,
+        "mostly_ur": 0,
+        "mixed": 0,
+        "en": 12,
+        "none": 0
+      }
+    },
+    "summarization/ur": {
+      "n": 12,
+      "in_language": 12,
+      "in_language_rate": 1.0,
+      "buckets": {
+        "ur": 12,
+        "mostly_ur": 0,
+        "mixed": 0,
+        "en": 0,
+        "none": 0
+      }
+    },
+    "summarization/en": {
+      "n": 12,
+      "in_language": 12,
+      "in_language_rate": 1.0,
+      "buckets": {
+        "ur": 0,
+        "mostly_ur": 0,
+        "mixed": 0,
+        "en": 12,
+        "none": 0
+      }
+    },
+    "translation": {
+      "n": 24,
+      "in_language": 24,
+      "in_language_rate": 1.0,
+      "buckets": {
+        "ur": 12,
+        "mostly_ur": 0,
+        "mixed": 0,
+        "en": 12,
+        "none": 0
+      }
+    },
+    "translation/ur": {
+      "n": 12,
+      "in_language": 12,
+      "in_language_rate": 1.0,
+      "buckets": {
+        "ur": 12,
+        "mostly_ur": 0,
+        "mixed": 0,
+        "en": 0,
+        "none": 0
+      }
+    },
+    "translation/en": {
+      "n": 12,
+      "in_language": 12,
+      "in_language_rate": 1.0,
+      "buckets": {
+        "ur": 0,
+        "mostly_ur": 0,
+        "mixed": 0,
+        "en": 12,
+        "none": 0
+      }
+    }
+  },
+  "models": {
+    "base": {
+      "n": 72,
+      "language": {
+        "all": {
+          "n": 72,
+          "in_language": 55,
+          "in_language_rate": 0.7639,
+          "buckets": {
+            "ur": 18,
+            "mostly_ur": 2,
+            "mixed": 6,
+            "en": 42,
+            "none": 4
+          }
+        },
+        "qa": {
+          "n": 24,
+          "in_language": 16,
+          "in_language_rate": 0.6667,
+          "buckets": {
+            "ur": 2,
+            "mostly_ur": 2,
+            "mixed": 4,
+            "en": 16,
+            "none": 0
+          }
+        },
+        "ur": {
+          "n": 36,
+          "in_language": 20,
+          "in_language_rate": 0.5556,
+          "buckets": {
+            "ur": 18,
+            "mostly_ur": 2,
+            "mixed": 5,
+            "en": 7,
+            "none": 4
+          }
+        },
+        "qa/ur": {
+          "n": 12,
+          "in_language": 4,
+          "in_language_rate": 0.3333,
+          "buckets": {
+            "ur": 2,
+            "mostly_ur": 2,
+            "mixed": 4,
+            "en": 4,
+            "none": 0
+          }
+        },
+        "en": {
+          "n": 36,
+          "in_language": 35,
+          "in_language_rate": 0.9722,
+          "buckets": {
+            "ur": 0,
+            "mostly_ur": 0,
+            "mixed": 1,
+            "en": 35,
+            "none": 0
+          }
+        },
+        "qa/en": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 0,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        },
+        "summarization": {
+          "n": 24,
+          "in_language": 23,
+          "in_language_rate": 0.9583,
+          "buckets": {
+            "ur": 11,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 1
+          }
+        },
+        "summarization/ur": {
+          "n": 12,
+          "in_language": 11,
+          "in_language_rate": 0.9167,
+          "buckets": {
+            "ur": 11,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 0,
+            "none": 1
+          }
+        },
+        "summarization/en": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 0,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        },
+        "translation": {
+          "n": 24,
+          "in_language": 16,
+          "in_language_rate": 0.6667,
+          "buckets": {
+            "ur": 5,
+            "mostly_ur": 0,
+            "mixed": 2,
+            "en": 14,
+            "none": 3
+          }
+        },
+        "translation/ur": {
+          "n": 12,
+          "in_language": 5,
+          "in_language_rate": 0.4167,
+          "buckets": {
+            "ur": 5,
+            "mostly_ur": 0,
+            "mixed": 1,
+            "en": 3,
+            "none": 3
+          }
+        },
+        "translation/en": {
+          "n": 12,
+          "in_language": 11,
+          "in_language_rate": 0.9167,
+          "buckets": {
+            "ur": 0,
+            "mostly_ur": 0,
+            "mixed": 1,
+            "en": 11,
+            "none": 0
+          }
+        }
+      },
+      "finish": {
+        "all": {
+          "length": 31,
+          "empty": 0,
+          "n": 72
+        },
+        "qa": {
+          "length": 12,
+          "empty": 0,
+          "n": 24
+        },
+        "ur": {
+          "length": 22,
+          "empty": 0,
+          "n": 36
+        },
+        "qa/ur": {
+          "length": 7,
+          "empty": 0,
+          "n": 12
+        },
+        "en": {
+          "length": 9,
+          "empty": 0,
+          "n": 36
+        },
+        "qa/en": {
+          "length": 5,
+          "empty": 0,
+          "n": 12
+        },
+        "summarization": {
+          "length": 6,
+          "empty": 0,
+          "n": 24
+        },
+        "summarization/ur": {
+          "length": 4,
+          "empty": 0,
+          "n": 12
+        },
+        "summarization/en": {
+          "length": 2,
+          "empty": 0,
+          "n": 12
+        },
+        "translation": {
+          "length": 13,
+          "empty": 0,
+          "n": 24
+        },
+        "translation/ur": {
+          "length": 11,
+          "empty": 0,
+          "n": 12
+        },
+        "translation/en": {
+          "length": 2,
+          "empty": 0,
+          "n": 12
+        }
+      },
+      "chrf": {
+        "translation/ur": {
+          "chrf++": 1.56,
+          "n": 12
+        },
+        "translation/en": {
+          "chrf++": 13.35,
+          "n": 12
+        },
+        "summarization/ur": {
+          "chrf++": 7.9,
+          "n": 12
+        },
+        "summarization/en": {
+          "chrf++": 21.84,
+          "n": 12
+        }
+      }
+    },
+    "cpt-sft": {
+      "n": 72,
+      "language": {
+        "all": {
+          "n": 72,
+          "in_language": 72,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 36,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 36,
+            "none": 0
+          }
+        },
+        "qa": {
+          "n": 24,
+          "in_language": 24,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 12,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        },
+        "ur": {
+          "n": 36,
+          "in_language": 36,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 36,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 0,
+            "none": 0
+          }
+        },
+        "qa/ur": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 12,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 0,
+            "none": 0
+          }
+        },
+        "en": {
+          "n": 36,
+          "in_language": 36,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 0,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 36,
+            "none": 0
+          }
+        },
+        "qa/en": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 0,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        },
+        "summarization": {
+          "n": 24,
+          "in_language": 24,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 12,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        },
+        "summarization/ur": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 12,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 0,
+            "none": 0
+          }
+        },
+        "summarization/en": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 0,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        },
+        "translation": {
+          "n": 24,
+          "in_language": 24,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 12,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        },
+        "translation/ur": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 12,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 0,
+            "none": 0
+          }
+        },
+        "translation/en": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 0,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        }
+      },
+      "finish": {
+        "all": {
+          "length": 1,
+          "empty": 0,
+          "n": 72
+        },
+        "qa": {
+          "length": 1,
+          "empty": 0,
+          "n": 24
+        },
+        "ur": {
+          "length": 1,
+          "empty": 0,
+          "n": 36
+        },
+        "qa/ur": {
+          "length": 1,
+          "empty": 0,
+          "n": 12
+        },
+        "en": {
+          "length": 0,
+          "empty": 0,
+          "n": 36
+        },
+        "qa/en": {
+          "length": 0,
+          "empty": 0,
+          "n": 12
+        },
+        "summarization": {
+          "length": 0,
+          "empty": 0,
+          "n": 24
+        },
+        "summarization/ur": {
+          "length": 0,
+          "empty": 0,
+          "n": 12
+        },
+        "summarization/en": {
+          "length": 0,
+          "empty": 0,
+          "n": 12
+        },
+        "translation": {
+          "length": 0,
+          "empty": 0,
+          "n": 24
+        },
+        "translation/ur": {
+          "length": 0,
+          "empty": 0,
+          "n": 12
+        },
+        "translation/en": {
+          "length": 0,
+          "empty": 0,
+          "n": 12
+        }
+      },
+      "chrf": {
+        "translation/ur": {
+          "chrf++": 14.71,
+          "n": 12
+        },
+        "translation/en": {
+          "chrf++": 24.51,
+          "n": 12
+        },
+        "summarization/ur": {
+          "chrf++": 30.59,
+          "n": 12
+        },
+        "summarization/en": {
+          "chrf++": 21.14,
+          "n": 12
+        }
+      }
+    },
+    "instruct": {
+      "n": 72,
+      "language": {
+        "all": {
+          "n": 72,
+          "in_language": 65,
+          "in_language_rate": 0.9028,
+          "buckets": {
+            "ur": 27,
+            "mostly_ur": 2,
+            "mixed": 1,
+            "en": 42,
+            "none": 0
+          }
+        },
+        "qa": {
+          "n": 24,
+          "in_language": 23,
+          "in_language_rate": 0.9583,
+          "buckets": {
+            "ur": 9,
+            "mostly_ur": 2,
+            "mixed": 1,
+            "en": 12,
+            "none": 0
+          }
+        },
+        "ur": {
+          "n": 36,
+          "in_language": 29,
+          "in_language_rate": 0.8056,
+          "buckets": {
+            "ur": 27,
+            "mostly_ur": 2,
+            "mixed": 1,
+            "en": 6,
+            "none": 0
+          }
+        },
+        "qa/ur": {
+          "n": 12,
+          "in_language": 11,
+          "in_language_rate": 0.9167,
+          "buckets": {
+            "ur": 9,
+            "mostly_ur": 2,
+            "mixed": 1,
+            "en": 0,
+            "none": 0
+          }
+        },
+        "en": {
+          "n": 36,
+          "in_language": 36,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 0,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 36,
+            "none": 0
+          }
+        },
+        "qa/en": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 0,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        },
+        "summarization": {
+          "n": 24,
+          "in_language": 24,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 12,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        },
+        "summarization/ur": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 12,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 0,
+            "none": 0
+          }
+        },
+        "summarization/en": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 0,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        },
+        "translation": {
+          "n": 24,
+          "in_language": 18,
+          "in_language_rate": 0.75,
+          "buckets": {
+            "ur": 6,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 18,
+            "none": 0
+          }
+        },
+        "translation/ur": {
+          "n": 12,
+          "in_language": 6,
+          "in_language_rate": 0.5,
+          "buckets": {
+            "ur": 6,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 6,
+            "none": 0
+          }
+        },
+        "translation/en": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 0,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        }
+      },
+      "finish": {
+        "all": {
+          "length": 18,
+          "empty": 0,
+          "n": 72
+        },
+        "qa": {
+          "length": 12,
+          "empty": 0,
+          "n": 24
+        },
+        "ur": {
+          "length": 18,
+          "empty": 0,
+          "n": 36
+        },
+        "qa/ur": {
+          "length": 12,
+          "empty": 0,
+          "n": 12
+        },
+        "en": {
+          "length": 0,
+          "empty": 0,
+          "n": 36
+        },
+        "qa/en": {
+          "length": 0,
+          "empty": 0,
+          "n": 12
+        },
+        "summarization": {
+          "length": 4,
+          "empty": 0,
+          "n": 24
+        },
+        "summarization/ur": {
+          "length": 4,
+          "empty": 0,
+          "n": 12
+        },
+        "summarization/en": {
+          "length": 0,
+          "empty": 0,
+          "n": 12
+        },
+        "translation": {
+          "length": 2,
+          "empty": 0,
+          "n": 24
+        },
+        "translation/ur": {
+          "length": 2,
+          "empty": 0,
+          "n": 12
+        },
+        "translation/en": {
+          "length": 0,
+          "empty": 0,
+          "n": 12
+        }
+      },
+      "chrf": {
+        "translation/ur": {
+          "chrf++": 6.77,
+          "n": 12
+        },
+        "translation/en": {
+          "chrf++": 22.6,
+          "n": 12
+        },
+        "summarization/ur": {
+          "chrf++": 20.04,
+          "n": 12
+        },
+        "summarization/en": {
+          "chrf++": 27.37,
+          "n": 12
+        }
+      }
+    },
+    "sft-direct": {
+      "n": 72,
+      "language": {
+        "all": {
+          "n": 72,
+          "in_language": 72,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 36,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 36,
+            "none": 0
+          }
+        },
+        "qa": {
+          "n": 24,
+          "in_language": 24,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 12,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        },
+        "ur": {
+          "n": 36,
+          "in_language": 36,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 36,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 0,
+            "none": 0
+          }
+        },
+        "qa/ur": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 12,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 0,
+            "none": 0
+          }
+        },
+        "en": {
+          "n": 36,
+          "in_language": 36,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 0,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 36,
+            "none": 0
+          }
+        },
+        "qa/en": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 0,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        },
+        "summarization": {
+          "n": 24,
+          "in_language": 24,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 12,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        },
+        "summarization/ur": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 12,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 0,
+            "none": 0
+          }
+        },
+        "summarization/en": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 0,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        },
+        "translation": {
+          "n": 24,
+          "in_language": 24,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 12,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        },
+        "translation/ur": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 12,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 0,
+            "none": 0
+          }
+        },
+        "translation/en": {
+          "n": 12,
+          "in_language": 12,
+          "in_language_rate": 1.0,
+          "buckets": {
+            "ur": 0,
+            "mostly_ur": 0,
+            "mixed": 0,
+            "en": 12,
+            "none": 0
+          }
+        }
+      },
+      "finish": {
+        "all": {
+          "length": 1,
+          "empty": 0,
+          "n": 72
+        },
+        "qa": {
+          "length": 1,
+          "empty": 0,
+          "n": 24
+        },
+        "ur": {
+          "length": 1,
+          "empty": 0,
+          "n": 36
+        },
+        "qa/ur": {
+          "length": 1,
+          "empty": 0,
+          "n": 12
+        },
+        "en": {
+          "length": 0,
+          "empty": 0,
+          "n": 36
+        },
+        "qa/en": {
+          "length": 0,
+          "empty": 0,
+          "n": 12
+        },
+        "summarization": {
+          "length": 0,
+          "empty": 0,
+          "n": 24
+        },
+        "summarization/ur": {
+          "length": 0,
+          "empty": 0,
+          "n": 12
+        },
+        "summarization/en": {
+          "length": 0,
+          "empty": 0,
+          "n": 12
+        },
+        "translation": {
+          "length": 0,
+          "empty": 0,
+          "n": 24
+        },
+        "translation/ur": {
+          "length": 0,
+          "empty": 0,
+          "n": 12
+        },
+        "translation/en": {
+          "length": 0,
+          "empty": 0,
+          "n": 12
+        }
+      },
+      "chrf": {
+        "translation/ur": {
+          "chrf++": 15.56,
+          "n": 12
+        },
+        "translation/en": {
+          "chrf++": 22.84,
+          "n": 12
+        },
+        "summarization/ur": {
+          "chrf++": 26.36,
+          "n": 12
+        },
+        "summarization/en": {
+          "chrf++": 21.58,
+          "n": 12
+        }
+      }
+    }
+  }
+}
