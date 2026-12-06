@@ -2,7 +2,7 @@
 
 Last updated 2026-12-05. The plan is in [plan.md](plan.md), and the reasons behind each choice are in [decisions.md](decisions.md).
 
-## Resume here (session 2026-12-06: session5 fetched and checked)
+## Resume here (session 2026-12-06: session5 checked, Steps 10-13)
 
 **Done in this session:**
 - **session5 finished** (all 9 steps exit 0, about 5.4 h) and was fetched into `results/` and `runs/`; logs are in `logs/kaggle/session5/`. Details in decisions.md, "Kaggle session5: the fixes worked; a pairwise parser bug".
@@ -11,17 +11,19 @@ Last updated 2026-12-05. The plan is in [plan.md](plan.md), and the reasons behi
   - Urdu test PPL: base 13.20, Instruct 14.18, cpt-sft 5.77, sft-direct 8.37.
   - **Pairwise parser bug fixed**: "Winner: Answer B" was not parsed (29 of 144). `summarize` now parses again from the stored raw replies. Q2 pairwise: 12 wins, 50 ties, 10 losses for cpt-sft (p 0.83); Urdu 10-23-3 (p 0.09).
 - `eval/auto_metrics.py` was run (`results/auto_metrics.json`), and the new `eval/q2.py` writes `results/q2.json`. Paired judge difference cpt-sft minus sft-direct: all +0.10 [-0.04, 0.24]; Urdu +0.26 [0.05, 0.49] (p 0.017); English -0.08 (n.s.). Decisions: "Q2 table".
-- `pytest -q`: 5,254 passed.
+- `pytest -q`: 5,256 passed.
 
-- `eval/human_check.py sample` drew the blind sample (48 judgments) and wrote the rating form. Decisions: "The human check of the judge".
+- The human check of the judge was built, then **dropped** by the user (not in the brief). Decisions: "The human check of the judge is dropped".
 
 - **Step 11 done:** the three repos are public on the Hub ([chat](https://huggingface.co/noorfatima4428/qwen2.5-0.5b-urdu-en-chat), [CPT LoRA](https://huggingface.co/noorfatima4428/qwen2.5-0.5b-urdu-cpt-lora), [SFT LoRA](https://huggingface.co/noorfatima4428/qwen2.5-0.5b-urdu-en-sft-lora)), every file checked by sha256. Weights downloaded (`runs/cpt-sft/final`, `merged`; `runs/cpt-u75/final`); `hub/upload.py` stages the three repos with generated cards (`runs/hub/`), and `check` confirmed the adapters rebuild the merged model bit for bit and the replies stop. Decisions: "Step 11: the Hub repos".
 
 - **Step 12 done:** `demo/app.py` (Gradio, CPU, the Hub model), checked with real replies and screenshots. Decisions: "Step 12: the demo".
 
+- **Step 13 drafted:** `report/build.py` writes `report/report.pdf` (5 A4 pages), `report/report.html` and `report/figures/*.svg` from `results/` and `report/template.html`. Every page was rendered and read; figure captions checked against the curves. Decisions: "Step 13: the report".
+
 **Next:**
-1. **The user rates** `results/human_check/form.html` (about an hour; do not open `sample.jsonl`, it is the key). Then put `ratings.json` (from Downloads) in `results/human_check/` and run `.venv/bin/python eval/human_check.py score` -> `results/judge_agreement.json`. Then decide how the hallucination rate goes in the report, and update the cards: `hub/upload.py stage --user noorfatima4428`, `check`, `push --user noorfatima4428` (only the README.md files change).
-2. Step 13 (report from `results/q1.json`, `results/q2.json`, `results/judge_agreement.json` and the rest).
+1. The user reads `report/report.pdf` and adds the group members to `AUTHORS` in `report/build.py` (it has only "Noor Fatima"); then rebuild with `.venv/bin/python report/build.py`.
+2. Final check against the brief's deliverables list before submission.
 
 **GPU hours this week:** about 21.5 of 30 used (session5 took about 5.4 h).
 
@@ -39,11 +41,12 @@ Last updated 2026-12-05. The plan is in [plan.md](plan.md), and the reasons behi
 | 7 | `train/sft.py`: SFT trainer (TRL, loss on assistant turns only, LoRA r 64, 2 epochs, 64 conversations per step, per-language val loss) | committed; checked on the laptop (tiny model tests; real Qwen2.5-0.5B, 2 CPU steps); benchmarked in session2 (4,626 tokens/s on T4 x2); 2026-12-05: also trains the `<|im_start|>`/`<|im_end|>` embedding rows (session4's models never stopped) |
 | 8 | `eval/build_prompts.py`: 72 eval prompts (QA, summarization, translation x Urdu, English x 12) in `eval/prompts.jsonl` | built and reviewed (Claude excluded 2; the user checked all 72 and the QA references on 2026-12-04) |
 | 9 | `eval/`: `models.py`, `perplexity.py`, `generate.py`, `auto_metrics.py`, `judge.py` (Gemma 4 12B, pointwise + Q2 pairwise) | committed; real base and Instruct checked on 6 prompts (CPU); base and Instruct perplexity and replies run in session2 (fp32); judge smoke test passed in session1; 2026-12-05: judge batches by length and splits on out-of-memory (session4) |
-| 10 | `eval/q2.py`: the Q2 table | **run** 2026-12-06 from session5's results: `results/q2.json`, `results/auto_metrics.json`; the human check of the judge is still to do |
-| 11 | `hub/upload.py`: Hub repos with generated cards | **uploaded** 2026-12-06: `noorfatima4428/qwen2.5-0.5b-urdu-en-chat`, `-urdu-cpt-lora`, `-urdu-en-sft-lora`; cards to be updated after the human check |
+| 10 | `eval/q2.py`: the Q2 table | **run** 2026-12-06 from session5's results: `results/q2.json`, `results/auto_metrics.json`; the human check of the judge was dropped |
+| 11 | `hub/upload.py`: Hub repos with generated cards | **uploaded** 2026-12-06: `noorfatima4428/qwen2.5-0.5b-urdu-en-chat`, `-urdu-cpt-lora`, `-urdu-en-sft-lora` |
 | 12 | `demo/app.py`: Gradio bilingual chat | **done** 2026-12-06: runs on CPU from the Hub model; shown live from the laptop (hosted Gradio Spaces now need HF PRO) |
+| 13 | `report/build.py`, `report/template.html`: the technical report | **drafted** 2026-12-06: 5 pages, every number from `results/`; `report/report.pdf` |
 
-`pytest -q`: 5,254 passed.
+`pytest -q`: 5,256 passed.
 
 ## The A1 corpus
 

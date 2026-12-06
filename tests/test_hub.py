@@ -80,15 +80,10 @@ def test_cards_take_their_numbers_from_results(tmp_path: Path) -> None:
         assert not re.search(r"\{[a-z_]+\}", text), card_path            # every placeholder filled
 
 
-def test_card_reports_the_human_check_once_it_exists(tmp_path: Path) -> None:
-    results = tmp_path / "results"
-    for name in ("q1.json", "q2.json", "cpt_data.json", "sft_data.json", "english_replay.json"):
-        write(results / name, (ROOT / "results" / name).read_text())
-    write(results / "judge_agreement.json", {"rated": 48, "cells": {"all": {"overall": {
-        "mean_abs_difference": 0.61, "spearman": 0.72}}}})
-    stage(tmp_path, results)
+def test_card_states_that_the_judge_was_not_checked(tmp_path: Path) -> None:
+    stage(tmp_path)
     card = (tmp_path / "hub" / upload.REPOS["chat"] / "README.md").read_text()
-    assert "blind sample of 48" in card and "0.61" in card and "in progress" not in card
+    assert "not checked against human ratings" in card and "in progress" not in card
 
 
 def test_stage_needs_the_weights(tmp_path: Path) -> None:

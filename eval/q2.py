@@ -22,7 +22,7 @@ Writes results/q2.json:
                 if the perplexities were measured on different text, or if judge_scores.json is stale
 
 The hallucination rate is also given without translation: the judge flagged every translation reply of every
-model (decisions, "Kaggle session5"), pending the human check of the judge.
+model (decisions, "Kaggle session5"), and its flag was not checked against human ratings.
 """
 
 from __future__ import annotations

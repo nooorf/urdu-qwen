@@ -81,10 +81,8 @@ python eval/judge.py run --mode pairwise --pairs cpt-sft:sft-direct             
 .venv/bin/python eval/auto_metrics.py        # language consistency, code-switching, chrF++ -> results/auto_metrics.json
 .venv/bin/python eval/judge.py summarize     # -> results/judge_scores.json
 
-# Step 10 (laptop): the Q2 table, and the human check of the judge
+# Step 10 (laptop): the Q2 table
 .venv/bin/python eval/q2.py                  # -> results/q2.json
-.venv/bin/python eval/human_check.py sample  # blind sample + rating form in results/human_check/
-.venv/bin/python eval/human_check.py score   # ratings.json -> results/judge_agreement.json
 
 # Step 11: the weights on the Hugging Face Hub, with model cards made from results/
 python kaggle_runs/push.py weights session5 --runs cpt-sft && python kaggle_runs/push.py weights session3 --runs cpt-u75 --folders final
@@ -102,6 +100,16 @@ Research use only (see the model cards). The demo is a Gradio chat that runs on 
 
 ```bash
 .venv/bin/python demo/app.py                 # downloads the model (1 GB) once; then http://127.0.0.1:7860
+```
+
+## Report
+
+`report/report.pdf` (5 pages) is generated: `report/build.py` reads every number from `results/`, draws the figures
+(matplotlib, SVG), fills `report/template.html` and prints it to A4 with headless Chrome.
+
+```bash
+.venv/bin/python report/build.py             # report/report.pdf, report/report.html, report/figures/
+.venv/bin/python report/build.py --no-pdf    # HTML only (no Chrome needed)
 ```
 
 ## Credits

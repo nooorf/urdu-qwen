@@ -6,6 +6,7 @@
     python hub/upload.py check                        # CPU: adapters rebuild the merged model; replies stop
     hf auth login                                     # once, with a write token
     python hub/upload.py push --user <hf-user>        # create the repos (public) and upload runs/hub/
+    python hub/upload.py push --user <hf-user> --only README.md       # a card update
 
 Three repos, as plan.md Step 11 lists them:
     <user>/qwen2.5-0.5b-urdu-en-chat     the final model: cpt-sft merged (bf16); loads with transformers alone
@@ -63,6 +64,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     u.add_argument("--user", required=True)
     u.add_argument("--stage", type=Path, default=STAGE)
     u.add_argument("--private", action="store_true", help="create the repos private (default: public)")
+    u.add_argument("--only", nargs="+", help="upload only these files, e.g. README.md (a card update)")
     return p.parse_args(argv)
 
 
@@ -99,10 +101,8 @@ def facts(results: Path, runs_dir: Path) -> dict[str, Any]:
     replay = read_json(results / "english_replay.json")
     cpt_cfg = read_json(runs_dir / CPT_RUN / "config.json")
     sft_cfg = read_json(runs_dir / SFT_RUN / "config.json")
-    agreement = results / "judge_agreement.json"
     return {"q1": q1, "q2": q2, "cpt_data": cpt_data, "sft_data": sft_data, "replay": replay,
-            "cpt_cfg": cpt_cfg, "sft_cfg": sft_cfg,
-            "agreement": read_json(agreement) if agreement.exists() else None}
+            "cpt_cfg": cpt_cfg, "sft_cfg": sft_cfg}
 
 
 def pct(x: float) -> str:
@@ -175,14 +175,12 @@ def results_section(f: dict[str, Any]) -> str:
                        f"{r['test_ppl']['en']:.2f} ({pct(r['test_ppl_change']['en'])}) |")
     base = f["q1"]["reference"]["base"]
     judge_name = q2["control"]["judge"]["model"].split("@")[0]
-    agree = f["agreement"]
-    if agree:
-        o = agree["cells"]["all"]["overall"]
-        agree_text = (f"A person who reads both languages rated a blind sample of {agree['rated']} of the judged replies "
-                      f"with the same rubric: mean absolute difference {o['mean_abs_difference']:.2f} on the 1-5 "
-                      f"overall score, Spearman {f2(o['spearman'])}.")
-    else:
-        agree_text = "A human check of the judge on a blind sample is in progress; this card will report it."
+    auto = q2["models"]
+    agree_text = (f"The judge's scores were not checked against human ratings, and a 4-bit 12B judge reads Urdu less "
+                  f"reliably than English. Measures that need no judge point the same way on Urdu: perplexity "
+                  f"(above) and chrF++ against the reference Urdu summaries "
+                  f"({auto[SFT_RUN]['chrf++']['summarization/ur']:.1f} for this model, "
+                  f"{auto['sft-direct']['chrf++']['summarization/ur']:.1f} without CPT).")
     return f"""## Evaluation
 
 Test perplexity on held-out text (Urdu: the corpus's test split; English: held-out FineWeb), 1M tokens each, fp32.
@@ -208,7 +206,7 @@ is {-100 * q2['comparison']['test_ppl_change']['ur']:.0f}% lower.
 
 {100 * f['q1']['runs'][f['q1']['choice']['mix']]['urdu_share']:.0f}% was chosen: {f['q1']['choice']['rule']}.
 
-{agree_text} A 4-bit 12B judge reads Urdu less reliably than English.
+{agree_text}
 """
 
 
@@ -392,7 +390,7 @@ def cmd_stage(args: argparse.Namespace) -> dict[str, Any]:
     (folders["chat"] / "README.md").write_text(card_chat(f, args.user, args.code_url), encoding="utf-8")
     (folders["cpt"] / "README.md").write_text(card_cpt(f, args.user, args.code_url), encoding="utf-8")
     (folders["sft"] / "README.md").write_text(card_sft(f, args.user, args.code_url), encoding="utf-8")
-    manifest = {"user": args.user, "git_commit": git_commit(), "judge_agreement_included": f["agreement"] is not None,
+    manifest = {"user": args.user, "git_commit": git_commit(),
                 "repos": {repo_id(args.user, key): {p.name: sha256(p) for p in sorted(folder.iterdir())}
                           for key, folder in folders.items()}}
     (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -477,8 +475,9 @@ def cmd_push(args: argparse.Namespace) -> list[str]:
     for key, name in REPOS.items():
         rid = repo_id(args.user, key)
         api.create_repo(rid, repo_type="model", private=args.private, exist_ok=True)
-        info = api.upload_folder(repo_id=rid, folder_path=str(args.stage / name),
-                                 commit_message=f"Upload from urdu-qwen {commit[:12]}")
+        info = api.upload_folder(repo_id=rid, folder_path=str(args.stage / name), allow_patterns=args.only,
+                                 commit_message=f"{'Update ' + ', '.join(args.only) if args.only else 'Upload'} "
+                                                f"from urdu-qwen {commit[:12]}")
         urls.append(f"https://huggingface.co/{rid}")
         log.info("%s: %s", rid, getattr(info, "commit_url", info))
     return urls

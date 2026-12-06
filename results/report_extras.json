@@ -1,0 +1,34 @@
+{
+  "what": "counts for the report not held by other results files, computed from results/generations",
+  "urdu_prompt_replies_by_script": {
+    "base": {
+      "arabic": 19,
+      "latin": 12,
+      "gurmukhi": 5,
+      "devanagari": 0,
+      "none": 0
+    },
+    "instruct": {
+      "arabic": 29,
+      "latin": 7,
+      "gurmukhi": 0,
+      "devanagari": 0,
+      "none": 0
+    },
+    "sft-direct": {
+      "arabic": 36,
+      "latin": 0,
+      "gurmukhi": 0,
+      "devanagari": 0,
+      "none": 0
+    },
+    "cpt-sft": {
+      "arabic": 36,
+      "latin": 0,
+      "gurmukhi": 0,
+      "devanagari": 0,
+      "none": 0
+    }
+  },
+  "command": "report/build.py"
+}
