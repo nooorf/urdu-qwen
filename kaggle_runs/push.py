@@ -5,6 +5,7 @@
     python kaggle_runs/push.py launch session1             # run a job of kaggle_runs/jobs.py on GPU T4 x2
     python kaggle_runs/push.py status session1
     python kaggle_runs/push.py fetch session1              # results/ and the runs' JSON files back into the repo
+    python kaggle_runs/push.py weights session5 --runs cpt-sft   # final/ and merged/ into runs/ (Hub, demo)
 
 Datasets are always private: the CPT data comes from the A1 corpus, Makhzan included (CLAUDE.md, rule 1).
 The code dataset is `git archive HEAD` plus a VERSION file naming the commit, so only committed code runs.
@@ -16,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -177,6 +179,33 @@ def fetch(job: str, stage: Path) -> dict[str, list[str]]:
     return copied
 
 
+def weights_pattern(runs: list[str], folders: list[str]) -> str:
+    return rf"(^|/)runs/({'|'.join(map(re.escape, runs))})/({'|'.join(map(re.escape, folders))})/"
+
+
+def weights(job: str, runs: list[str], folders: list[str], stage: Path, root: Path = ROOT) -> list[str]:
+    """Downloads the named runs' weight folders (final/: the adapter; merged/: the merged model) from a job's
+    output into runs/<run>/<folder>/ (not in git), replacing what is there. For the Hub upload and the demo."""
+    out = stage / "output"
+    out.mkdir(parents=True)
+    run(["kaggle", "kernels", "output", f"{OWNER}/{kernel_slug(job)}", "-p", str(out), "-o", "-q",
+         "--file-pattern", weights_pattern(runs, folders)])
+    got = []
+    for name in runs:
+        for folder in folders:
+            src = out / "runs" / name / folder
+            if not src.is_dir():
+                raise SystemExit(f"{job} has no runs/{name}/{folder}/ in its output")
+            dest = root / "runs" / name / folder
+            if dest.exists():
+                shutil.rmtree(dest)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(src), dest)
+            got.append(f"{name}/{folder}")
+    print(json.dumps({"job": job, "weights": got}))
+    return got
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="command", required=True)
@@ -185,6 +214,10 @@ def main(argv: list[str] | None = None) -> None:
     d.add_argument("--message", default="update")
     for name in ("launch", "status", "fetch"):
         sub.add_parser(name).add_argument("job", choices=sorted(JOBS))
+    w = sub.add_parser("weights", help="download runs' final/ and merged/ folders into runs/")
+    w.add_argument("job", choices=sorted(JOBS))
+    w.add_argument("--runs", nargs="+", required=True)
+    w.add_argument("--folders", nargs="+", choices=["final", "merged"], default=["final", "merged"])
     args = p.parse_args(argv)
     with tempfile.TemporaryDirectory(prefix="urdu-qwen-kaggle-") as tmp:
         stage = Path(tmp)
@@ -195,6 +228,8 @@ def main(argv: list[str] | None = None) -> None:
             launch(args.job, stage)
         elif args.command == "status":
             status(args.job)
+        elif args.command == "weights":
+            weights(args.job, args.runs, args.folders, stage)
         else:
             fetch(args.job, stage)
 
