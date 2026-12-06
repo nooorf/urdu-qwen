@@ -1,0 +1,44 @@
+{
+  "model": {
+    "name": "sft-direct",
+    "path": "/kaggle/working/runs/sft-direct/merged",
+    "revision": null,
+    "dtype": "float32",
+    "run": "sft-direct"
+  },
+  "system_prompt": "You are a helpful assistant.",
+  "decoding": {
+    "do_sample": false,
+    "repetition_penalty": 1.1,
+    "max_new_tokens": 512
+  },
+  "stop_token_ids": [
+    151645,
+    151643
+  ],
+  "prompts": {
+    "file": "prompts.jsonl",
+    "sha256": "4b6d3214e38efbfe4778211c4cc2f870321784e13ae63913530df53ea7578efc",
+    "n": 72,
+    "limit": null
+  },
+  "finish": {
+    "stop": 71,
+    "length": 1
+  },
+  "seconds": 204.9,
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.25.1",
+    "peft": "0.22.0",
+    "cuda": "13.0",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "trl": "1.19.0",
+    "gpus": [
+      "Tesla T4"
+    ],
+    "bf16_native": false,
+    "git_commit": null
+  }
+}

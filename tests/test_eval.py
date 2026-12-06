@@ -186,6 +186,9 @@ def test_parse_pairwise() -> None:
     assert judge.parse_pairwise("Winner: **b**") == "B"
     assert judge.parse_pairwise("Winner: Tie") == "tie"
     assert judge.parse_pairwise("A is better") is None
+    assert judge.parse_pairwise("Rationale: x\n\nWinner: Answer B") == "B"
+    assert judge.parse_pairwise("Winner: **Answer A**") == "A"
+    assert judge.parse_pairwise("Winner: Answers differ") is None
 
 
 def test_prompts_carry_the_task_reference_answer_and_language() -> None:

@@ -2,25 +2,22 @@
 
 Last updated 2026-12-05. The plan is in [plan.md](plan.md), and the reasons behind each choice are in [decisions.md](decisions.md).
 
-## Resume here (session 2026-12-05, evening: session4 failed in two ways, session5 is ready)
+## Resume here (session 2026-12-06: session5 fetched and checked)
 
 **Done in this session:**
-- **session4 finished; it was fetched and checked.** SFT, perplexity and generation exited 0; the two judge steps exited 1. Details in decisions.md, "Kaggle session4: what failed and the fixes":
-  - **The SFT models never stop.** All 72 replies of cpt-sft and of sft-direct ran to the 512-token limit, with a junk token ("FilterWhere") where `<|im_end|>` belongs. The cause: `<|im_end|>`'s embedding row is untrained in the base model, it points the same way as about 5,000 junk rows, and LoRA cannot change it (the output layer is tied to it).
-  - **The judge ran out of GPU memory** on batches of 4 long prompts (16 of 432 judgments done).
-- **Fixes, tested:**
-  - `train/sft.py --train-tokens` (on by default) trains the `<|im_start|>`/`<|im_end|>` embedding rows with a gradient mask, and saves them as `token_rows.safetensors`.
-  - `eval/judge.py` batches prompts by length, splits a batch that runs out of memory, and records a prompt that does not fit alone so the next run retries it.
-  - `kaggle_runs/jobs.py` has **session5**, the same steps as session4 (`q2_steps()`).
-- Session4's results and run logs were moved to `logs/kaggle/session4/` (not in git); `results/` holds no Q2 files.
+- **session5 finished** (all 9 steps exit 0, about 5.4 h) and was fetched into `results/` and `runs/`; logs are in `logs/kaggle/session5/`. Details in decisions.md, "Kaggle session5: the fixes worked; a pairwise parser bug".
+  - The SFT models stop: 71 of 72 replies each.
+  - Judge pointwise overall (1-5): base 2.24, Instruct 2.65, **cpt-sft 3.64**, sft-direct 3.54. Urdu: base 1.27, Instruct 1.40, cpt-sft 3.36, sft-direct 3.10.
+  - Urdu test PPL: base 13.20, Instruct 14.18, cpt-sft 5.77, sft-direct 8.37.
+  - **Pairwise parser bug fixed**: "Winner: Answer B" was not parsed (29 of 144). `summarize` now parses again from the stored raw replies. Q2 pairwise: 12 wins, 50 ties, 10 losses for cpt-sft (p 0.83); Urdu 10-23-3 (p 0.09).
 - `pytest -q`: 5,227 passed.
 
 **Next:**
-1. ~~Commit, smoke test, launch~~: done. The laptop smoke test passed: after 30 CPU steps all 6 English QA replies stop at `<|im_end|>`. The 6 Urdu replies are still repetition loops with no junk end tokens, and `<|im_end|>` ranks 2nd or 3rd after the first sentence. **session5 was launched 2026-12-05 13:06 UTC** from commit 59aec96; it found all inputs and step 1 (cpt-sft) was still running at 13:37. Expected done about 18:30-19:00 UTC; Kaggle stops it at 01:06 UTC.
-2. When it finishes: `push.py status session5`, then `push.py fetch session5`. Check `steps.json`, then the replies' `finish` counts (most should now be `stop`) and the judge log ("judge loaded: N GB", out-of-memory lines). Then `eval/auto_metrics.py`, a script for `results/q2.json`, and the human check of the judge.
-3. Then Step 11 (Hub upload from session5's `final/` and `merged/`; `final/` now also needs `token_rows.safetensors`), Step 12 (demo), Step 13 (report).
+1. `eval/auto_metrics.py` over the four models' replies; a script that writes `results/q2.json` from the perplexities, the judge summary and auto metrics.
+2. The human check of the judge (including its hallucination flag, which is "yes" on every translation item).
+3. Step 11 (Hub upload from session5's `final/` and `merged/`, with `token_rows.safetensors`), Step 12 (demo), Step 13 (report). session5's `final/` and `merged/` were not fetched (the fetch skips them); they are in the Kaggle output of `noorfatima4428/urdu-qwen-session5`.
 
-**GPU hours this week:** about 16 used (session4 took 4.5 h). Session5 should take about 5.5-6 h, bringing the week to about 22 of 30.
+**GPU hours this week:** about 21.5 of 30 used (session5 took about 5.4 h).
 
 ## Done
 

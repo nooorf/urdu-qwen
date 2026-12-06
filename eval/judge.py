@@ -194,8 +194,8 @@ def parse_pointwise(raw: str) -> dict[str, Any] | None:
 
 
 def parse_pairwise(raw: str) -> str | None:
-    """'A', 'B' or 'tie'; None if the reply has no verdict."""
-    value = _last(r"^[\s*#-]*winner[\s*]*[:：][\s*]*(A|B|tie)\b", raw)
+    """'A', 'B' or 'tie'; None if the reply has no verdict. 'Winner: Answer B' counts as B (Gemma writes it so)."""
+    value = _last(r"^[\s*#-]*winner[\s*]*[:：][\s*]*(?:answer[\s*]+)?(A|B|tie)\b", raw)
     if value is None:
         return None
     return "tie" if value.lower() == "tie" else value.upper()
@@ -561,6 +561,11 @@ def cmd_summarize(args: argparse.Namespace) -> dict[str, Any]:
     versions = sorted({r["prompt_version"] for r in point + pair})
     if len(judges) > 1 or len(versions) > 1:
         raise SystemExit(f"{args.out_dir} mixes judges {judges} or prompt versions {versions}; keep one per folder")
+    # Parse again from the stored replies, so a parser fix applies to judgments already made.
+    for r in point:
+        r["parsed"] = parse_pointwise(r["raw"]) if r.get("raw") else r.get("parsed")
+    for r in pair:
+        r["parsed"] = parse_pairwise(r["raw"]) if r.get("raw") else r.get("parsed")
     point, pair = latest(point), latest(pair)
     result = {"judge": judges[0] if judges else None, "prompt_version": versions[0] if versions else None,
               "criteria": list(CRITERIA), "scale": "1-5; overall = mean of the three criteria",
