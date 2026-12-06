@@ -80,6 +80,28 @@ python eval/judge.py run --mode pairwise --pairs cpt-sft:sft-direct             
 # Step 9 (laptop): summaries
 .venv/bin/python eval/auto_metrics.py        # language consistency, code-switching, chrF++ -> results/auto_metrics.json
 .venv/bin/python eval/judge.py summarize     # -> results/judge_scores.json
+
+# Step 10 (laptop): the Q2 table, and the human check of the judge
+.venv/bin/python eval/q2.py                  # -> results/q2.json
+.venv/bin/python eval/human_check.py sample  # blind sample + rating form in results/human_check/
+.venv/bin/python eval/human_check.py score   # ratings.json -> results/judge_agreement.json
+
+# Step 11: the weights on the Hugging Face Hub, with model cards made from results/
+python kaggle_runs/push.py weights session5 --runs cpt-sft && python kaggle_runs/push.py weights session3 --runs cpt-u75 --folders final
+.venv/bin/python hub/upload.py stage --user noorfatima4428 && .venv/bin/python hub/upload.py check
+.venv/bin/python hub/upload.py push --user noorfatima4428
+```
+
+## Models and demo
+
+- [noorfatima4428/qwen2.5-0.5b-urdu-en-chat](https://huggingface.co/noorfatima4428/qwen2.5-0.5b-urdu-en-chat): the final model (CPT + SFT, merged)
+- [noorfatima4428/qwen2.5-0.5b-urdu-cpt-lora](https://huggingface.co/noorfatima4428/qwen2.5-0.5b-urdu-cpt-lora): the CPT LoRA adapter
+- [noorfatima4428/qwen2.5-0.5b-urdu-en-sft-lora](https://huggingface.co/noorfatima4428/qwen2.5-0.5b-urdu-en-sft-lora): the SFT LoRA adapter
+
+Research use only (see the model cards). The demo is a Gradio chat that runs on a laptop CPU (2-10 s a reply on an M2):
+
+```bash
+.venv/bin/python demo/app.py                 # downloads the model (1 GB) once; then http://127.0.0.1:7860
 ```
 
 ## Credits
