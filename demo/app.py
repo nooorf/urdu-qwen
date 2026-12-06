@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import threading
 from collections.abc import Iterator
 from pathlib import Path
@@ -47,8 +48,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--model", default=MODEL, help="Hub id or local folder")
     p.add_argument("--revision", default=None, help="Hub revision (default: latest)")
-    p.add_argument("--host", default="127.0.0.1", help="0.0.0.0 to serve on the network (a Space sets this)")
-    p.add_argument("--port", type=int, default=7860)
+    p.add_argument("--host", default=os.environ.get("GRADIO_SERVER_NAME", "127.0.0.1"),
+                   help="0.0.0.0 to serve on the network (default: $GRADIO_SERVER_NAME, which a Space sets)")
+    p.add_argument("--port", type=int, default=int(os.environ.get("GRADIO_SERVER_PORT", "7860")))
     p.add_argument("--threads", type=int, default=0, help="CPU threads for torch (0: torch's default)")
     return p.parse_args(argv)
 

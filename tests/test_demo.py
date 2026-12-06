@@ -93,3 +93,14 @@ def test_ui_builds() -> None:
     ui = app.build_ui(Fake())
     import gradio as gr
     assert isinstance(ui, gr.ChatInterface)
+
+
+def test_host_and_port_come_from_the_space(monkeypatch) -> None:
+    monkeypatch.setenv("GRADIO_SERVER_NAME", "0.0.0.0")
+    monkeypatch.setenv("GRADIO_SERVER_PORT", "7999")
+    args = app.parse_args([])
+    assert (args.host, args.port) == ("0.0.0.0", 7999)
+    monkeypatch.delenv("GRADIO_SERVER_NAME")
+    monkeypatch.delenv("GRADIO_SERVER_PORT")
+    assert (app.parse_args([]).host, app.parse_args([]).port) == ("127.0.0.1", 7860)
+

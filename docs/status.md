@@ -11,7 +11,7 @@ Last updated 2026-12-05. The plan is in [plan.md](plan.md), and the reasons behi
   - Urdu test PPL: base 13.20, Instruct 14.18, cpt-sft 5.77, sft-direct 8.37.
   - **Pairwise parser bug fixed**: "Winner: Answer B" was not parsed (29 of 144). `summarize` now parses again from the stored raw replies. Q2 pairwise: 12 wins, 50 ties, 10 losses for cpt-sft (p 0.83); Urdu 10-23-3 (p 0.09).
 - `eval/auto_metrics.py` was run (`results/auto_metrics.json`), and the new `eval/q2.py` writes `results/q2.json`. Paired judge difference cpt-sft minus sft-direct: all +0.10 [-0.04, 0.24]; Urdu +0.26 [0.05, 0.49] (p 0.017); English -0.08 (n.s.). Decisions: "Q2 table".
-- `pytest -q`: 5,253 passed.
+- `pytest -q`: 5,254 passed.
 
 - `eval/human_check.py sample` drew the blind sample (48 judgments) and wrote the rating form. Decisions: "The human check of the judge".
 
@@ -21,7 +21,7 @@ Last updated 2026-12-05. The plan is in [plan.md](plan.md), and the reasons behi
 
 **Next:**
 1. **The user rates** `results/human_check/form.html` (about an hour; do not open `sample.jsonl`, it is the key). Then put `ratings.json` (from Downloads) in `results/human_check/` and run `.venv/bin/python eval/human_check.py score` -> `results/judge_agreement.json`. Then decide how the hallucination rate goes in the report, and update the cards: `hub/upload.py stage --user noorfatima4428`, `check`, `push --user noorfatima4428` (only the README.md files change).
-2. Optional: a public Hugging Face Space for the demo (needs the user's go-ahead). Then Step 13 (report from `results/q1.json`, `results/q2.json`, `results/judge_agreement.json` and the rest).
+2. Step 13 (report from `results/q1.json`, `results/q2.json`, `results/judge_agreement.json` and the rest).
 
 **GPU hours this week:** about 21.5 of 30 used (session5 took about 5.4 h).
 
@@ -41,9 +41,9 @@ Last updated 2026-12-05. The plan is in [plan.md](plan.md), and the reasons behi
 | 9 | `eval/`: `models.py`, `perplexity.py`, `generate.py`, `auto_metrics.py`, `judge.py` (Gemma 4 12B, pointwise + Q2 pairwise) | committed; real base and Instruct checked on 6 prompts (CPU); base and Instruct perplexity and replies run in session2 (fp32); judge smoke test passed in session1; 2026-12-05: judge batches by length and splits on out-of-memory (session4) |
 | 10 | `eval/q2.py`: the Q2 table | **run** 2026-12-06 from session5's results: `results/q2.json`, `results/auto_metrics.json`; the human check of the judge is still to do |
 | 11 | `hub/upload.py`: Hub repos with generated cards | **uploaded** 2026-12-06: `noorfatima4428/qwen2.5-0.5b-urdu-en-chat`, `-urdu-cpt-lora`, `-urdu-en-sft-lora`; cards to be updated after the human check |
-| 12 | `demo/app.py`: Gradio bilingual chat | **done** 2026-12-06: runs on CPU from the Hub model; not deployed as a Space |
+| 12 | `demo/app.py`: Gradio bilingual chat | **done** 2026-12-06: runs on CPU from the Hub model; shown live from the laptop (hosted Gradio Spaces now need HF PRO) |
 
-`pytest -q`: 5,253 passed.
+`pytest -q`: 5,254 passed.
 
 ## The A1 corpus
 
