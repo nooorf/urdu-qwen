@@ -1,0 +1,51 @@
+{
+  "stage_manifest": {
+    "user": "noorfatima4428",
+    "git_commit": "2d94c675f304035d86c0cafb552e04f374970ddd",
+    "judge_agreement_included": false,
+    "repos": {
+      "noorfatima4428/qwen2.5-0.5b-urdu-en-chat": {
+        "README.md": "423daa2734700760ca13e8db1812d00b0527ebb52da99f187ba65a5ee9664f84",
+        "chat_template.jinja": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+        "config.json": "8d8f0480470233d12737a050e8ec9a13ed19b501bbbb28e5fddb6f4c30587347",
+        "generation_config.json": "c1e457398ce5c2576460bd27929a9573074f427cebe5590d4fe9e8ebe8ad5262",
+        "model.safetensors": "86626d14124ed488e7cf8fd49e25261b19a490c824ea7f7d5feefbe2d0f8b1dc",
+        "tokenizer.json": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+        "tokenizer_config.json": "5f007d04324afa93876e2a484190e868136c69dfe0e1a29a1063eae583df9d32"
+      },
+      "noorfatima4428/qwen2.5-0.5b-urdu-cpt-lora": {
+        "README.md": "4bfeb1cd281a75097fb2a304c0f9866774add100b4d2fd0d58a7d3427e5d7362",
+        "adapter_config.json": "7c5c2cd3b5ebc16f41407bb43a993974e16f40fc5678ec151960d3f355bb361c",
+        "adapter_model.safetensors": "57dae68d1b12eb4488b51497a09f185c3551a396f4a116280cb5d232cfabe659"
+      },
+      "noorfatima4428/qwen2.5-0.5b-urdu-en-sft-lora": {
+        "README.md": "aa5681ee75a90710474737ef7d157bc6502a1eb924d5b6c63fcd9e54aa0139f0",
+        "adapter_config.json": "168b5abe4f07fff9043351d2e080e087048c557036436911b2b97b02abcd8152",
+        "adapter_model.safetensors": "cc88e3d67cef783f70ea6b0804671c07aaa1703c57327e8831562ea47e4dca2c",
+        "chat_template.jinja": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+        "generation_config.json": "c1e457398ce5c2576460bd27929a9573074f427cebe5590d4fe9e8ebe8ad5262",
+        "token_rows.safetensors": "66afb823b339e0445b328fd982f5b7336e7589d1cc84479bb62fba74bbbb1efb",
+        "tokenizer.json": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+        "tokenizer_config.json": "5f007d04324afa93876e2a484190e868136c69dfe0e1a29a1063eae583df9d32"
+      }
+    }
+  },
+  "tensors": 290,
+  "max_abs_difference": 0.0,
+  "worst_tensor": "model.embed_tokens.weight",
+  "tensors_identical": 290,
+  "replies": [
+    {
+      "lang": "en",
+      "reply": "The capital of France is Paris.",
+      "new_tokens": 8,
+      "stopped": true
+    },
+    {
+      "lang": "ur",
+      "reply": "پاکستان کا دارالحکومت بلوچستان ہے۔",
+      "new_tokens": 22,
+      "stopped": true
+    }
+  ]
+}

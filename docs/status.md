@@ -15,12 +15,11 @@ Last updated 2026-12-05. The plan is in [plan.md](plan.md), and the reasons behi
 
 - `eval/human_check.py sample` drew the blind sample (48 judgments) and wrote the rating form. Decisions: "The human check of the judge".
 
-- **Step 11 prepared:** weights downloaded (`runs/cpt-sft/final`, `merged`; `runs/cpt-u75/final`); `hub/upload.py` stages the three repos with generated cards (`runs/hub/`), and `check` confirmed the adapters rebuild the merged model bit for bit and the replies stop. Decisions: "Step 11: the Hub repos".
+- **Step 11 done:** the three repos are public on the Hub ([chat](https://huggingface.co/noorfatima4428/qwen2.5-0.5b-urdu-en-chat), [CPT LoRA](https://huggingface.co/noorfatima4428/qwen2.5-0.5b-urdu-cpt-lora), [SFT LoRA](https://huggingface.co/noorfatima4428/qwen2.5-0.5b-urdu-en-sft-lora)), every file checked by sha256. Weights downloaded (`runs/cpt-sft/final`, `merged`; `runs/cpt-u75/final`); `hub/upload.py` stages the three repos with generated cards (`runs/hub/`), and `check` confirmed the adapters rebuild the merged model bit for bit and the replies stop. Decisions: "Step 11: the Hub repos".
 
 **Next:**
-1. **Hub upload:** the user runs `hf auth login` (write token). Then `hub/upload.py stage --user <name>`, `check`, `push --user <name>`.
-2. **The user rates** `results/human_check/form.html` (about an hour; do not open `sample.jsonl`, it is the key). Then put `ratings.json` (from Downloads) in `results/human_check/` and run `.venv/bin/python eval/human_check.py score` -> `results/judge_agreement.json`. Then decide how the hallucination rate goes in the report, re-stage and push again so the cards report the check.
-3. Step 12 (demo: `demo/app.py`, from the chat repo or `runs/cpt-sft/merged`), Step 13 (report from `results/q1.json`, `results/q2.json`, `results/judge_agreement.json` and the rest).
+1. **The user rates** `results/human_check/form.html` (about an hour; do not open `sample.jsonl`, it is the key). Then put `ratings.json` (from Downloads) in `results/human_check/` and run `.venv/bin/python eval/human_check.py score` -> `results/judge_agreement.json`. Then decide how the hallucination rate goes in the report, and update the cards: `hub/upload.py stage --user noorfatima4428`, `check`, `push --user noorfatima4428` (only the README.md files change).
+2. Step 12 (demo: `demo/app.py`, loading `noorfatima4428/qwen2.5-0.5b-urdu-en-chat`), Step 13 (report from `results/q1.json`, `results/q2.json`, `results/judge_agreement.json` and the rest).
 
 **GPU hours this week:** about 21.5 of 30 used (session5 took about 5.4 h).
 
@@ -39,6 +38,7 @@ Last updated 2026-12-05. The plan is in [plan.md](plan.md), and the reasons behi
 | 8 | `eval/build_prompts.py`: 72 eval prompts (QA, summarization, translation x Urdu, English x 12) in `eval/prompts.jsonl` | built and reviewed (Claude excluded 2; the user checked all 72 and the QA references on 2026-12-04) |
 | 9 | `eval/`: `models.py`, `perplexity.py`, `generate.py`, `auto_metrics.py`, `judge.py` (Gemma 4 12B, pointwise + Q2 pairwise) | committed; real base and Instruct checked on 6 prompts (CPU); base and Instruct perplexity and replies run in session2 (fp32); judge smoke test passed in session1; 2026-12-05: judge batches by length and splits on out-of-memory (session4) |
 | 10 | `eval/q2.py`: the Q2 table | **run** 2026-12-06 from session5's results: `results/q2.json`, `results/auto_metrics.json`; the human check of the judge is still to do |
+| 11 | `hub/upload.py`: Hub repos with generated cards | **uploaded** 2026-12-06: `noorfatima4428/qwen2.5-0.5b-urdu-en-chat`, `-urdu-cpt-lora`, `-urdu-en-sft-lora`; cards to be updated after the human check |
 
 `pytest -q`: 5,246 passed.
 
