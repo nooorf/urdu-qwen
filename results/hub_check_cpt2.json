@@ -1,0 +1,40 @@
+{
+  "stage_manifest": {
+    "user": "noorfatima4428",
+    "run": "cpt2-sft-v5",
+    "git_commit": "8d2b336436fe3c85c007a3b8f1e225dd24e62d30",
+    "repos": {
+      "noorfatima4428/qwen2.5-0.5b-urdu-en-chat-cpt2": {
+        "README.md": "3555bbb7694795ab20ffa7a7b129dc8db34610d7f453974ed1d0392598a94062",
+        "chat_template.jinja": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+        "config.json": "8d8f0480470233d12737a050e8ec9a13ed19b501bbbb28e5fddb6f4c30587347",
+        "generation_config.json": "c1e457398ce5c2576460bd27929a9573074f427cebe5590d4fe9e8ebe8ad5262",
+        "model.safetensors": "10286898f991e1b4a7571d274b923a072af592240f0c8b16fe6e22de298375f7",
+        "tokenizer.json": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+        "tokenizer_config.json": "5f007d04324afa93876e2a484190e868136c69dfe0e1a29a1063eae583df9d32"
+      }
+    }
+  },
+  "same_as_evaluated": {
+    "config.json": true,
+    "generation_config.json": true,
+    "model.safetensors": true,
+    "tokenizer.json": true,
+    "tokenizer_config.json": true,
+    "chat_template.jinja": true
+  },
+  "replies": [
+    {
+      "lang": "en",
+      "reply": "The capital of France is Paris.",
+      "new_tokens": 8,
+      "stopped": true
+    },
+    {
+      "lang": "ur",
+      "reply": "اسلام آباد۔",
+      "new_tokens": 7,
+      "stopped": true
+    }
+  ]
+}

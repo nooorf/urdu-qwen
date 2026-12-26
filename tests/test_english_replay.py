@@ -66,6 +66,25 @@ def test_select_fills_targets_disjointly_and_drops_duplicates() -> None:
     assert stats["seen"] < len(recs)                    # stopped once every part was full
 
 
+def test_split_weights_keep_val_and_test_and_only_add_train() -> None:
+    """A bigger train target with the earlier run's split weights keeps that run's val and test byte for byte
+    (same documents in the same order) and its train documents, and adds train documents only."""
+    recs = [record(i) for i in range(6000)]
+    small = {"train": 60_000, "val": 8_000, "test": 8_000}
+    _, before = run(iter(recs), small)
+    writers = {p: io.StringIO() for p in PARTS}
+    stats = select(iter(recs), {**small, "train": 180_000}, Filters(), writers, log_every=0, split_weights=small)
+    after = {p: [json.loads(line) for line in writers[p].getvalue().splitlines()] for p in PARTS}
+    assert stats["complete"]
+    assert after["val"] == before["val"] and after["test"] == before["test"]
+    assert {r["id"] for r in before["train"]} < {r["id"] for r in after["train"]}
+    assert stats["parts"]["train"]["bytes"] >= 180_000
+    assert all(part_of(r["id"], small) == p for p in PARTS for r in after[p])
+    # without the weights the bigger target moves the split, so val and test change
+    _, moved = run(iter(recs), {**small, "train": 180_000})
+    assert moved["val"] != before["val"]
+
+
 def test_select_reports_an_incomplete_stream() -> None:
     stats, rows = run(iter([record(i) for i in range(10)]), {"train": 10**9, "val": 10, "test": 10})
     assert not stats["complete"] and stats["seen"] == 10

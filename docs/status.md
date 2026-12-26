@@ -1,8 +1,87 @@
 # Status
 
-Last updated 2026-12-05. The plan is in [plan.md](plan.md), and the reasons behind each choice are in [decisions.md](decisions.md).
+Last updated 2026-12-26. The plan is in [plan.md](plan.md), and the reasons behind each choice are in [decisions.md](decisions.md).
 
-## Resume here (session 2026-12-06: session5 checked, Steps 10-13)
+## Resume here (session 2026-12-25/26, on the VM: basic questions answered wrongly, SFT v5, v5 is the main model)
+
+Set `HF_HOME=~/.cache/huggingface` for every command on the VM. The work of this session and the one before (2026-12-19 to 2026-12-26) went to `main` in one commit on 2026-12-26: the user asked Claude to commit and push it this once (the rule in CLAUDE.md, that the user commits, stands). Nothing was uploaded to the Hub: it still has only the v1 repos.
+
+**Done in this session:**
+- **Why basic questions were wrong** (the user's demo test: Pakistan's capital "Lahore", a broken answer to "who are you?"; `logs/vm/deep-analysis/`): our own eval-fact rule had removed Islamabad from the SFT data and left provincial capitals; a fact reaches Urdu answers only after many Urdu repetitions; no example said what the model is. Instruct is no better (0 of 47 basic Urdu questions). Decisions: "Basic questions answered wrongly", "Pilots".
+- **SFT v5** (`prep/basics.py`, `prep/basics_text.json`, `prep/build_sft_data.py --mix v5`, `data/sft-v5`): v3's sources plus 142 hand-written basic facts (36 Urdu and 8 English exposures each), identity and greetings, 16 more Urdu pairs per cross-lingual fact, and 1,061 "not sure" examples in Urdu; system prompts on 7,673 examples; the held-out check is on. 61,926 training examples. It teaches the eval's nine facts in other wordings, so every score is also reported without the 18 factual prompts (`eval/judge.py`: `factual` and `other` cells). Decisions: "SFT v5: the data".
+- **Trained:** `cpt2-sft-v5` (the final model) and `sft-direct-v5` (the chat-only comparison), 968 steps each.
+- **Evaluated** (`logs/vm/eval_queue_v5b.sh`; the first queue ran out of GPU memory beside training): replies, both fact probes, the new basics probe (`eval/basics_probe.py`, `results/basics_probe.json`), perplexity, the judge, auto metrics, `results/q2_v5.json`, `results/q2_pairs_v5.json`.
+- **Results:** taught facts in a new wording 132 of 142 in Urdu (before 28), about itself 84 of 110 (before 2); the eval's Urdu factual prompts 4.85 (before 3.81). Judge Urdu 4.02 over all prompts, 3.73 without the factual ones (v3: 3.73 and 3.70; Instruct 1.40 and 1.53); English 3.96 and 3.62 (Instruct 3.93 and 3.80). Q2 with v5: Urdu +0.73 [+0.45, +1.05], +0.69 without the factual prompts, English -0.06. Limits: of 20 basic facts that were not taught 0 are right in Urdu and none is declined, 10 of those wrong answers are a taught fact's answer; "not sure" covers the practised kinds only (kept-out Wikidata facts: wrong answers 569 -> 225); English summaries run long. Decisions: "SFT v5: runs and results".
+- **v5 is the main model** (user decision): the report (6 pages, rebuilt around the final pipeline; the build checks the claims the text makes in words), the Hub card and staging (`runs/hub-cpt2/`, checked), the demo text, the README. Decisions: "v5 is the main model".
+- **The demo's look** (asked by the user, 2026-12-26): `demo/style.css`, `demo/ui.js`, `demo/star.svg` and the page-building half of `demo/app.py`. Two moods ("ink", warm black with a marigold accent, and "paper"), Urdu in Nastaliq with each paragraph in its own direction, Enter sends, a stop button, no Gradio telemetry. Checked in headless Chrome at six window sizes and with the real model through the page; screenshots in `docs/img/`. Decisions: "The demo's look".
+- `pytest -q`: 5,373 passed (2026-12-26, CPU).
+
+**Next:**
+1. Upload the final model: the owner of `noorfatima4428` runs `HF_HOME=~/.cache/huggingface .venv/bin/hf auth login` with a write token, then `HF_HOME=~/.cache/huggingface .venv/bin/python hub/upload_cpt2.py push --user noorfatima4428`. The report's byline, the README and the demo's default point at `noorfatima4428/qwen2.5-0.5b-urdu-en-chat-cpt2`; until the upload that link is dead and the demo needs `--model runs/cpt2-sft-v5/merged`.
+2. The user adds the group members to `AUTHORS` in `report/build.py` if there are any, then rebuilds: `HF_HOME=~/.cache/huggingface .venv/bin/python report/build.py --chrome /usr/bin/google-chrome`.
+3. If there is time for more: more taught facts help only those facts. What would help the untaught ones is facts in Urdu pre-training text or retrieval (the report's conclusion).
+
+## Earlier: session 2026-12-21/22 (on the VM: wrong Urdu answers, the A1 corpus rebuilt, CPT2 and SFT v4)
+
+Set `HF_HOME=~/.cache/huggingface` for every command on the VM. Nothing from this session is committed or pushed (the user said not to); nothing was uploaded to the Hub or Kaggle, so the Hub and the demo still serve v1.
+
+**Done in this session:**
+- **The A1 corpus rebuilt** from its public sources with A1's own code (`prep/a1_rebuild.py`, `data/a1/`, `results/a1_rebuild.json`): all four public sources match A1 at every cleaning stage and give A1's split; only our own crawl (5.9% of A1's bytes) is missing. The v1 SFT data rebuilds byte for byte. 9 held-out documents that share a 13-gram with any SFT set are left out of the new test stream (`prep/heldout_overlap.py`). Decisions: "The A1 corpus, rebuilt from its public sources".
+- **CPT2** (`runs/cpt2-u75`): full fine-tuning on 250M tokens (187.5M Urdu, 8x cpt-u75), lr 5e-5, 3.85 h. Urdu test PPL 3.38 (base 13.21, cpt-u75 5.16), English +2.5%. Decisions: "CPT2 trained".
+- **SFT v4** (`data/sft-v4`): v3 plus 8,000 Bactrian-X English-Urdu translation pairs. Trained: `sft-direct-v4`, `cpt2-sft-v3`, `cpt2-sft-v4`.
+- **Evaluated** (`logs/vm/eval_queue_cpt2.sh`): replies, fact probe, perplexity of all 12 models on the rebuilt streams (`results/ppl_rebuild/`), the judge, auto metrics, knowledge probe, `results/q2_cpt2_v3.json`, `q2_pairs_v4.json`, `q2_v4.json`, `results/cpt2.json`.
+- **Results:** CPT2 is the fix that works: with the same SFT, judge Urdu +0.33 (p 0.031), Urdu PPL -39%, Urdu facts 73 vs 34 of 454 (chance 33 and 28), English unchanged by the judge. The translation pairs raise chrF++ but the judge scores Urdu translations lower: no clear gain. Q2 with v4: Urdu +0.40 (p 0.004), all prompts +0.21 (p 0.009). Most Urdu factual answers are still wrong. Decisions: "CPT2 and SFT v4: results".
+- **Report** (6 pages): Section 4.5, Table 10 and Figure 1d; abstract, conclusion and limitations updated; Example 4 dropped for space.
+- Code: `eval/q2.py --varies data` and `--ppl-dir`, `eval/cpt2.py`, `eval/models.py` loads full fine-tuning runs, `prep/build_cpt_data.py --heldout-exclude`, `prep/english_replay.py --split-mb`, with tests. `pytest -q`: 5,327 passed.
+
+**Next:**
+1. The user reviews and commits (the message is in `logs/vm/commit_message_cpt2.txt`; data/, runs/, logs/ stay out of git).
+2. Upload `cpt2-sft-v3` (approved; staged and checked in `runs/hub-cpt2/`): the owner of `noorfatima4428` runs `HF_HOME=~/.cache/huggingface .venv/bin/hf auth login` with a write token, then `HF_HOME=~/.cache/huggingface .venv/bin/python hub/upload_cpt2.py push --user noorfatima4428`. The demo and the report's byline already point at `noorfatima4428/qwen2.5-0.5b-urdu-en-chat-cpt2`; until the upload, run the demo with `--model runs/cpt2-sft-v3/merged`. Decisions: "The CPT2 chat model goes to the Hub".
+3. Possible next step for the facts: aligned Urdu-English text in pre-training (parallel sentences, names in both scripts).
+
+## Earlier: session 2026-12-20 (on the VM: SFT v2 and v3 final runs, evaluated and in the report)
+
+Set `HF_HOME=~/.cache/huggingface` for every command on the VM. Nothing from this session is committed yet (the user said to wait).
+
+**Done in this session:**
+- **Data rebuilt on the VM** (the user's laptop has only the git clone). English replay and its held-out streams match the recorded sha256 byte for byte. A1 `val.txt`/`test.txt` cannot be rebuilt, so the v2/v3 builds skip the A1 check, declared with `--skip-heldout a1 --skip-reason` and recorded in meta, results, cards and run configs. Decisions: "SFT v2/v3 final runs on the VM".
+- **Final runs:** `cpt-sft-v2`, `sft-direct-v2`, `cpt-sft-v3`, `sft-direct-v3` (1 epoch, bf16, RTX 4090; about 28 min each), within 0.001 of the pilots' val losses.
+- **Evaluated** (`logs/vm/eval_queue.sh`): replies (fp32), English perplexity (`--langs en`), the judge (Gemma 4 12B; it reproduces Kaggle's judgments 24 of 24), auto metrics, both probes, `results/q2_v2.json` and `results/q2_v3.json`.
+- **Judge bug fixed:** a reply identical to one already judged for another model got no judgment (11 pointwise, 1 pairwise). It now gets a copy marked `reused_from`; a stored reply is final; the judge model loads only when there is something to ask. v1's numbers are unchanged. Decisions: "The judge skipped replies it had judged for another model".
+- **Results:** the Urdu gain from CPT keeps its direction with every mix (Urdu +0.26 v1, +0.16 v2, +0.17 v3), significant by both tests only for v1 and by the sign test for v3. One epoch halves SFT's English perplexity cost (+6-7% against +12-13%). Urdu accuracy and the eval's 9 facts do not move. v3's facts are mostly chance (34 and 43 right of 454 in Urdu, chance 28 and 29). Decisions: "SFT v2 and v3: results".
+- **Report** (6 pages): section 4.4 and Table 8 (the three mixes); the facts table is now Table 9; a limitation on the missing A1 split; the conclusion updated.
+- `eval/perplexity.py --langs`, hashes the stream it scores; `eval/q2.py` writes null for an unmeasured language; `kaggle_runs/push.py` test fix.
+- `pytest -q`: 5,299 passed.
+
+**Next:**
+1. The user reviews and commits (nothing committed yet; data/, runs/, logs/ stay out of git).
+2. Debugging the facts (the user's next topic): a name-alignment pilot, i.e. Wikidata en/ur label pairs and code-switched text as a CPT stage on cpt-u75, then SFT and the probes; and turn the name diagnostic (`logs/vm/name-diagnostic/diag_pivot.py` and its results, on the VM only: reading and writing names across scripts) into a tested eval script.
+3. Open with the user: delete what urdu-qwen work wrote into PtHW_gen's HF cache (`~/Desktop/PtHW_gen/.cache/hf`, protected, so only with the user's OK): from 2026-12-19 18:15-18:18 `hub/models--Qwen--Qwen2.5-0.5B` (12 MB), `hub/.locks/models--Qwen--Qwen2.5-0.5B`, `xet/logs/xet_20261219T181503210+0500_1423197.log`, and `datasets/` (created by these runs: four tiny json caches, two of them from a pytest run on 2026-12-20 00:52). `tests/conftest.py` now keeps pytest out of it.
+
+## Earlier: session 2026-12-19 (on the VM: why easy facts are wrong, SFT v2 and v3)
+
+GPU work now runs on a VM with an RTX 4090 (user decision; Kaggle is no longer used). Set `HF_HOME=~/.cache/huggingface` for every command here. Details in decisions.md, "GPU work moves to a VM with an RTX 4090".
+
+**Done in this session:**
+- **The factual-accuracy problem, measured:** `eval/knowledge_probe.py` -> `results/knowledge_probe.json` (base, Instruct, cpt-u75, cpt-sft). Every model knows most of the 9 facts in English and none gives one in Urdu, whatever the prompt; CPT moves the right Urdu answer up but not enough to generate it. Decisions: "Why the models get easy facts wrong".
+- **The published runs rebuilt from the Hub** (`hub/pull.py`): `runs/cpt-u75`, `runs/cpt-sft`; the chat model is the published one, file for file. On the VM in fp32 the eval replies are reproduced exactly. `eval/generate.py` and `eval/perplexity.py` take `--dtype`.
+- **SFT v2 data** (`prep/build_sft_data.py --mix v2`): Bactrian-X out, urdu-instruct 17,000 with ethics refusals capped at v1's 1,599, XL-Sum summaries grounded in their articles, and no example that states an eval fact (`prep/eval_facts.py`). Decisions: "SFT v2: the data".
+- **v2 pilots** (not reported): English facts back to 7 of 9, Urdu still 0-1. Decisions: "v2 pilots".
+- **Cross-lingual facts for v3** (`prep/crosslingual.py`, data in `data/crosslingual/`): 679 Wikidata facts both start models know in English, each asked and answered six ways in Urdu and English and across them (4,074 conversations); fetched from QLever's Wikidata because query.wikidata.org timed out. Decisions: "SFT v3: cross-lingual facts".
+- **Fact probe** (`eval/fact_probe.json`, 454 held-out facts; `eval/fact_probe.py` -> `results/fact_probe.json` for base, Instruct, cpt-u75, cpt-sft): every model gives at most 3% of the facts it knows in English in Urdu. Urdu is matched as whole words (decisions: "The fact probe").
+- **Pilots** (scratchpad only, not reported): v2 with the ethics cap gives 6 and 1 of 454 facts in Urdu in chat; v3 gives 31 and 44, but almost all of it is chance (the commonest answers: "born in France" for 74 of 109 people). The 9 eval facts stay at 0 in Urdu. Decisions: "v3 pilots". The probe now reports a chance level for every cell.
+- `eval/q2.py` takes the two runs to compare (`--first`, `--second`, `--out`), for the v2 and v3 pairs.
+- **Report** (6 pages, built on the VM): the judge's accuracy has its own column in Table 5; Table 8 and a failure-analysis paragraph give both fact probes with chance levels. Decisions: "Report: accuracy in its own column".
+- The demo runs user input through `normalize()`, as the training data was.
+
+**Was blocked on copying the data from the laptop;** on 2026-12-20 the user had none, so it was rebuilt on the VM (see above).
+
+**Next:**
+1. Final builds: `prep/build_sft_data.py --mix v2` and `--mix v3` (needs `data/crosslingual/sft.jsonl`, already on the VM); train `cpt-sft-v2`, `sft-direct-v2`, `cpt-sft-v3`, `sft-direct-v3` (1 epoch, `--micro-batch 16`, `--merge`).
+2. Evaluate them in fp32: perplexity, replies to the 72 prompts, the judge (Gemma 4 12B, downloading at about 1.1 MB/s), auto metrics, Q2 tables, both probes.
+3. Report: add v2 and v3 (Q2 on the final data, v3's effect against chance in the fact probe; `report/build.py` still names the v1 runs), and SFT-only to Table 8 once its adapter is here.
+
+## Earlier: session 2026-12-06 (session5 checked, Steps 10-13)
 
 **Done in this session:**
 - **session5 finished** (all 9 steps exit 0, about 5.4 h) and was fetched into `results/` and `runs/`; logs are in `logs/kaggle/session5/`. Details in decisions.md, "Kaggle session5: the fixes worked; a pairwise parser bug".
@@ -41,12 +120,12 @@ Last updated 2026-12-05. The plan is in [plan.md](plan.md), and the reasons behi
 | 7 | `train/sft.py`: SFT trainer (TRL, loss on assistant turns only, LoRA r 64, 2 epochs, 64 conversations per step, per-language val loss) | committed; checked on the laptop (tiny model tests; real Qwen2.5-0.5B, 2 CPU steps); benchmarked in session2 (4,626 tokens/s on T4 x2); 2026-12-05: also trains the `<|im_start|>`/`<|im_end|>` embedding rows (session4's models never stopped) |
 | 8 | `eval/build_prompts.py`: 72 eval prompts (QA, summarization, translation x Urdu, English x 12) in `eval/prompts.jsonl` | built and reviewed (Claude excluded 2; the user checked all 72 and the QA references on 2026-12-04) |
 | 9 | `eval/`: `models.py`, `perplexity.py`, `generate.py`, `auto_metrics.py`, `judge.py` (Gemma 4 12B, pointwise + Q2 pairwise) | committed; real base and Instruct checked on 6 prompts (CPU); base and Instruct perplexity and replies run in session2 (fp32); judge smoke test passed in session1; 2026-12-05: judge batches by length and splits on out-of-memory (session4) |
-| 10 | `eval/q2.py`: the Q2 table | **run** 2026-12-06 from session5's results: `results/q2.json`, `results/auto_metrics.json`; the human check of the judge was dropped |
+| 10 | `eval/q2.py`: the Q2 table | **run** 2026-12-06 from session5's results: `results/q2.json`, `results/auto_metrics.json`; the human check of the judge was dropped. 2026-12-20: v2 and v3 on the VM, `results/q2_v2.json`, `results/q2_v3.json` |
 | 11 | `hub/upload.py`: Hub repos with generated cards | **uploaded** 2026-12-06: `noorfatima4428/qwen2.5-0.5b-urdu-en-chat`, `-urdu-cpt-lora`, `-urdu-en-sft-lora` |
 | 12 | `demo/app.py`: Gradio bilingual chat | **done** 2026-12-06: runs on CPU from the Hub model; shown live from the laptop (hosted Gradio Spaces now need HF PRO) |
-| 13 | `report/build.py`, `report/template.html`: the technical report | **drafted** 2026-12-06: 5 pages, every number from `results/`; `report/report.pdf` |
+| 13 | `report/build.py`, `report/template.html`: the technical report | **drafted** 2026-12-06: 5 pages, every number from `results/`; `report/report.pdf`. 2026-12-20: 6 pages, with the fact probes (Table 9) and the SFT mixes v1-v3 (Section 4.4, Table 8). 2026-12-26: rebuilt around the final pipeline (full CPT + SFT v5), 6 pages |
 
-`pytest -q`: 5,256 passed.
+`pytest -q`: 5,299 passed (2026-12-20).
 
 ## The A1 corpus
 

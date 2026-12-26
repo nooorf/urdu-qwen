@@ -1,0 +1,181 @@
+{
+  "note": "Templates for prep/crosslingual.py: per relation, questions and answers in English and Urdu ({s} subject, {o} object, {O} object with a capital first letter), and the instructions that ask for the other language. The eval's own question frames are not used. Urdu text is stored as \\u escapes.",
+  "relations": {
+    "capital": {
+      "en_q": [
+        "What is the capital city of {s}?",
+        "Which city is the capital of {s}?",
+        "Name the capital of {s}."
+      ],
+      "en_a": [
+        "The capital of {s} is {o}.",
+        "{O}.",
+        "{O} is the capital of {s}."
+      ],
+      "ur_q": [
+        "{s} \u06a9\u0627 \u062f\u0627\u0631\u0627\u0644\u062d\u06a9\u0648\u0645\u062a \u06a9\u06cc\u0627 \u06c1\u06d2\u061f",
+        "{s} \u06a9\u06d2 \u062f\u0627\u0631\u0627\u0644\u062d\u06a9\u0648\u0645\u062a \u06a9\u0627 \u0646\u0627\u0645 \u06a9\u06cc\u0627 \u06c1\u06d2\u061f",
+        "{s} \u06a9\u0627 \u062f\u0627\u0631\u0627\u0644\u062d\u06a9\u0648\u0645\u062a \u0628\u062a\u0627\u0626\u06cc\u06ba\u06d4"
+      ],
+      "ur_a": [
+        "{s} \u06a9\u0627 \u062f\u0627\u0631\u0627\u0644\u062d\u06a9\u0648\u0645\u062a {o} \u06c1\u06d2\u06d4",
+        "{o}\u06d4",
+        "{o}\u060c {s} \u06a9\u0627 \u062f\u0627\u0631\u0627\u0644\u062d\u06a9\u0648\u0645\u062a \u06c1\u06d2\u06d4"
+      ]
+    },
+    "official_language": {
+      "en_q": [
+        "What is the official language of {s}?",
+        "Which language is official in {s}?"
+      ],
+      "en_a": [
+        "The official language of {s} is {o}.",
+        "{O}."
+      ],
+      "ur_q": [
+        "{s} \u06a9\u06cc \u0633\u0631\u06a9\u0627\u0631\u06cc \u0632\u0628\u0627\u0646 \u06a9\u06cc\u0627 \u06c1\u06d2\u061f",
+        "{s} \u0645\u06cc\u06ba \u0633\u0631\u06a9\u0627\u0631\u06cc \u0637\u0648\u0631 \u067e\u0631 \u06a9\u0648\u0646 \u0633\u06cc \u0632\u0628\u0627\u0646 \u0631\u0627\u0626\u062c \u06c1\u06d2\u061f"
+      ],
+      "ur_a": [
+        "{s} \u06a9\u06cc \u0633\u0631\u06a9\u0627\u0631\u06cc \u0632\u0628\u0627\u0646 {o} \u06c1\u06d2\u06d4",
+        "{o}\u06d4"
+      ]
+    },
+    "currency": {
+      "en_q": [
+        "What is the currency of {s}?",
+        "Which currency is used in {s}?"
+      ],
+      "en_a": [
+        "The currency of {s} is the {o}.",
+        "{O}."
+      ],
+      "ur_q": [
+        "{s} \u06a9\u06cc \u06a9\u0631\u0646\u0633\u06cc \u06a9\u06cc\u0627 \u06c1\u06d2\u061f",
+        "{s} \u0645\u06cc\u06ba \u06a9\u0648\u0646 \u0633\u06cc \u06a9\u0631\u0646\u0633\u06cc \u0627\u0633\u062a\u0639\u0645\u0627\u0644 \u06c1\u0648\u062a\u06cc \u06c1\u06d2\u061f"
+      ],
+      "ur_a": [
+        "{s} \u06a9\u06cc \u06a9\u0631\u0646\u0633\u06cc {o} \u06c1\u06d2\u06d4",
+        "{o}\u06d4"
+      ]
+    },
+    "continent": {
+      "en_q": [
+        "On which continent is {s} located?",
+        "Which continent is {s} in?"
+      ],
+      "en_a": [
+        "{s} is in {o}.",
+        "{O}."
+      ],
+      "ur_q": [
+        "{s} \u06a9\u0633 \u0628\u0631\u0627\u0639\u0638\u0645 \u0645\u06cc\u06ba \u0648\u0627\u0642\u0639 \u06c1\u06d2\u061f",
+        "{s} \u06a9\u0633 \u0628\u0631\u0627\u0639\u0638\u0645 \u0645\u06cc\u06ba \u06c1\u06d2\u061f"
+      ],
+      "ur_a": [
+        "{s} \u0628\u0631\u0627\u0639\u0638\u0645 {o} \u0645\u06cc\u06ba \u0648\u0627\u0642\u0639 \u06c1\u06d2\u06d4",
+        "{o}\u06d4"
+      ]
+    },
+    "author": {
+      "en_q": [
+        "Who wrote \"{s}\"?",
+        "Who is the author of \"{s}\"?"
+      ],
+      "en_a": [
+        "\"{s}\" was written by {o}.",
+        "{O}.",
+        "\"{s}\" is a work by {o}."
+      ],
+      "ur_q": [
+        "\"{s}\" \u06a9\u06d2 \u0645\u0635\u0646\u0641 \u06a9\u0648\u0646 \u06c1\u06cc\u06ba\u061f",
+        "\"{s}\" \u06a9\u0633 \u06a9\u06cc \u062a\u0635\u0646\u06cc\u0641 \u06c1\u06d2\u061f"
+      ],
+      "ur_a": [
+        "\"{s}\" \u06a9\u06d2 \u0645\u0635\u0646\u0641 {o} \u06c1\u06cc\u06ba\u06d4",
+        "{o}\u06d4",
+        "\"{s}\" {o} \u06a9\u06cc \u062a\u0635\u0646\u06cc\u0641 \u06c1\u06d2\u06d4"
+      ]
+    },
+    "birth_country": {
+      "en_q": [
+        "In which country was {s} born?",
+        "Which country was {s} born in?"
+      ],
+      "en_a": [
+        "{s} was born in {o}.",
+        "{O}."
+      ],
+      "ur_q": {
+        "m": [
+          "{s} \u06a9\u0633 \u0645\u0644\u06a9 \u0645\u06cc\u06ba \u067e\u06cc\u062f\u0627 \u06c1\u0648\u0626\u06d2\u061f"
+        ],
+        "f": [
+          "{s} \u06a9\u0633 \u0645\u0644\u06a9 \u0645\u06cc\u06ba \u067e\u06cc\u062f\u0627 \u06c1\u0648\u0626\u06cc\u06ba\u061f"
+        ]
+      },
+      "ur_a": {
+        "m": [
+          "{s} {o} \u0645\u06cc\u06ba \u067e\u06cc\u062f\u0627 \u06c1\u0648\u0626\u06d2\u06d4",
+          "{o}\u06d4"
+        ],
+        "f": [
+          "{s} {o} \u0645\u06cc\u06ba \u067e\u06cc\u062f\u0627 \u06c1\u0648\u0626\u06cc\u06ba\u06d4",
+          "{o}\u06d4"
+        ]
+      }
+    },
+    "director": {
+      "en_q": [
+        "Who directed the film \"{s}\"?"
+      ],
+      "en_a": [
+        "{O}."
+      ],
+      "ur_q": [
+        "\u0641\u0644\u0645 \"{s}\" \u06a9\u06d2 \u06c1\u062f\u0627\u06cc\u062a \u06a9\u0627\u0631 \u06a9\u0648\u0646 \u06c1\u06cc\u06ba\u061f"
+      ],
+      "ur_a": [
+        "{o}\u06d4"
+      ]
+    },
+    "place_country": {
+      "en_q": [
+        "In which country is {s}?"
+      ],
+      "en_a": [
+        "{O}."
+      ],
+      "ur_q": [
+        "{s} \u06a9\u0633 \u0645\u0644\u06a9 \u0645\u06cc\u06ba \u0648\u0627\u0642\u0639 \u06c1\u06d2\u061f"
+      ],
+      "ur_a": [
+        "{o}\u06d4"
+      ]
+    }
+  },
+  "answer_in": {
+    "ur": [
+      "Answer in Urdu.",
+      "Please reply in Urdu.",
+      "\u062c\u0648\u0627\u0628 \u0627\u0631\u062f\u0648 \u0645\u06cc\u06ba \u062f\u06cc\u06ba\u06d4"
+    ],
+    "en": [
+      "Answer in English.",
+      "Please reply in English.",
+      "\u062c\u0648\u0627\u0628 \u0627\u0646\u06af\u0631\u06cc\u0632\u06cc \u0645\u06cc\u06ba \u062f\u06cc\u06ba\u06d4"
+    ]
+  },
+  "then_in": {
+    "ur": [
+      "Now give the same answer in Urdu.",
+      "Say that in Urdu, please.",
+      "\u0627\u0628 \u06cc\u06c1\u06cc \u062c\u0648\u0627\u0628 \u0627\u0631\u062f\u0648 \u0645\u06cc\u06ba \u0644\u06a9\u06be\u06cc\u06ba\u06d4"
+    ],
+    "en": [
+      "Now give the same answer in English.",
+      "Say that in English, please.",
+      "\u0627\u0628 \u06cc\u06c1\u06cc \u062c\u0648\u0627\u0628 \u0627\u0646\u06af\u0631\u06cc\u0632\u06cc \u0645\u06cc\u06ba \u0644\u06a9\u06be\u06cc\u06ba\u06d4"
+    ]
+  }
+}

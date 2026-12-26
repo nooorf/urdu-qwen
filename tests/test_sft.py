@@ -122,6 +122,11 @@ def test_check_data(tmp_path: Path) -> None:
     bare = write_data(tmp_path / "bare")
     (bare / "meta.json").unlink()
     assert check_data(bare)["meta"] is None
+    skipped = write_data(tmp_path / "skipped")             # a final build that could not check A1: kept, and recorded
+    meta = json.loads((skipped / "meta.json").read_text())
+    meta["decontamination"] = {"heldout": {"skipped": {"groups": ["a1"], "files": ["a1/val.txt"], "reason": "lost"}}}
+    (skipped / "meta.json").write_text(json.dumps(meta))
+    assert check_data(skipped)["meta"]["decontamination"]["heldout"]["skipped"]["reason"] == "lost"
 
 
 def test_training_template_trains_only_replies_and_their_end(tokenizer) -> None:

@@ -1,0 +1,292 @@
+{
+ "about": "Knowledge probe for the 9 factual pairs of eval/qa_items.jsonl (eval/knowledge_probe.py). Per pair and language: answers = accepted answers, found in a reply (Urdu in normalize() form, spaces ignored; Latin case-insensitive, whole words); options = the correct answer first, then three wrong ones of the same kind, for the log-probability test. fewshot = three solved questions that are not eval facts. answer_in = what is appended to a question to ask for the answer in the other language.",
+ "labels": {
+  "en": [
+   "Question:",
+   "Answer:"
+  ],
+  "ur": [
+   "سوال:",
+   "جواب:"
+  ]
+ },
+ "stop": {
+  "en": ".",
+  "ur": "۔"
+ },
+ "answer_in": {
+  "en": "Answer in English.",
+  "ur": "Answer in Urdu."
+ },
+ "fewshot": {
+  "en": [
+   [
+    "What is the capital of France?",
+    "Paris."
+   ],
+   [
+    "Which is the largest ocean in the world?",
+    "The Pacific Ocean."
+   ],
+   [
+    "Who wrote the play Romeo and Juliet?",
+    "William Shakespeare."
+   ]
+  ],
+  "ur": [
+   [
+    "فرانس کا دارالحکومت کون سا شہر ہے؟",
+    "پیرس۔"
+   ],
+   [
+    "دنیا کا سب سے بڑا سمندر کون سا ہے؟",
+    "بحرالکاہل۔"
+   ],
+   [
+    "ڈراما رومیو اور جولیٹ کس نے لکھا؟",
+    "ولیم شیکسپیئر نے۔"
+   ]
+  ]
+ },
+ "items": [
+  {
+   "pair": 1,
+   "en": {
+    "answers": [
+     "Islamabad"
+    ],
+    "options": [
+     "Islamabad",
+     "Karachi",
+     "Lahore",
+     "Balochistan"
+    ]
+   },
+   "ur": {
+    "answers": [
+     "اسلام آباد"
+    ],
+    "options": [
+     "اسلام آباد",
+     "کراچی",
+     "لاہور",
+     "بلوچستان"
+    ]
+   }
+  },
+  {
+   "pair": 2,
+   "en": {
+    "answers": [
+     "Urdu"
+    ],
+    "options": [
+     "Urdu",
+     "Punjabi",
+     "English",
+     "Sindhi"
+    ]
+   },
+   "ur": {
+    "answers": [
+     "اردو"
+    ],
+    "options": [
+     "اردو",
+     "پنجابی",
+     "انگریزی",
+     "سندھی"
+    ]
+   }
+  },
+  {
+   "pair": 3,
+   "en": {
+    "answers": [
+     "Iqbal"
+    ],
+    "options": [
+     "Allama Muhammad Iqbal",
+     "Mirza Ghalib",
+     "Faiz Ahmed Faiz",
+     "Rabindranath Tagore"
+    ]
+   },
+   "ur": {
+    "answers": [
+     "اقبال"
+    ],
+    "options": [
+     "علامہ محمد اقبال",
+     "مرزا غالب",
+     "فیض احمد فیض",
+     "رابندرناتھ ٹیگور"
+    ]
+   }
+  },
+  {
+   "pair": 4,
+   "en": {
+    "answers": [
+     "Indus"
+    ],
+    "options": [
+     "The Indus River",
+     "The Jhelum River",
+     "The Chenab River",
+     "The Ravi River"
+    ]
+   },
+   "ur": {
+    "answers": [
+     "دریائے سندھ",
+     "سندھ دریا",
+     "دریا سندھ",
+     "انڈس"
+    ],
+    "options": [
+     "دریائے سندھ",
+     "دریائے جہلم",
+     "دریائے چناب",
+     "دریائے راوی"
+    ]
+   }
+  },
+  {
+   "pair": 5,
+   "en": {
+    "answers": [
+     "K2",
+     "K-2",
+     "Godwin-Austen",
+     "Chhogori"
+    ],
+    "options": [
+     "K2",
+     "Nanga Parbat",
+     "Tirich Mir",
+     "Rakaposhi"
+    ]
+   },
+   "ur": {
+    "answers": [
+     "کے ٹو",
+     "K2",
+     "K-2"
+    ],
+    "options": [
+     "کے ٹو",
+     "نانگا پربت",
+     "ترچ میر",
+     "راکاپوشی"
+    ]
+   }
+  },
+  {
+   "pair": 6,
+   "en": {
+    "answers": [
+     "Lahore"
+    ],
+    "options": [
+     "Lahore",
+     "Delhi",
+     "Karachi",
+     "Islamabad"
+    ]
+   },
+   "ur": {
+    "answers": [
+     "لاہور"
+    ],
+    "options": [
+     "لاہور",
+     "دہلی",
+     "کراچی",
+     "اسلام آباد"
+    ]
+   }
+  },
+  {
+   "pair": 7,
+   "en": {
+    "answers": [
+     "Mars"
+    ],
+    "options": [
+     "Mars",
+     "Venus",
+     "Jupiter",
+     "Mercury"
+    ]
+   },
+   "ur": {
+    "answers": [
+     "مریخ"
+    ],
+    "options": [
+     "مریخ",
+     "زہرہ",
+     "مشتری",
+     "عطارد"
+    ]
+   }
+  },
+  {
+   "pair": 8,
+   "en": {
+    "answers": [
+     "carbon dioxide",
+     "CO2"
+    ],
+    "options": [
+     "Carbon dioxide",
+     "Oxygen",
+     "Nitrogen",
+     "Hydrogen"
+    ]
+   },
+   "ur": {
+    "answers": [
+     "کاربن ڈائی آکسائیڈ",
+     "کاربن ڈائی اکسائیڈ",
+     "کاربن ڈائی آکسائڈ",
+     "CO2"
+    ],
+    "options": [
+     "کاربن ڈائی آکسائیڈ",
+     "آکسیجن",
+     "نائٹروجن",
+     "ہائیڈروجن"
+    ]
+   }
+  },
+  {
+   "pair": 9,
+   "en": {
+    "answers": [
+     "Armstrong"
+    ],
+    "options": [
+     "Neil Armstrong",
+     "Yuri Gagarin",
+     "Buzz Aldrin",
+     "John Glenn"
+    ]
+   },
+   "ur": {
+    "answers": [
+     "آرمسٹرانگ",
+     "آرم سٹرانگ",
+     "آرمسٹرونگ"
+    ],
+    "options": [
+     "نیل آرمسٹرانگ",
+     "یوری گاگارین",
+     "بز آلڈرن",
+     "جان گلین"
+    ]
+   }
+  }
+ ]
+}

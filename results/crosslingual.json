@@ -1,0 +1,178 @@
+{
+ "facts": {
+  "file": "data/crosslingual/facts.json",
+  "sha256": "f9c304d80106680e8df6d5286a03c7efc7124a79ae1346500db87a6d13023752",
+  "fetched_utc": "2026-12-19T15:11:01Z"
+ },
+ "known": {
+  "base": {
+   "knows": 1441,
+   "of": 3311
+  },
+  "cpt-u75": {
+   "knows": 1394,
+   "of": 3311
+  }
+ },
+ "relations": {
+  "capital": {
+   "trained": true,
+   "rows": 211,
+   "subjects": 201,
+   "dropped": {
+    "name_in_name": 16,
+    "several_objects": 8,
+    "contested": 3,
+    "fewshot_fact": 1,
+    "eval_fact": 1
+   },
+   "facts": 172,
+   "known_base": 147,
+   "known_cpt-u75": 145,
+   "known_both": 142,
+   "known_both_train_split": 113,
+   "sft_facts": 113,
+   "probe_items": 29
+  },
+  "official_language": {
+   "trained": true,
+   "rows": 324,
+   "subjects": 198,
+   "dropped": {
+    "several_objects": 74,
+    "name_in_name": 3,
+    "contested": 2
+   },
+   "facts": 119,
+   "known_base": 115,
+   "known_cpt-u75": 112,
+   "known_both": 112,
+   "known_both_train_split": 86,
+   "sft_facts": 86,
+   "probe_items": 26
+  },
+  "currency": {
+   "trained": true,
+   "rows": 210,
+   "subjects": 193,
+   "dropped": {
+    "several_objects": 9,
+    "name_in_name": 25,
+    "contested": 3
+   },
+   "facts": 156,
+   "known_base": 85,
+   "known_cpt-u75": 82,
+   "known_both": 76,
+   "known_both_train_split": 62,
+   "sft_facts": 62,
+   "probe_items": 17
+  },
+  "continent": {
+   "trained": true,
+   "rows": 210,
+   "subjects": 201,
+   "dropped": {
+    "contested": 4,
+    "several_objects": 8,
+    "name_in_name": 2
+   },
+   "facts": 187,
+   "known_base": 156,
+   "known_cpt-u75": 154,
+   "known_both": 151,
+   "known_both_train_split": 125,
+   "sft_facts": 125,
+   "probe_items": 26
+  },
+  "author": {
+   "trained": true,
+   "rows": 867,
+   "subjects": 851,
+   "dropped": {
+    "name_in_name": 14,
+    "several_objects": 16,
+    "label_script": 6
+   },
+   "facts": 815,
+   "known_base": 211,
+   "known_cpt-u75": 202,
+   "known_both": 184,
+   "known_both_train_split": 143,
+   "sft_facts": 143,
+   "probe_items": 46
+  },
+  "birth_country": {
+   "trained": true,
+   "rows": 1246,
+   "subjects": 1236,
+   "dropped": {
+    "label_script": 3,
+    "name_in_name": 19,
+    "contested": 7,
+    "several_objects": 10,
+    "gender": 2
+   },
+   "facts": 1195,
+   "known_base": 526,
+   "known_cpt-u75": 507,
+   "known_both": 468,
+   "known_both_train_split": 373,
+   "sft_facts": 150,
+   "probe_items": 109
+  },
+  "director": {
+   "trained": false,
+   "rows": 462,
+   "subjects": 433,
+   "dropped": {
+    "several_objects": 20,
+    "label_script": 9
+   },
+   "facts": 404,
+   "known_base": 29,
+   "known_cpt-u75": 28,
+   "known_both": 25,
+   "known_both_train_split": 0,
+   "sft_facts": 0,
+   "probe_items": 29
+  },
+  "place_country": {
+   "trained": false,
+   "rows": 330,
+   "subjects": 301,
+   "dropped": {
+    "several_objects": 19,
+    "name_in_name": 11,
+    "contested": 8
+   },
+   "facts": 263,
+   "known_base": 172,
+   "known_cpt-u75": 164,
+   "known_both": 160,
+   "known_both_train_split": 0,
+   "sft_facts": 0,
+   "probe_items": 172
+  }
+ },
+ "sft": {
+  "file": "data/crosslingual/sft.jsonl",
+  "sha256": "b8ddeba99be764a51ec9c6afc7e1803223c167b78ccd1e0ce9ffa39bf027c6d3",
+  "examples": 4074,
+  "facts": 679,
+  "max_facts_per_relation": 150,
+  "combos": [
+   "ur",
+   "en",
+   "en>ur",
+   "ur>en",
+   "en+ur",
+   "ur+en"
+  ]
+ },
+ "probe": {
+  "file": "eval/fact_probe.json",
+  "sha256": "14c62a70bf7f491f18a0eaf7b44071aba59355931bd636179bf11fc884f26273",
+  "items": 454
+ }
+}

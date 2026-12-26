@@ -47,8 +47,10 @@ def kernel_slug(job: str) -> str:
 
 # ---------------------------------------------------------------- datasets
 
-def stage_dataset(name: str, stage: Path, root: Path = ROOT) -> Path:
-    """The folder to upload for dataset `name`: one subfolder plus dataset-metadata.json."""
+def stage_dataset(name: str, stage: Path, root: Path | None = None) -> Path:
+    """The folder to upload for dataset `name`: one subfolder plus dataset-metadata.json. `root` defaults to ROOT as
+    it is at call time (a default of ROOT would be fixed at import, and the tests could not swap it)."""
+    root = ROOT if root is None else root
     folder = stage / name
     folder.mkdir(parents=True)
     if name in ("cpt", "sft"):

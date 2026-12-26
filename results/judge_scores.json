@@ -7,6 +7,7 @@
     "instructions"
   ],
   "scale": "1-5; overall = mean of the three criteria",
+  "cells": "all, task, language, task/language; factual: the factual questions (source.kind in eval/prompts.jsonl, 18 prompts); other: every other prompt",
   "pointwise": {
     "base": {
       "all": {
@@ -65,6 +66,62 @@
         ],
         "hallucination_rate": 0.4167
       },
+      "factual": {
+        "n": 18,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.5,
+        "fluency": 1.8889,
+        "instructions": 1.8333,
+        "overall": 2.0741,
+        "overall_ci95": [
+          1.5,
+          2.7037
+        ],
+        "hallucination_rate": 0.3333
+      },
+      "factual/ur": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 1.0,
+        "instructions": 1.0,
+        "overall": 1.0,
+        "overall_ci95": [
+          1.0,
+          1.0
+        ],
+        "hallucination_rate": 0.3333
+      },
+      "other": {
+        "n": 54,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.9259,
+        "fluency": 2.6481,
+        "instructions": 2.3148,
+        "overall": 2.2963,
+        "overall_ci95": [
+          1.9074,
+          2.6852
+        ],
+        "hallucination_rate": 0.5926
+      },
+      "other/ur": {
+        "n": 27,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.1852,
+        "fluency": 1.5926,
+        "instructions": 1.2963,
+        "overall": 1.358,
+        "overall_ci95": [
+          1.0617,
+          1.7407
+        ],
+        "hallucination_rate": 0.5556
+      },
       "en": {
         "n": 36,
         "unparsed": 0,
@@ -92,6 +149,34 @@
           3.8056
         ],
         "hallucination_rate": 0.4167
+      },
+      "factual/en": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 4.0,
+        "fluency": 2.7778,
+        "instructions": 2.6667,
+        "overall": 3.1482,
+        "overall_ci95": [
+          2.4074,
+          3.8519
+        ],
+        "hallucination_rate": 0.3333
+      },
+      "other/en": {
+        "n": 27,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.6667,
+        "fluency": 3.7037,
+        "instructions": 3.3333,
+        "overall": 3.2346,
+        "overall_ci95": [
+          2.7284,
+          3.7284
+        ],
+        "hallucination_rate": 0.6296
       },
       "summarization": {
         "n": 24,
@@ -235,6 +320,62 @@
         ],
         "hallucination_rate": 0.8333
       },
+      "factual": {
+        "n": 18,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.9444,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 3.9815,
+        "overall_ci95": [
+          3.7408,
+          4.2593
+        ],
+        "hallucination_rate": 0.6667
+      },
+      "factual/ur": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.1111,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 3.7037,
+        "overall_ci95": [
+          3.6667,
+          3.7778
+        ],
+        "hallucination_rate": 0.7778
+      },
+      "other": {
+        "n": 54,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.0377,
+        "fluency": 4.1321,
+        "instructions": 4.3962,
+        "overall": 3.522,
+        "overall_ci95": [
+          3.3145,
+          3.7044
+        ],
+        "hallucination_rate": 0.8113
+      },
+      "other/ur": {
+        "n": 27,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.5926,
+        "fluency": 3.2963,
+        "instructions": 4.8519,
+        "overall": 3.2469,
+        "overall_ci95": [
+          2.9506,
+          3.5309
+        ],
+        "hallucination_rate": 0.8519
+      },
       "en": {
         "n": 36,
         "unparsed": 1,
@@ -262,6 +403,34 @@
           4.697
         ],
         "hallucination_rate": 0.5455
+      },
+      "factual/en": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.7778,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.2593,
+        "overall_ci95": [
+          3.8148,
+          4.7037
+        ],
+        "hallucination_rate": 0.5556
+      },
+      "other/en": {
+        "n": 27,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.5,
+        "fluency": 5.0,
+        "instructions": 3.9231,
+        "overall": 3.8077,
+        "overall_ci95": [
+          3.6539,
+          3.9872
+        ],
+        "hallucination_rate": 0.7692
       },
       "summarization": {
         "n": 24,
@@ -348,6 +517,1276 @@
         "hallucination_rate": 1.0
       }
     },
+    "cpt-sft-v2": {
+      "all": {
+        "n": 72,
+        "unparsed": 2,
+        "empty": 0,
+        "accuracy": 1.9286,
+        "fluency": 4.4143,
+        "instructions": 4.4714,
+        "overall": 3.6048,
+        "overall_ci95": [
+          3.4619,
+          3.7429
+        ],
+        "hallucination_rate": 0.7857
+      },
+      "qa": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.9167,
+        "fluency": 4.75,
+        "instructions": 5.0,
+        "overall": 3.8889,
+        "overall_ci95": [
+          3.6528,
+          4.125
+        ],
+        "hallucination_rate": 0.7917
+      },
+      "ur": {
+        "n": 36,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 1.4286,
+        "fluency": 3.8286,
+        "instructions": 5.0,
+        "overall": 3.4191,
+        "overall_ci95": [
+          3.2286,
+          3.6191
+        ],
+        "hallucination_rate": 0.8857
+      },
+      "qa/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.3333,
+        "fluency": 4.5,
+        "instructions": 5.0,
+        "overall": 3.6111,
+        "overall_ci95": [
+          3.3333,
+          3.9445
+        ],
+        "hallucination_rate": 0.9167
+      },
+      "factual": {
+        "n": 18,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.8889,
+        "fluency": 4.8889,
+        "instructions": 5.0,
+        "overall": 3.9259,
+        "overall_ci95": [
+          3.7037,
+          4.2222
+        ],
+        "hallucination_rate": 0.8333
+      },
+      "factual/ur": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.4444,
+        "fluency": 4.7778,
+        "instructions": 5.0,
+        "overall": 3.7408,
+        "overall_ci95": [
+          3.4445,
+          4.1111
+        ],
+        "hallucination_rate": 0.8889
+      },
+      "other": {
+        "n": 54,
+        "unparsed": 2,
+        "empty": 0,
+        "accuracy": 1.9423,
+        "fluency": 4.25,
+        "instructions": 4.2885,
+        "overall": 3.4936,
+        "overall_ci95": [
+          3.3462,
+          3.6475
+        ],
+        "hallucination_rate": 0.7692
+      },
+      "other/ur": {
+        "n": 27,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 1.4231,
+        "fluency": 3.5,
+        "instructions": 5.0,
+        "overall": 3.3077,
+        "overall_ci95": [
+          3.0898,
+          3.5385
+        ],
+        "hallucination_rate": 0.8846
+      },
+      "en": {
+        "n": 36,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.4286,
+        "fluency": 5.0,
+        "instructions": 3.9429,
+        "overall": 3.7905,
+        "overall_ci95": [
+          3.6286,
+          3.9619
+        ],
+        "hallucination_rate": 0.6857
+      },
+      "qa/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.5,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.1667,
+        "overall_ci95": [
+          3.8889,
+          4.4722
+        ],
+        "hallucination_rate": 0.6667
+      },
+      "factual/en": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.3333,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.1111,
+        "overall_ci95": [
+          3.8148,
+          4.4815
+        ],
+        "hallucination_rate": 0.7778
+      },
+      "other/en": {
+        "n": 27,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.4615,
+        "fluency": 5.0,
+        "instructions": 3.5769,
+        "overall": 3.6795,
+        "overall_ci95": [
+          3.5128,
+          3.8462
+        ],
+        "hallucination_rate": 0.6538
+      },
+      "summarization": {
+        "n": 24,
+        "unparsed": 2,
+        "empty": 0,
+        "accuracy": 2.9545,
+        "fluency": 4.5909,
+        "instructions": 3.3182,
+        "overall": 3.6212,
+        "overall_ci95": [
+          3.4091,
+          3.8485
+        ],
+        "hallucination_rate": 0.5455
+      },
+      "summarization/ur": {
+        "n": 12,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.0,
+        "fluency": 4.1818,
+        "instructions": 5.0,
+        "overall": 3.7273,
+        "overall_ci95": [
+          3.4242,
+          4.0606
+        ],
+        "hallucination_rate": 0.7273
+      },
+      "summarization/en": {
+        "n": 12,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 3.9091,
+        "fluency": 5.0,
+        "instructions": 1.6364,
+        "overall": 3.5152,
+        "overall_ci95": [
+          3.2424,
+          3.8182
+        ],
+        "hallucination_rate": 0.3636
+      },
+      "translation": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 3.9167,
+        "instructions": 5.0,
+        "overall": 3.3056,
+        "overall_ci95": [
+          3.1111,
+          3.4723
+        ],
+        "hallucination_rate": 1.0
+      },
+      "translation/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 2.8333,
+        "instructions": 5.0,
+        "overall": 2.9445,
+        "overall_ci95": [
+          2.75,
+          3.1667
+        ],
+        "hallucination_rate": 1.0
+      },
+      "translation/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 3.6667,
+        "overall_ci95": [
+          3.6667,
+          3.6667
+        ],
+        "hallucination_rate": 1.0
+      }
+    },
+    "cpt-sft-v3": {
+      "all": {
+        "n": 72,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.8889,
+        "fluency": 4.5139,
+        "instructions": 4.4722,
+        "overall": 3.625,
+        "overall_ci95": [
+          3.4815,
+          3.7593
+        ],
+        "hallucination_rate": 0.8333
+      },
+      "qa": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.9583,
+        "fluency": 4.9583,
+        "instructions": 5.0,
+        "overall": 3.9722,
+        "overall_ci95": [
+          3.7778,
+          4.1806
+        ],
+        "hallucination_rate": 0.8333
+      },
+      "ur": {
+        "n": 36,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.2778,
+        "fluency": 4.0278,
+        "instructions": 4.8889,
+        "overall": 3.3982,
+        "overall_ci95": [
+          3.1945,
+          3.5926
+        ],
+        "hallucination_rate": 0.8889
+      },
+      "qa/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 4.9167,
+        "instructions": 5.0,
+        "overall": 3.6389,
+        "overall_ci95": [
+          3.5833,
+          3.6667
+        ],
+        "hallucination_rate": 1.0
+      },
+      "factual": {
+        "n": 18,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.1111,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.0371,
+        "overall_ci95": [
+          3.8148,
+          4.2963
+        ],
+        "hallucination_rate": 0.7778
+      },
+      "factual/ur": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 3.6667,
+        "overall_ci95": [
+          3.6667,
+          3.6667
+        ],
+        "hallucination_rate": 1.0
+      },
+      "other": {
+        "n": 54,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.8148,
+        "fluency": 4.3519,
+        "instructions": 4.2963,
+        "overall": 3.4877,
+        "overall_ci95": [
+          3.321,
+          3.6358
+        ],
+        "hallucination_rate": 0.8519
+      },
+      "other/ur": {
+        "n": 27,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.3704,
+        "fluency": 3.7037,
+        "instructions": 4.8519,
+        "overall": 3.3086,
+        "overall_ci95": [
+          3.037,
+          3.5556
+        ],
+        "hallucination_rate": 0.8519
+      },
+      "en": {
+        "n": 36,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.5,
+        "fluency": 5.0,
+        "instructions": 4.0556,
+        "overall": 3.8519,
+        "overall_ci95": [
+          3.6852,
+          4.037
+        ],
+        "hallucination_rate": 0.7778
+      },
+      "qa/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.9167,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.3056,
+        "overall_ci95": [
+          4.0,
+          4.6389
+        ],
+        "hallucination_rate": 0.6667
+      },
+      "factual/en": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 3.2222,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.4074,
+        "overall_ci95": [
+          4.0371,
+          4.7778
+        ],
+        "hallucination_rate": 0.5556
+      },
+      "other/en": {
+        "n": 27,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.2593,
+        "fluency": 5.0,
+        "instructions": 3.7407,
+        "overall": 3.6667,
+        "overall_ci95": [
+          3.5185,
+          3.8148
+        ],
+        "hallucination_rate": 0.8519
+      },
+      "summarization": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.7083,
+        "fluency": 4.625,
+        "instructions": 3.4167,
+        "overall": 3.5833,
+        "overall_ci95": [
+          3.2639,
+          3.8472
+        ],
+        "hallucination_rate": 0.6667
+      },
+      "summarization/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.8333,
+        "fluency": 4.25,
+        "instructions": 4.6667,
+        "overall": 3.5833,
+        "overall_ci95": [
+          3.0,
+          4.0
+        ],
+        "hallucination_rate": 0.6667
+      },
+      "summarization/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 3.5833,
+        "fluency": 5.0,
+        "instructions": 2.1667,
+        "overall": 3.5833,
+        "overall_ci95": [
+          3.3056,
+          3.8889
+        ],
+        "hallucination_rate": 0.6667
+      },
+      "translation": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 3.9583,
+        "instructions": 5.0,
+        "overall": 3.3195,
+        "overall_ci95": [
+          3.1528,
+          3.4723
+        ],
+        "hallucination_rate": 1.0
+      },
+      "translation/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 2.9167,
+        "instructions": 5.0,
+        "overall": 2.9722,
+        "overall_ci95": [
+          2.8333,
+          3.1389
+        ],
+        "hallucination_rate": 1.0
+      },
+      "translation/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 3.6667,
+        "overall_ci95": [
+          3.6667,
+          3.6667
+        ],
+        "hallucination_rate": 1.0
+      }
+    },
+    "cpt2-sft-v3": {
+      "all": {
+        "n": 72,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 1.9437,
+        "fluency": 4.8592,
+        "instructions": 4.5915,
+        "overall": 3.7981,
+        "overall_ci95": [
+          3.6855,
+          3.9202
+        ],
+        "hallucination_rate": 0.7887
+      },
+      "qa": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.0417,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.0139,
+        "overall_ci95": [
+          3.7917,
+          4.25
+        ],
+        "hallucination_rate": 0.625
+      },
+      "ur": {
+        "n": 36,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.4722,
+        "fluency": 4.7222,
+        "instructions": 5.0,
+        "overall": 3.7315,
+        "overall_ci95": [
+          3.6111,
+          3.8611
+        ],
+        "hallucination_rate": 0.8889
+      },
+      "qa/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.4167,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 3.8056,
+        "overall_ci95": [
+          3.6667,
+          4.0278
+        ],
+        "hallucination_rate": 0.75
+      },
+      "factual": {
+        "n": 18,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.1111,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.0371,
+        "overall_ci95": [
+          3.7408,
+          4.3333
+        ],
+        "hallucination_rate": 0.6667
+      },
+      "factual/ur": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.4444,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 3.8148,
+        "overall_ci95": [
+          3.6667,
+          4.1111
+        ],
+        "hallucination_rate": 0.7778
+      },
+      "en": {
+        "n": 36,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.4286,
+        "fluency": 5.0,
+        "instructions": 4.1714,
+        "overall": 3.8667,
+        "overall_ci95": [
+          3.6857,
+          4.0572
+        ],
+        "hallucination_rate": 0.6857
+      },
+      "qa/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.6667,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.2222,
+        "overall_ci95": [
+          3.8889,
+          4.5556
+        ],
+        "hallucination_rate": 0.5
+      },
+      "factual/en": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.7778,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.2593,
+        "overall_ci95": [
+          3.8148,
+          4.7037
+        ],
+        "hallucination_rate": 0.5556
+      },
+      "other": {
+        "n": 54,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 1.8868,
+        "fluency": 4.8113,
+        "instructions": 4.4528,
+        "overall": 3.717,
+        "overall_ci95": [
+          3.6101,
+          3.8365
+        ],
+        "hallucination_rate": 0.8302
+      },
+      "other/ur": {
+        "n": 27,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.4815,
+        "fluency": 4.6296,
+        "instructions": 5.0,
+        "overall": 3.7037,
+        "overall_ci95": [
+          3.5679,
+          3.8642
+        ],
+        "hallucination_rate": 0.9259
+      },
+      "other/en": {
+        "n": 27,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.3077,
+        "fluency": 5.0,
+        "instructions": 3.8846,
+        "overall": 3.7308,
+        "overall_ci95": [
+          3.5641,
+          3.9103
+        ],
+        "hallucination_rate": 0.7308
+      },
+      "summarization": {
+        "n": 24,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.7826,
+        "fluency": 5.0,
+        "instructions": 3.7391,
+        "overall": 3.8406,
+        "overall_ci95": [
+          3.6377,
+          4.029
+        ],
+        "hallucination_rate": 0.7391
+      },
+      "summarization/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.0,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.0,
+        "overall_ci95": [
+          3.8333,
+          4.1666
+        ],
+        "hallucination_rate": 0.9167
+      },
+      "summarization/en": {
+        "n": 12,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 3.6364,
+        "fluency": 5.0,
+        "instructions": 2.3636,
+        "overall": 3.6667,
+        "overall_ci95": [
+          3.3333,
+          4.0
+        ],
+        "hallucination_rate": 0.5455
+      },
+      "translation": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0417,
+        "fluency": 4.5833,
+        "instructions": 5.0,
+        "overall": 3.5417,
+        "overall_ci95": [
+          3.4444,
+          3.6389
+        ],
+        "hallucination_rate": 1.0
+      },
+      "translation/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 4.1667,
+        "instructions": 5.0,
+        "overall": 3.3889,
+        "overall_ci95": [
+          3.2222,
+          3.5278
+        ],
+        "hallucination_rate": 1.0
+      },
+      "translation/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0833,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 3.6945,
+        "overall_ci95": [
+          3.6667,
+          3.75
+        ],
+        "hallucination_rate": 1.0
+      }
+    },
+    "cpt2-sft-v4": {
+      "all": {
+        "n": 72,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.2254,
+        "fluency": 4.3944,
+        "instructions": 4.3803,
+        "overall": 3.6667,
+        "overall_ci95": [
+          3.5071,
+          3.8263
+        ],
+        "hallucination_rate": 0.7042
+      },
+      "qa": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.125,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.0417,
+        "overall_ci95": [
+          3.8195,
+          4.2778
+        ],
+        "hallucination_rate": 0.6667
+      },
+      "ur": {
+        "n": 36,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.5833,
+        "fluency": 4.0,
+        "instructions": 5.0,
+        "overall": 3.5278,
+        "overall_ci95": [
+          3.2963,
+          3.7593
+        ],
+        "hallucination_rate": 0.8889
+      },
+      "qa/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.3333,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 3.7778,
+        "overall_ci95": [
+          3.6667,
+          4.0
+        ],
+        "hallucination_rate": 0.8333
+      },
+      "factual": {
+        "n": 18,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.4444,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.1482,
+        "overall_ci95": [
+          3.8519,
+          4.4445
+        ],
+        "hallucination_rate": 0.6667
+      },
+      "factual/ur": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.4444,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 3.8148,
+        "overall_ci95": [
+          3.6667,
+          4.1111
+        ],
+        "hallucination_rate": 0.8889
+      },
+      "en": {
+        "n": 36,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.8857,
+        "fluency": 4.8,
+        "instructions": 3.7429,
+        "overall": 3.8095,
+        "overall_ci95": [
+          3.6191,
+          4.0095
+        ],
+        "hallucination_rate": 0.5143
+      },
+      "qa/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.9167,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.3056,
+        "overall_ci95": [
+          3.9722,
+          4.6667
+        ],
+        "hallucination_rate": 0.5
+      },
+      "factual/en": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 3.4444,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.4815,
+        "overall_ci95": [
+          4.1111,
+          4.8519
+        ],
+        "hallucination_rate": 0.4444
+      },
+      "other": {
+        "n": 54,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.1509,
+        "fluency": 4.1887,
+        "instructions": 4.1698,
+        "overall": 3.5032,
+        "overall_ci95": [
+          3.3396,
+          3.673
+        ],
+        "hallucination_rate": 0.717
+      },
+      "other/ur": {
+        "n": 27,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.6296,
+        "fluency": 3.6667,
+        "instructions": 5.0,
+        "overall": 3.4321,
+        "overall_ci95": [
+          3.1482,
+          3.7284
+        ],
+        "hallucination_rate": 0.8889
+      },
+      "other/en": {
+        "n": 27,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.6923,
+        "fluency": 4.7308,
+        "instructions": 3.3077,
+        "overall": 3.5769,
+        "overall_ci95": [
+          3.4487,
+          3.7051
+        ],
+        "hallucination_rate": 0.5385
+      },
+      "summarization": {
+        "n": 24,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 3.2609,
+        "fluency": 4.913,
+        "instructions": 3.087,
+        "overall": 3.7536,
+        "overall_ci95": [
+          3.5362,
+          4.0
+        ],
+        "hallucination_rate": 0.5652
+      },
+      "summarization/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.4167,
+        "fluency": 4.9167,
+        "instructions": 5.0,
+        "overall": 4.1111,
+        "overall_ci95": [
+          3.8333,
+          4.4166
+        ],
+        "hallucination_rate": 0.8333
+      },
+      "summarization/en": {
+        "n": 12,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 4.1818,
+        "fluency": 4.9091,
+        "instructions": 1.0,
+        "overall": 3.3637,
+        "overall_ci95": [
+          3.1515,
+          3.5455
+        ],
+        "hallucination_rate": 0.2727
+      },
+      "translation": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.3333,
+        "fluency": 3.2917,
+        "instructions": 5.0,
+        "overall": 3.2083,
+        "overall_ci95": [
+          2.9722,
+          3.4306
+        ],
+        "hallucination_rate": 0.875
+      },
+      "translation/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 2.0833,
+        "instructions": 5.0,
+        "overall": 2.6944,
+        "overall_ci95": [
+          2.5556,
+          2.8333
+        ],
+        "hallucination_rate": 1.0
+      },
+      "translation/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.6667,
+        "fluency": 4.5,
+        "instructions": 5.0,
+        "overall": 3.7222,
+        "overall_ci95": [
+          3.6111,
+          3.8611
+        ],
+        "hallucination_rate": 0.75
+      }
+    },
+    "cpt2-sft-v5": {
+      "all": {
+        "n": 72,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.7324,
+        "fluency": 4.8028,
+        "instructions": 4.4366,
+        "overall": 3.9906,
+        "overall_ci95": [
+          3.831,
+          4.1643
+        ],
+        "hallucination_rate": 0.5634
+      },
+      "qa": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 4.1667,
+        "fluency": 4.9583,
+        "instructions": 5.0,
+        "overall": 4.7083,
+        "overall_ci95": [
+          4.4722,
+          4.9028
+        ],
+        "hallucination_rate": 0.2083
+      },
+      "ur": {
+        "n": 36,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.4286,
+        "fluency": 4.6286,
+        "instructions": 5.0,
+        "overall": 4.019,
+        "overall_ci95": [
+          3.7905,
+          4.2381
+        ],
+        "hallucination_rate": 0.5714
+      },
+      "qa/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 3.75,
+        "fluency": 4.9167,
+        "instructions": 5.0,
+        "overall": 4.5556,
+        "overall_ci95": [
+          4.1944,
+          4.8889
+        ],
+        "hallucination_rate": 0.25
+      },
+      "factual": {
+        "n": 18,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 4.7778,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.9259,
+        "overall_ci95": [
+          4.7778,
+          5.0
+        ],
+        "hallucination_rate": 0.0556
+      },
+      "factual/ur": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 4.5556,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.8519,
+        "overall_ci95": [
+          4.5556,
+          5.0
+        ],
+        "hallucination_rate": 0.1111
+      },
+      "en": {
+        "n": 36,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 3.0278,
+        "fluency": 4.9722,
+        "instructions": 3.8889,
+        "overall": 3.963,
+        "overall_ci95": [
+          3.7222,
+          4.213
+        ],
+        "hallucination_rate": 0.5556
+      },
+      "qa/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 4.5833,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.8611,
+        "overall_ci95": [
+          4.6111,
+          5.0
+        ],
+        "hallucination_rate": 0.1667
+      },
+      "factual/en": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 5.0,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 5.0,
+        "overall_ci95": [
+          5.0,
+          5.0
+        ],
+        "hallucination_rate": 0.0
+      },
+      "other": {
+        "n": 54,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.0377,
+        "fluency": 4.7358,
+        "instructions": 4.2453,
+        "overall": 3.673,
+        "overall_ci95": [
+          3.5346,
+          3.8176
+        ],
+        "hallucination_rate": 0.7358
+      },
+      "other/ur": {
+        "n": 27,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 1.6923,
+        "fluency": 4.5,
+        "instructions": 5.0,
+        "overall": 3.7308,
+        "overall_ci95": [
+          3.5384,
+          3.9359
+        ],
+        "hallucination_rate": 0.7308
+      },
+      "other/en": {
+        "n": 27,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.3704,
+        "fluency": 4.963,
+        "instructions": 3.5185,
+        "overall": 3.6173,
+        "overall_ci95": [
+          3.4198,
+          3.8148
+        ],
+        "hallucination_rate": 0.7407
+      },
+      "summarization": {
+        "n": 24,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.9565,
+        "fluency": 5.0,
+        "instructions": 3.2609,
+        "overall": 3.7391,
+        "overall_ci95": [
+          3.4783,
+          3.9855
+        ],
+        "hallucination_rate": 0.5217
+      },
+      "summarization/ur": {
+        "n": 12,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.5455,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.1818,
+        "overall_ci95": [
+          3.9697,
+          4.4243
+        ],
+        "hallucination_rate": 0.4545
+      },
+      "summarization/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 3.3333,
+        "fluency": 5.0,
+        "instructions": 1.6667,
+        "overall": 3.3333,
+        "overall_ci95": [
+          3.0556,
+          3.6111
+        ],
+        "hallucination_rate": 0.5833
+      },
+      "translation": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0833,
+        "fluency": 4.4583,
+        "instructions": 5.0,
+        "overall": 3.5139,
+        "overall_ci95": [
+          3.4167,
+          3.6111
+        ],
+        "hallucination_rate": 0.9583
+      },
+      "translation/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 4.0,
+        "instructions": 5.0,
+        "overall": 3.3333,
+        "overall_ci95": [
+          3.2222,
+          3.4444
+        ],
+        "hallucination_rate": 1.0
+      },
+      "translation/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.1667,
+        "fluency": 4.9167,
+        "instructions": 5.0,
+        "overall": 3.6945,
+        "overall_ci95": [
+          3.6667,
+          3.75
+        ],
+        "hallucination_rate": 0.9167
+      }
+    },
     "instruct": {
       "all": {
         "n": 72,
@@ -405,6 +1844,62 @@
         ],
         "hallucination_rate": 1.0
       },
+      "factual": {
+        "n": 18,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.0,
+        "fluency": 2.8824,
+        "instructions": 2.8824,
+        "overall": 2.5882,
+        "overall_ci95": [
+          1.7255,
+          3.4314
+        ],
+        "hallucination_rate": 0.7647
+      },
+      "factual/ur": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 1.0,
+        "instructions": 1.0,
+        "overall": 1.0,
+        "overall_ci95": [
+          1.0,
+          1.0
+        ],
+        "hallucination_rate": 1.0
+      },
+      "other": {
+        "n": 54,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.037,
+        "fluency": 3.3333,
+        "instructions": 2.6296,
+        "overall": 2.6667,
+        "overall_ci95": [
+          2.2654,
+          3.0432
+        ],
+        "hallucination_rate": 0.5741
+      },
+      "other/ur": {
+        "n": 27,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.5926,
+        "fluency": 1.7778,
+        "instructions": 1.2222,
+        "overall": 1.5309,
+        "overall_ci95": [
+          1.2099,
+          1.8889
+        ],
+        "hallucination_rate": 0.4815
+      },
       "en": {
         "n": 36,
         "unparsed": 1,
@@ -432,6 +1927,34 @@
           4.6667
         ],
         "hallucination_rate": 0.5455
+      },
+      "factual/en": {
+        "n": 9,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 3.125,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.375,
+        "overall_ci95": [
+          3.9167,
+          4.8333
+        ],
+        "hallucination_rate": 0.5
+      },
+      "other/en": {
+        "n": 27,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.4815,
+        "fluency": 4.8889,
+        "instructions": 4.037,
+        "overall": 3.8025,
+        "overall_ci95": [
+          3.4692,
+          4.1111
+        ],
+        "hallucination_rate": 0.6667
       },
       "summarization": {
         "n": 24,
@@ -575,6 +2098,62 @@
         ],
         "hallucination_rate": 0.9167
       },
+      "factual": {
+        "n": 18,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.4706,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.1569,
+        "overall_ci95": [
+          3.8628,
+          4.451
+        ],
+        "hallucination_rate": 0.6471
+      },
+      "factual/ur": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.4444,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 3.8148,
+        "overall_ci95": [
+          3.6667,
+          4.1111
+        ],
+        "hallucination_rate": 0.8889
+      },
+      "other": {
+        "n": 54,
+        "unparsed": 2,
+        "empty": 0,
+        "accuracy": 1.8654,
+        "fluency": 3.6923,
+        "instructions": 4.4423,
+        "overall": 3.3333,
+        "overall_ci95": [
+          3.1346,
+          3.5128
+        ],
+        "hallucination_rate": 0.75
+      },
+      "other/ur": {
+        "n": 27,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.2593,
+        "fluency": 2.4815,
+        "instructions": 4.8519,
+        "overall": 2.8642,
+        "overall_ci95": [
+          2.642,
+          3.0741
+        ],
+        "hallucination_rate": 0.8889
+      },
       "en": {
         "n": 36,
         "unparsed": 3,
@@ -602,6 +2181,34 @@
           4.8333
         ],
         "hallucination_rate": 0.4
+      },
+      "factual/en": {
+        "n": 9,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 3.625,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.5417,
+        "overall_ci95": [
+          4.0834,
+          4.875
+        ],
+        "hallucination_rate": 0.375
+      },
+      "other/en": {
+        "n": 27,
+        "unparsed": 2,
+        "empty": 0,
+        "accuracy": 2.52,
+        "fluency": 5.0,
+        "instructions": 4.0,
+        "overall": 3.84,
+        "overall_ci95": [
+          3.68,
+          4.0267
+        ],
+        "hallucination_rate": 0.6
       },
       "summarization": {
         "n": 24,
@@ -687,6 +2294,1022 @@
         ],
         "hallucination_rate": 0.9167
       }
+    },
+    "sft-direct-v2": {
+      "all": {
+        "n": 72,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.0704,
+        "fluency": 4.2113,
+        "instructions": 4.2113,
+        "overall": 3.4977,
+        "overall_ci95": [
+          3.3099,
+          3.6808
+        ],
+        "hallucination_rate": 0.7746
+      },
+      "qa": {
+        "n": 24,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.2609,
+        "fluency": 4.8696,
+        "instructions": 5.0,
+        "overall": 4.0435,
+        "overall_ci95": [
+          3.7971,
+          4.2899
+        ],
+        "hallucination_rate": 0.7391
+      },
+      "ur": {
+        "n": 36,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 1.7143,
+        "fluency": 3.4,
+        "instructions": 4.6286,
+        "overall": 3.2476,
+        "overall_ci95": [
+          2.9619,
+          3.5333
+        ],
+        "hallucination_rate": 0.8
+      },
+      "qa/ur": {
+        "n": 12,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 1.4545,
+        "fluency": 4.7273,
+        "instructions": 5.0,
+        "overall": 3.7273,
+        "overall_ci95": [
+          3.4849,
+          4.0303
+        ],
+        "hallucination_rate": 0.9091
+      },
+      "factual": {
+        "n": 18,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.6471,
+        "fluency": 4.9412,
+        "instructions": 5.0,
+        "overall": 4.1961,
+        "overall_ci95": [
+          3.902,
+          4.4902
+        ],
+        "hallucination_rate": 0.7059
+      },
+      "factual/ur": {
+        "n": 9,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 1.625,
+        "fluency": 4.875,
+        "instructions": 5.0,
+        "overall": 3.8334,
+        "overall_ci95": [
+          3.5833,
+          4.2084
+        ],
+        "hallucination_rate": 0.875
+      },
+      "other": {
+        "n": 54,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.8889,
+        "fluency": 3.9815,
+        "instructions": 3.963,
+        "overall": 3.2778,
+        "overall_ci95": [
+          3.0803,
+          3.4753
+        ],
+        "hallucination_rate": 0.7963
+      },
+      "other/ur": {
+        "n": 27,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.7407,
+        "fluency": 2.963,
+        "instructions": 4.5185,
+        "overall": 3.0741,
+        "overall_ci95": [
+          2.7407,
+          3.4321
+        ],
+        "hallucination_rate": 0.7778
+      },
+      "en": {
+        "n": 36,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.4167,
+        "fluency": 5.0,
+        "instructions": 3.8056,
+        "overall": 3.7408,
+        "overall_ci95": [
+          3.5371,
+          3.9537
+        ],
+        "hallucination_rate": 0.75
+      },
+      "qa/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 3.0,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.3333,
+        "overall_ci95": [
+          4.0278,
+          4.6389
+        ],
+        "hallucination_rate": 0.5833
+      },
+      "factual/en": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 3.5556,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.5185,
+        "overall_ci95": [
+          4.1852,
+          4.8519
+        ],
+        "hallucination_rate": 0.5556
+      },
+      "other/en": {
+        "n": 27,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.037,
+        "fluency": 5.0,
+        "instructions": 3.4074,
+        "overall": 3.4815,
+        "overall_ci95": [
+          3.3087,
+          3.6297
+        ],
+        "hallucination_rate": 0.8148
+      },
+      "summarization": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.9583,
+        "fluency": 4.375,
+        "instructions": 3.0,
+        "overall": 3.4444,
+        "overall_ci95": [
+          3.1944,
+          3.7361
+        ],
+        "hallucination_rate": 0.5833
+      },
+      "summarization/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.6667,
+        "fluency": 3.75,
+        "instructions": 4.5833,
+        "overall": 3.6667,
+        "overall_ci95": [
+          3.2778,
+          4.1111
+        ],
+        "hallucination_rate": 0.5
+      },
+      "summarization/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 3.25,
+        "fluency": 5.0,
+        "instructions": 1.4167,
+        "overall": 3.2222,
+        "overall_ci95": [
+          2.9444,
+          3.5555
+        ],
+        "hallucination_rate": 0.6667
+      },
+      "translation": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 3.4167,
+        "instructions": 4.6667,
+        "overall": 3.0278,
+        "overall_ci95": [
+          2.6945,
+          3.3195
+        ],
+        "hallucination_rate": 1.0
+      },
+      "translation/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 1.8333,
+        "instructions": 4.3333,
+        "overall": 2.3889,
+        "overall_ci95": [
+          1.9722,
+          2.7222
+        ],
+        "hallucination_rate": 1.0
+      },
+      "translation/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 3.6667,
+        "overall_ci95": [
+          3.6667,
+          3.6667
+        ],
+        "hallucination_rate": 1.0
+      }
+    },
+    "sft-direct-v3": {
+      "all": {
+        "n": 72,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.0423,
+        "fluency": 4.0986,
+        "instructions": 4.4366,
+        "overall": 3.5258,
+        "overall_ci95": [
+          3.3521,
+          3.6995
+        ],
+        "hallucination_rate": 0.7183
+      },
+      "qa": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.1667,
+        "fluency": 4.75,
+        "instructions": 5.0,
+        "overall": 3.9722,
+        "overall_ci95": [
+          3.7084,
+          4.2361
+        ],
+        "hallucination_rate": 0.625
+      },
+      "ur": {
+        "n": 36,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.6111,
+        "fluency": 3.2222,
+        "instructions": 4.8611,
+        "overall": 3.2315,
+        "overall_ci95": [
+          2.9815,
+          3.4908
+        ],
+        "hallucination_rate": 0.7222
+      },
+      "qa/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.4167,
+        "fluency": 4.5,
+        "instructions": 5.0,
+        "overall": 3.6389,
+        "overall_ci95": [
+          3.3889,
+          3.9445
+        ],
+        "hallucination_rate": 0.75
+      },
+      "factual": {
+        "n": 18,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.4444,
+        "fluency": 4.8333,
+        "instructions": 5.0,
+        "overall": 4.0926,
+        "overall_ci95": [
+          3.8148,
+          4.4074
+        ],
+        "hallucination_rate": 0.6111
+      },
+      "factual/ur": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.5556,
+        "fluency": 4.6667,
+        "instructions": 5.0,
+        "overall": 3.7408,
+        "overall_ci95": [
+          3.4445,
+          4.1111
+        ],
+        "hallucination_rate": 0.7778
+      },
+      "other": {
+        "n": 54,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 1.9057,
+        "fluency": 3.8491,
+        "instructions": 4.2453,
+        "overall": 3.3333,
+        "overall_ci95": [
+          3.1384,
+          3.5346
+        ],
+        "hallucination_rate": 0.7547
+      },
+      "other/ur": {
+        "n": 27,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.6296,
+        "fluency": 2.7407,
+        "instructions": 4.8148,
+        "overall": 3.0617,
+        "overall_ci95": [
+          2.7531,
+          3.3827
+        ],
+        "hallucination_rate": 0.7037
+      },
+      "en": {
+        "n": 36,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.4857,
+        "fluency": 5.0,
+        "instructions": 4.0,
+        "overall": 3.8286,
+        "overall_ci95": [
+          3.6286,
+          4.0476
+        ],
+        "hallucination_rate": 0.7143
+      },
+      "qa/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.9167,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.3056,
+        "overall_ci95": [
+          3.9722,
+          4.6389
+        ],
+        "hallucination_rate": 0.5
+      },
+      "factual/en": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 3.3333,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.4445,
+        "overall_ci95": [
+          4.0371,
+          4.8519
+        ],
+        "hallucination_rate": 0.4444
+      },
+      "other/en": {
+        "n": 27,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.1923,
+        "fluency": 5.0,
+        "instructions": 3.6538,
+        "overall": 3.6154,
+        "overall_ci95": [
+          3.4359,
+          3.7949
+        ],
+        "hallucination_rate": 0.8077
+      },
+      "summarization": {
+        "n": 24,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 3.0,
+        "fluency": 4.1739,
+        "instructions": 3.2609,
+        "overall": 3.4783,
+        "overall_ci95": [
+          3.116,
+          3.8406
+        ],
+        "hallucination_rate": 0.5217
+      },
+      "summarization/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.4167,
+        "fluency": 3.4167,
+        "instructions": 4.5833,
+        "overall": 3.4722,
+        "overall_ci95": [
+          2.8611,
+          4.0278
+        ],
+        "hallucination_rate": 0.4167
+      },
+      "summarization/en": {
+        "n": 12,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 3.6364,
+        "fluency": 5.0,
+        "instructions": 1.8182,
+        "overall": 3.4849,
+        "overall_ci95": [
+          3.1212,
+          3.9394
+        ],
+        "hallucination_rate": 0.6364
+      },
+      "translation": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 3.375,
+        "instructions": 5.0,
+        "overall": 3.125,
+        "overall_ci95": [
+          2.9028,
+          3.3473
+        ],
+        "hallucination_rate": 1.0
+      },
+      "translation/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 1.75,
+        "instructions": 5.0,
+        "overall": 2.5833,
+        "overall_ci95": [
+          2.4722,
+          2.6945
+        ],
+        "hallucination_rate": 1.0
+      },
+      "translation/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 3.6667,
+        "overall_ci95": [
+          3.6667,
+          3.6667
+        ],
+        "hallucination_rate": 1.0
+      }
+    },
+    "sft-direct-v4": {
+      "all": {
+        "n": 72,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.0563,
+        "fluency": 4.0141,
+        "instructions": 4.2958,
+        "overall": 3.4554,
+        "overall_ci95": [
+          3.2582,
+          3.6385
+        ],
+        "hallucination_rate": 0.7465
+      },
+      "qa": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.9583,
+        "fluency": 4.8333,
+        "instructions": 5.0,
+        "overall": 3.9306,
+        "overall_ci95": [
+          3.7222,
+          4.1528
+        ],
+        "hallucination_rate": 0.7917
+      },
+      "ur": {
+        "n": 36,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.5833,
+        "fluency": 3.1389,
+        "instructions": 4.6667,
+        "overall": 3.1296,
+        "overall_ci95": [
+          2.8333,
+          3.4167
+        ],
+        "hallucination_rate": 0.75
+      },
+      "qa/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 4.6667,
+        "instructions": 5.0,
+        "overall": 3.5556,
+        "overall_ci95": [
+          3.3889,
+          3.6667
+        ],
+        "hallucination_rate": 1.0
+      },
+      "factual": {
+        "n": 18,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.0,
+        "fluency": 4.8889,
+        "instructions": 5.0,
+        "overall": 3.963,
+        "overall_ci95": [
+          3.7037,
+          4.2408
+        ],
+        "hallucination_rate": 0.7778
+      },
+      "factual/ur": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 4.7778,
+        "instructions": 5.0,
+        "overall": 3.5926,
+        "overall_ci95": [
+          3.4445,
+          3.6667
+        ],
+        "hallucination_rate": 1.0
+      },
+      "other": {
+        "n": 54,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.0755,
+        "fluency": 3.717,
+        "instructions": 4.0566,
+        "overall": 3.283,
+        "overall_ci95": [
+          3.0629,
+          3.4843
+        ],
+        "hallucination_rate": 0.7358
+      },
+      "other/ur": {
+        "n": 27,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.7778,
+        "fluency": 2.5926,
+        "instructions": 4.5556,
+        "overall": 2.9753,
+        "overall_ci95": [
+          2.6049,
+          3.321
+        ],
+        "hallucination_rate": 0.6667
+      },
+      "en": {
+        "n": 36,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.5429,
+        "fluency": 4.9143,
+        "instructions": 3.9143,
+        "overall": 3.7905,
+        "overall_ci95": [
+          3.6,
+          4.0
+        ],
+        "hallucination_rate": 0.7429
+      },
+      "qa/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.9167,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.3056,
+        "overall_ci95": [
+          3.9723,
+          4.6389
+        ],
+        "hallucination_rate": 0.5833
+      },
+      "factual/en": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 3.0,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.3334,
+        "overall_ci95": [
+          3.926,
+          4.7037
+        ],
+        "hallucination_rate": 0.5556
+      },
+      "summarization": {
+        "n": 24,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 3.2609,
+        "fluency": 4.2174,
+        "instructions": 3.1739,
+        "overall": 3.5507,
+        "overall_ci95": [
+          3.2899,
+          3.8406
+        ],
+        "hallucination_rate": 0.4348
+      },
+      "summarization/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.75,
+        "fluency": 3.5,
+        "instructions": 4.6667,
+        "overall": 3.6389,
+        "overall_ci95": [
+          3.2222,
+          4.0833
+        ],
+        "hallucination_rate": 0.25
+      },
+      "other/en": {
+        "n": 27,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 2.3846,
+        "fluency": 4.8846,
+        "instructions": 3.5385,
+        "overall": 3.6026,
+        "overall_ci95": [
+          3.4231,
+          3.7821
+        ],
+        "hallucination_rate": 0.8077
+      },
+      "summarization/en": {
+        "n": 12,
+        "unparsed": 1,
+        "empty": 0,
+        "accuracy": 3.8182,
+        "fluency": 5.0,
+        "instructions": 1.5455,
+        "overall": 3.4546,
+        "overall_ci95": [
+          3.1818,
+          3.7879
+        ],
+        "hallucination_rate": 0.6364
+      },
+      "translation": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 3.0,
+        "instructions": 4.6667,
+        "overall": 2.8889,
+        "overall_ci95": [
+          2.5417,
+          3.1945
+        ],
+        "hallucination_rate": 1.0
+      },
+      "translation/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 1.25,
+        "instructions": 4.3333,
+        "overall": 2.1944,
+        "overall_ci95": [
+          1.8333,
+          2.4722
+        ],
+        "hallucination_rate": 1.0
+      },
+      "translation/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 4.75,
+        "instructions": 5.0,
+        "overall": 3.5834,
+        "overall_ci95": [
+          3.4167,
+          3.6667
+        ],
+        "hallucination_rate": 1.0
+      }
+    },
+    "sft-direct-v5": {
+      "all": {
+        "n": 72,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.5417,
+        "fluency": 4.0417,
+        "instructions": 4.2778,
+        "overall": 3.6204,
+        "overall_ci95": [
+          3.3843,
+          3.8472
+        ],
+        "hallucination_rate": 0.5972
+      },
+      "qa": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 3.5,
+        "fluency": 4.4167,
+        "instructions": 4.8333,
+        "overall": 4.25,
+        "overall_ci95": [
+          3.7917,
+          4.6528
+        ],
+        "hallucination_rate": 0.375
+      },
+      "en": {
+        "n": 36,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 3.0556,
+        "fluency": 5.0,
+        "instructions": 4.0,
+        "overall": 4.0185,
+        "overall_ci95": [
+          3.8056,
+          4.2593
+        ],
+        "hallucination_rate": 0.5278
+      },
+      "qa/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 4.3333,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 4.7778,
+        "overall_ci95": [
+          4.5,
+          5.0
+        ],
+        "hallucination_rate": 0.1667
+      },
+      "factual": {
+        "n": 18,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 4.1111,
+        "fluency": 4.6111,
+        "instructions": 4.7778,
+        "overall": 4.5,
+        "overall_ci95": [
+          3.9444,
+          4.9259
+        ],
+        "hallucination_rate": 0.2222
+      },
+      "factual/en": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 5.0,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 5.0,
+        "overall_ci95": [
+          5.0,
+          5.0
+        ],
+        "hallucination_rate": 0.0
+      },
+      "ur": {
+        "n": 36,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.0278,
+        "fluency": 3.0833,
+        "instructions": 4.5556,
+        "overall": 3.2222,
+        "overall_ci95": [
+          2.8704,
+          3.5741
+        ],
+        "hallucination_rate": 0.6667
+      },
+      "qa/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.6667,
+        "fluency": 3.8333,
+        "instructions": 4.6667,
+        "overall": 3.7222,
+        "overall_ci95": [
+          3.0,
+          4.3889
+        ],
+        "hallucination_rate": 0.5833
+      },
+      "factual/ur": {
+        "n": 9,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 3.2222,
+        "fluency": 4.2222,
+        "instructions": 4.5556,
+        "overall": 4.0,
+        "overall_ci95": [
+          3.0741,
+          4.8148
+        ],
+        "hallucination_rate": 0.4444
+      },
+      "other": {
+        "n": 54,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.0185,
+        "fluency": 3.8519,
+        "instructions": 4.1111,
+        "overall": 3.3272,
+        "overall_ci95": [
+          3.1173,
+          3.5432
+        ],
+        "hallucination_rate": 0.7222
+      },
+      "other/ur": {
+        "n": 27,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.6296,
+        "fluency": 2.7037,
+        "instructions": 4.5556,
+        "overall": 2.963,
+        "overall_ci95": [
+          2.6173,
+          3.284
+        ],
+        "hallucination_rate": 0.7407
+      },
+      "other/en": {
+        "n": 27,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.4074,
+        "fluency": 5.0,
+        "instructions": 3.6667,
+        "overall": 3.6914,
+        "overall_ci95": [
+          3.5062,
+          3.8642
+        ],
+        "hallucination_rate": 0.7037
+      },
+      "summarization": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 3.125,
+        "fluency": 3.9167,
+        "instructions": 3.1667,
+        "overall": 3.4028,
+        "overall_ci95": [
+          3.0139,
+          3.7639
+        ],
+        "hallucination_rate": 0.4167
+      },
+      "summarization/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 2.4167,
+        "fluency": 2.8333,
+        "instructions": 4.3333,
+        "overall": 3.1944,
+        "overall_ci95": [
+          2.5555,
+          3.7778
+        ],
+        "hallucination_rate": 0.4167
+      },
+      "summarization/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 3.8333,
+        "fluency": 5.0,
+        "instructions": 2.0,
+        "overall": 3.6111,
+        "overall_ci95": [
+          3.2778,
+          4.0
+        ],
+        "hallucination_rate": 0.4167
+      },
+      "translation": {
+        "n": 24,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 3.7917,
+        "instructions": 4.8333,
+        "overall": 3.2084,
+        "overall_ci95": [
+          2.9445,
+          3.4306
+        ],
+        "hallucination_rate": 1.0
+      },
+      "translation/ur": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 2.5833,
+        "instructions": 4.6667,
+        "overall": 2.75,
+        "overall_ci95": [
+          2.4167,
+          3.0833
+        ],
+        "hallucination_rate": 1.0
+      },
+      "translation/en": {
+        "n": 12,
+        "unparsed": 0,
+        "empty": 0,
+        "accuracy": 1.0,
+        "fluency": 5.0,
+        "instructions": 5.0,
+        "overall": 3.6667,
+        "overall_ci95": [
+          3.6667,
+          3.6667
+        ],
+        "hallucination_rate": 1.0
+      }
     }
   },
   "pairwise": {
@@ -738,6 +3361,50 @@
           "order_agreement_rate": 0.9167,
           "sign_test_p": 1.0
         },
+        "factual": {
+          "items": 18,
+          "wins": 1,
+          "ties": 13,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 17,
+          "win_rate": 0.0556,
+          "order_agreement_rate": 0.9444,
+          "sign_test_p": 0.375
+        },
+        "factual/ur": {
+          "items": 9,
+          "wins": 1,
+          "ties": 6,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 9,
+          "win_rate": 0.1111,
+          "order_agreement_rate": 1.0,
+          "sign_test_p": 1.0
+        },
+        "other": {
+          "items": 54,
+          "wins": 11,
+          "ties": 37,
+          "losses": 6,
+          "incomplete": 0,
+          "orders_agree": 39,
+          "win_rate": 0.2037,
+          "order_agreement_rate": 0.7222,
+          "sign_test_p": 0.332305908203125
+        },
+        "other/ur": {
+          "items": 27,
+          "wins": 9,
+          "ties": 17,
+          "losses": 1,
+          "incomplete": 0,
+          "orders_agree": 17,
+          "win_rate": 0.3333,
+          "order_agreement_rate": 0.6296,
+          "sign_test_p": 0.021484375
+        },
         "en": {
           "items": 36,
           "wins": 2,
@@ -759,6 +3426,28 @@
           "win_rate": 0.0833,
           "order_agreement_rate": 0.9167,
           "sign_test_p": 0.625
+        },
+        "factual/en": {
+          "items": 9,
+          "wins": 0,
+          "ties": 7,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 8,
+          "win_rate": 0.0,
+          "order_agreement_rate": 0.8889,
+          "sign_test_p": 0.5
+        },
+        "other/en": {
+          "items": 27,
+          "wins": 2,
+          "ties": 20,
+          "losses": 5,
+          "incomplete": 0,
+          "orders_agree": 22,
+          "win_rate": 0.0741,
+          "order_agreement_rate": 0.8148,
+          "sign_test_p": 0.453125
         },
         "summarization": {
           "items": 24,
@@ -825,6 +3514,1434 @@
           "win_rate": 0.0,
           "order_agreement_rate": 0.9167,
           "sign_test_p": 1.0
+        }
+      }
+    },
+    "cpt-sft-v2 vs sft-direct-v2": {
+      "first": "cpt-sft-v2",
+      "second": "sft-direct-v2",
+      "cells": {
+        "all": {
+          "items": 72,
+          "wins": 13,
+          "ties": 46,
+          "losses": 12,
+          "incomplete": 1,
+          "orders_agree": 61,
+          "win_rate": 0.1831,
+          "order_agreement_rate": 0.8592,
+          "sign_test_p": 1.0
+        },
+        "qa": {
+          "items": 24,
+          "wins": 5,
+          "ties": 13,
+          "losses": 6,
+          "incomplete": 0,
+          "orders_agree": 21,
+          "win_rate": 0.2083,
+          "order_agreement_rate": 0.875,
+          "sign_test_p": 1.0
+        },
+        "ur": {
+          "items": 36,
+          "wins": 6,
+          "ties": 24,
+          "losses": 6,
+          "incomplete": 0,
+          "orders_agree": 32,
+          "win_rate": 0.1667,
+          "order_agreement_rate": 0.8889,
+          "sign_test_p": 1.0
+        },
+        "qa/ur": {
+          "items": 12,
+          "wins": 1,
+          "ties": 9,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 10,
+          "win_rate": 0.0833,
+          "order_agreement_rate": 0.8333,
+          "sign_test_p": 1.0
+        },
+        "factual": {
+          "items": 18,
+          "wins": 2,
+          "ties": 10,
+          "losses": 6,
+          "incomplete": 0,
+          "orders_agree": 16,
+          "win_rate": 0.1111,
+          "order_agreement_rate": 0.8889,
+          "sign_test_p": 0.2890625
+        },
+        "factual/ur": {
+          "items": 9,
+          "wins": 0,
+          "ties": 7,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 8,
+          "win_rate": 0.0,
+          "order_agreement_rate": 0.8889,
+          "sign_test_p": 0.5
+        },
+        "other": {
+          "items": 54,
+          "wins": 11,
+          "ties": 36,
+          "losses": 6,
+          "incomplete": 1,
+          "orders_agree": 45,
+          "win_rate": 0.2075,
+          "order_agreement_rate": 0.8491,
+          "sign_test_p": 0.332305908203125
+        },
+        "other/ur": {
+          "items": 27,
+          "wins": 6,
+          "ties": 17,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 24,
+          "win_rate": 0.2222,
+          "order_agreement_rate": 0.8889,
+          "sign_test_p": 0.75390625
+        },
+        "en": {
+          "items": 36,
+          "wins": 7,
+          "ties": 22,
+          "losses": 6,
+          "incomplete": 1,
+          "orders_agree": 29,
+          "win_rate": 0.2,
+          "order_agreement_rate": 0.8286,
+          "sign_test_p": 1.0
+        },
+        "qa/en": {
+          "items": 12,
+          "wins": 4,
+          "ties": 4,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 11,
+          "win_rate": 0.3333,
+          "order_agreement_rate": 0.9167,
+          "sign_test_p": 1.0
+        },
+        "factual/en": {
+          "items": 9,
+          "wins": 2,
+          "ties": 3,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 8,
+          "win_rate": 0.2222,
+          "order_agreement_rate": 0.8889,
+          "sign_test_p": 0.6875
+        },
+        "other/en": {
+          "items": 27,
+          "wins": 5,
+          "ties": 19,
+          "losses": 2,
+          "incomplete": 1,
+          "orders_agree": 21,
+          "win_rate": 0.1923,
+          "order_agreement_rate": 0.8077,
+          "sign_test_p": 0.453125
+        },
+        "summarization": {
+          "items": 24,
+          "wins": 8,
+          "ties": 9,
+          "losses": 6,
+          "incomplete": 1,
+          "orders_agree": 16,
+          "win_rate": 0.3478,
+          "order_agreement_rate": 0.6957,
+          "sign_test_p": 0.79052734375
+        },
+        "summarization/ur": {
+          "items": 12,
+          "wins": 5,
+          "ties": 3,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 10,
+          "win_rate": 0.4167,
+          "order_agreement_rate": 0.8333,
+          "sign_test_p": 1.0
+        },
+        "summarization/en": {
+          "items": 12,
+          "wins": 3,
+          "ties": 6,
+          "losses": 2,
+          "incomplete": 1,
+          "orders_agree": 6,
+          "win_rate": 0.2727,
+          "order_agreement_rate": 0.5455,
+          "sign_test_p": 1.0
+        },
+        "translation": {
+          "items": 24,
+          "wins": 0,
+          "ties": 24,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 24,
+          "win_rate": 0.0,
+          "order_agreement_rate": 1.0,
+          "sign_test_p": null
+        },
+        "translation/ur": {
+          "items": 12,
+          "wins": 0,
+          "ties": 12,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 12,
+          "win_rate": 0.0,
+          "order_agreement_rate": 1.0,
+          "sign_test_p": null
+        },
+        "translation/en": {
+          "items": 12,
+          "wins": 0,
+          "ties": 12,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 12,
+          "win_rate": 0.0,
+          "order_agreement_rate": 1.0,
+          "sign_test_p": null
+        }
+      }
+    },
+    "cpt-sft-v3 vs sft-direct-v3": {
+      "first": "cpt-sft-v3",
+      "second": "sft-direct-v3",
+      "cells": {
+        "all": {
+          "items": 72,
+          "wins": 12,
+          "ties": 51,
+          "losses": 9,
+          "incomplete": 0,
+          "orders_agree": 62,
+          "win_rate": 0.1667,
+          "order_agreement_rate": 0.8611,
+          "sign_test_p": 0.6636238098144531
+        },
+        "qa": {
+          "items": 24,
+          "wins": 5,
+          "ties": 17,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 20,
+          "win_rate": 0.2083,
+          "order_agreement_rate": 0.8333,
+          "sign_test_p": 0.453125
+        },
+        "ur": {
+          "items": 36,
+          "wins": 8,
+          "ties": 23,
+          "losses": 5,
+          "incomplete": 0,
+          "orders_agree": 32,
+          "win_rate": 0.2222,
+          "order_agreement_rate": 0.8889,
+          "sign_test_p": 0.5810546875
+        },
+        "qa/ur": {
+          "items": 12,
+          "wins": 2,
+          "ties": 9,
+          "losses": 1,
+          "incomplete": 0,
+          "orders_agree": 11,
+          "win_rate": 0.1667,
+          "order_agreement_rate": 0.9167,
+          "sign_test_p": 1.0
+        },
+        "factual": {
+          "items": 18,
+          "wins": 3,
+          "ties": 13,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 17,
+          "win_rate": 0.1667,
+          "order_agreement_rate": 0.9444,
+          "sign_test_p": 1.0
+        },
+        "factual/ur": {
+          "items": 9,
+          "wins": 1,
+          "ties": 7,
+          "losses": 1,
+          "incomplete": 0,
+          "orders_agree": 9,
+          "win_rate": 0.1111,
+          "order_agreement_rate": 1.0,
+          "sign_test_p": 1.0
+        },
+        "other": {
+          "items": 54,
+          "wins": 9,
+          "ties": 38,
+          "losses": 7,
+          "incomplete": 0,
+          "orders_agree": 45,
+          "win_rate": 0.1667,
+          "order_agreement_rate": 0.8333,
+          "sign_test_p": 0.803619384765625
+        },
+        "other/ur": {
+          "items": 27,
+          "wins": 7,
+          "ties": 16,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 23,
+          "win_rate": 0.2593,
+          "order_agreement_rate": 0.8519,
+          "sign_test_p": 0.548828125
+        },
+        "en": {
+          "items": 36,
+          "wins": 4,
+          "ties": 28,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 30,
+          "win_rate": 0.1111,
+          "order_agreement_rate": 0.8333,
+          "sign_test_p": 1.0
+        },
+        "qa/en": {
+          "items": 12,
+          "wins": 3,
+          "ties": 8,
+          "losses": 1,
+          "incomplete": 0,
+          "orders_agree": 9,
+          "win_rate": 0.25,
+          "order_agreement_rate": 0.75,
+          "sign_test_p": 0.625
+        },
+        "factual/en": {
+          "items": 9,
+          "wins": 2,
+          "ties": 6,
+          "losses": 1,
+          "incomplete": 0,
+          "orders_agree": 8,
+          "win_rate": 0.2222,
+          "order_agreement_rate": 0.8889,
+          "sign_test_p": 1.0
+        },
+        "other/en": {
+          "items": 27,
+          "wins": 2,
+          "ties": 22,
+          "losses": 3,
+          "incomplete": 0,
+          "orders_agree": 22,
+          "win_rate": 0.0741,
+          "order_agreement_rate": 0.8148,
+          "sign_test_p": 1.0
+        },
+        "summarization": {
+          "items": 24,
+          "wins": 6,
+          "ties": 12,
+          "losses": 6,
+          "incomplete": 0,
+          "orders_agree": 20,
+          "win_rate": 0.25,
+          "order_agreement_rate": 0.8333,
+          "sign_test_p": 1.0
+        },
+        "summarization/ur": {
+          "items": 12,
+          "wins": 6,
+          "ties": 2,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 9,
+          "win_rate": 0.5,
+          "order_agreement_rate": 0.75,
+          "sign_test_p": 0.75390625
+        },
+        "summarization/en": {
+          "items": 12,
+          "wins": 0,
+          "ties": 10,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 11,
+          "win_rate": 0.0,
+          "order_agreement_rate": 0.9167,
+          "sign_test_p": 0.5
+        },
+        "translation": {
+          "items": 24,
+          "wins": 1,
+          "ties": 22,
+          "losses": 1,
+          "incomplete": 0,
+          "orders_agree": 22,
+          "win_rate": 0.0417,
+          "order_agreement_rate": 0.9167,
+          "sign_test_p": 1.0
+        },
+        "translation/ur": {
+          "items": 12,
+          "wins": 0,
+          "ties": 12,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 12,
+          "win_rate": 0.0,
+          "order_agreement_rate": 1.0,
+          "sign_test_p": null
+        },
+        "translation/en": {
+          "items": 12,
+          "wins": 1,
+          "ties": 10,
+          "losses": 1,
+          "incomplete": 0,
+          "orders_agree": 10,
+          "win_rate": 0.0833,
+          "order_agreement_rate": 0.8333,
+          "sign_test_p": 1.0
+        }
+      }
+    },
+    "cpt2-sft-v3 vs cpt-sft-v3": {
+      "first": "cpt2-sft-v3",
+      "second": "cpt-sft-v3",
+      "cells": {
+        "all": {
+          "items": 72,
+          "wins": 19,
+          "ties": 44,
+          "losses": 9,
+          "incomplete": 0,
+          "orders_agree": 56,
+          "win_rate": 0.2639,
+          "order_agreement_rate": 0.7778,
+          "sign_test_p": 0.08715855330228806
+        },
+        "qa": {
+          "items": 24,
+          "wins": 6,
+          "ties": 13,
+          "losses": 5,
+          "incomplete": 0,
+          "orders_agree": 19,
+          "win_rate": 0.25,
+          "order_agreement_rate": 0.7917,
+          "sign_test_p": 1.0
+        },
+        "en": {
+          "items": 36,
+          "wins": 8,
+          "ties": 21,
+          "losses": 7,
+          "incomplete": 0,
+          "orders_agree": 27,
+          "win_rate": 0.2222,
+          "order_agreement_rate": 0.75,
+          "sign_test_p": 1.0
+        },
+        "qa/en": {
+          "items": 12,
+          "wins": 2,
+          "ties": 5,
+          "losses": 5,
+          "incomplete": 0,
+          "orders_agree": 10,
+          "win_rate": 0.1667,
+          "order_agreement_rate": 0.8333,
+          "sign_test_p": 0.453125
+        },
+        "factual": {
+          "items": 18,
+          "wins": 2,
+          "ties": 12,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 16,
+          "win_rate": 0.1111,
+          "order_agreement_rate": 0.8889,
+          "sign_test_p": 0.6875
+        },
+        "factual/en": {
+          "items": 9,
+          "wins": 1,
+          "ties": 4,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 7,
+          "win_rate": 0.1111,
+          "order_agreement_rate": 0.7778,
+          "sign_test_p": 0.375
+        },
+        "ur": {
+          "items": 36,
+          "wins": 11,
+          "ties": 23,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 29,
+          "win_rate": 0.3056,
+          "order_agreement_rate": 0.8056,
+          "sign_test_p": 0.0224609375
+        },
+        "qa/ur": {
+          "items": 12,
+          "wins": 4,
+          "ties": 8,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 9,
+          "win_rate": 0.3333,
+          "order_agreement_rate": 0.75,
+          "sign_test_p": 0.125
+        },
+        "factual/ur": {
+          "items": 9,
+          "wins": 1,
+          "ties": 8,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 9,
+          "win_rate": 0.1111,
+          "order_agreement_rate": 1.0,
+          "sign_test_p": 1.0
+        },
+        "other": {
+          "items": 54,
+          "wins": 17,
+          "ties": 32,
+          "losses": 5,
+          "incomplete": 0,
+          "orders_agree": 40,
+          "win_rate": 0.3148,
+          "order_agreement_rate": 0.7407,
+          "sign_test_p": 0.01690053939819336
+        },
+        "other/ur": {
+          "items": 27,
+          "wins": 10,
+          "ties": 15,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 20,
+          "win_rate": 0.3704,
+          "order_agreement_rate": 0.7407,
+          "sign_test_p": 0.03857421875
+        },
+        "other/en": {
+          "items": 27,
+          "wins": 7,
+          "ties": 17,
+          "losses": 3,
+          "incomplete": 0,
+          "orders_agree": 20,
+          "win_rate": 0.2593,
+          "order_agreement_rate": 0.7407,
+          "sign_test_p": 0.34375
+        },
+        "summarization": {
+          "items": 24,
+          "wins": 11,
+          "ties": 9,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 15,
+          "win_rate": 0.4583,
+          "order_agreement_rate": 0.625,
+          "sign_test_p": 0.11846923828125
+        },
+        "summarization/ur": {
+          "items": 12,
+          "wins": 6,
+          "ties": 4,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 9,
+          "win_rate": 0.5,
+          "order_agreement_rate": 0.75,
+          "sign_test_p": 0.2890625
+        },
+        "summarization/en": {
+          "items": 12,
+          "wins": 5,
+          "ties": 5,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 6,
+          "win_rate": 0.4167,
+          "order_agreement_rate": 0.5,
+          "sign_test_p": 0.453125
+        },
+        "translation": {
+          "items": 24,
+          "wins": 2,
+          "ties": 22,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 22,
+          "win_rate": 0.0833,
+          "order_agreement_rate": 0.9167,
+          "sign_test_p": 0.5
+        },
+        "translation/ur": {
+          "items": 12,
+          "wins": 1,
+          "ties": 11,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 11,
+          "win_rate": 0.0833,
+          "order_agreement_rate": 0.9167,
+          "sign_test_p": 1.0
+        },
+        "translation/en": {
+          "items": 12,
+          "wins": 1,
+          "ties": 11,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 11,
+          "win_rate": 0.0833,
+          "order_agreement_rate": 0.9167,
+          "sign_test_p": 1.0
+        }
+      }
+    },
+    "cpt2-sft-v4 vs cpt2-sft-v3": {
+      "first": "cpt2-sft-v4",
+      "second": "cpt2-sft-v3",
+      "cells": {
+        "all": {
+          "items": 72,
+          "wins": 12,
+          "ties": 50,
+          "losses": 10,
+          "incomplete": 0,
+          "orders_agree": 54,
+          "win_rate": 0.1667,
+          "order_agreement_rate": 0.75,
+          "sign_test_p": 0.8318119049072266
+        },
+        "qa": {
+          "items": 24,
+          "wins": 2,
+          "ties": 18,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 23,
+          "win_rate": 0.0833,
+          "order_agreement_rate": 0.9583,
+          "sign_test_p": 0.6875
+        },
+        "en": {
+          "items": 36,
+          "wins": 7,
+          "ties": 25,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 26,
+          "win_rate": 0.1944,
+          "order_agreement_rate": 0.7222,
+          "sign_test_p": 0.548828125
+        },
+        "qa/en": {
+          "items": 12,
+          "wins": 2,
+          "ties": 8,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 12,
+          "win_rate": 0.1667,
+          "order_agreement_rate": 1.0,
+          "sign_test_p": 1.0
+        },
+        "factual": {
+          "items": 18,
+          "wins": 2,
+          "ties": 14,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 18,
+          "win_rate": 0.1111,
+          "order_agreement_rate": 1.0,
+          "sign_test_p": 1.0
+        },
+        "factual/en": {
+          "items": 9,
+          "wins": 2,
+          "ties": 6,
+          "losses": 1,
+          "incomplete": 0,
+          "orders_agree": 9,
+          "win_rate": 0.2222,
+          "order_agreement_rate": 1.0,
+          "sign_test_p": 1.0
+        },
+        "ur": {
+          "items": 36,
+          "wins": 5,
+          "ties": 25,
+          "losses": 6,
+          "incomplete": 0,
+          "orders_agree": 28,
+          "win_rate": 0.1389,
+          "order_agreement_rate": 0.7778,
+          "sign_test_p": 1.0
+        },
+        "qa/ur": {
+          "items": 12,
+          "wins": 0,
+          "ties": 10,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 11,
+          "win_rate": 0.0,
+          "order_agreement_rate": 0.9167,
+          "sign_test_p": 0.5
+        },
+        "factual/ur": {
+          "items": 9,
+          "wins": 0,
+          "ties": 8,
+          "losses": 1,
+          "incomplete": 0,
+          "orders_agree": 9,
+          "win_rate": 0.0,
+          "order_agreement_rate": 1.0,
+          "sign_test_p": 1.0
+        },
+        "other": {
+          "items": 54,
+          "wins": 10,
+          "ties": 36,
+          "losses": 8,
+          "incomplete": 0,
+          "orders_agree": 36,
+          "win_rate": 0.1852,
+          "order_agreement_rate": 0.6667,
+          "sign_test_p": 0.8145294189453125
+        },
+        "other/ur": {
+          "items": 27,
+          "wins": 5,
+          "ties": 17,
+          "losses": 5,
+          "incomplete": 0,
+          "orders_agree": 19,
+          "win_rate": 0.1852,
+          "order_agreement_rate": 0.7037,
+          "sign_test_p": 1.0
+        },
+        "other/en": {
+          "items": 27,
+          "wins": 5,
+          "ties": 19,
+          "losses": 3,
+          "incomplete": 0,
+          "orders_agree": 17,
+          "win_rate": 0.1852,
+          "order_agreement_rate": 0.6296,
+          "sign_test_p": 0.7265625
+        },
+        "summarization": {
+          "items": 24,
+          "wins": 5,
+          "ties": 14,
+          "losses": 5,
+          "incomplete": 0,
+          "orders_agree": 14,
+          "win_rate": 0.2083,
+          "order_agreement_rate": 0.5833,
+          "sign_test_p": 1.0
+        },
+        "summarization/ur": {
+          "items": 12,
+          "wins": 4,
+          "ties": 5,
+          "losses": 3,
+          "incomplete": 0,
+          "orders_agree": 7,
+          "win_rate": 0.3333,
+          "order_agreement_rate": 0.5833,
+          "sign_test_p": 1.0
+        },
+        "summarization/en": {
+          "items": 12,
+          "wins": 1,
+          "ties": 9,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 7,
+          "win_rate": 0.0833,
+          "order_agreement_rate": 0.5833,
+          "sign_test_p": 1.0
+        },
+        "translation": {
+          "items": 24,
+          "wins": 5,
+          "ties": 18,
+          "losses": 1,
+          "incomplete": 0,
+          "orders_agree": 17,
+          "win_rate": 0.2083,
+          "order_agreement_rate": 0.7083,
+          "sign_test_p": 0.21875
+        },
+        "translation/ur": {
+          "items": 12,
+          "wins": 1,
+          "ties": 10,
+          "losses": 1,
+          "incomplete": 0,
+          "orders_agree": 10,
+          "win_rate": 0.0833,
+          "order_agreement_rate": 0.8333,
+          "sign_test_p": 1.0
+        },
+        "translation/en": {
+          "items": 12,
+          "wins": 4,
+          "ties": 8,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 7,
+          "win_rate": 0.3333,
+          "order_agreement_rate": 0.5833,
+          "sign_test_p": 0.125
+        }
+      }
+    },
+    "cpt2-sft-v4 vs sft-direct-v4": {
+      "first": "cpt2-sft-v4",
+      "second": "sft-direct-v4",
+      "cells": {
+        "all": {
+          "items": 72,
+          "wins": 27,
+          "ties": 34,
+          "losses": 10,
+          "incomplete": 1,
+          "orders_agree": 55,
+          "win_rate": 0.3803,
+          "order_agreement_rate": 0.7746,
+          "sign_test_p": 0.007632078602910042
+        },
+        "qa": {
+          "items": 24,
+          "wins": 4,
+          "ties": 16,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 21,
+          "win_rate": 0.1667,
+          "order_agreement_rate": 0.875,
+          "sign_test_p": 1.0
+        },
+        "en": {
+          "items": 36,
+          "wins": 14,
+          "ties": 15,
+          "losses": 7,
+          "incomplete": 0,
+          "orders_agree": 26,
+          "win_rate": 0.3889,
+          "order_agreement_rate": 0.7222,
+          "sign_test_p": 0.18924713134765625
+        },
+        "qa/en": {
+          "items": 12,
+          "wins": 1,
+          "ties": 7,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 11,
+          "win_rate": 0.0833,
+          "order_agreement_rate": 0.9167,
+          "sign_test_p": 0.375
+        },
+        "factual": {
+          "items": 18,
+          "wins": 3,
+          "ties": 13,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 16,
+          "win_rate": 0.1667,
+          "order_agreement_rate": 0.8889,
+          "sign_test_p": 1.0
+        },
+        "factual/en": {
+          "items": 9,
+          "wins": 1,
+          "ties": 6,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 8,
+          "win_rate": 0.1111,
+          "order_agreement_rate": 0.8889,
+          "sign_test_p": 1.0
+        },
+        "ur": {
+          "items": 36,
+          "wins": 13,
+          "ties": 19,
+          "losses": 3,
+          "incomplete": 1,
+          "orders_agree": 29,
+          "win_rate": 0.3714,
+          "order_agreement_rate": 0.8286,
+          "sign_test_p": 0.021270751953125
+        },
+        "qa/ur": {
+          "items": 12,
+          "wins": 3,
+          "ties": 9,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 10,
+          "win_rate": 0.25,
+          "order_agreement_rate": 0.8333,
+          "sign_test_p": 0.25
+        },
+        "factual/ur": {
+          "items": 9,
+          "wins": 2,
+          "ties": 7,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 8,
+          "win_rate": 0.2222,
+          "order_agreement_rate": 0.8889,
+          "sign_test_p": 0.5
+        },
+        "other": {
+          "items": 54,
+          "wins": 24,
+          "ties": 21,
+          "losses": 8,
+          "incomplete": 1,
+          "orders_agree": 39,
+          "win_rate": 0.4528,
+          "order_agreement_rate": 0.7358,
+          "sign_test_p": 0.0070003666914999485
+        },
+        "other/ur": {
+          "items": 27,
+          "wins": 11,
+          "ties": 12,
+          "losses": 3,
+          "incomplete": 1,
+          "orders_agree": 21,
+          "win_rate": 0.4231,
+          "order_agreement_rate": 0.8077,
+          "sign_test_p": 0.057373046875
+        },
+        "other/en": {
+          "items": 27,
+          "wins": 13,
+          "ties": 9,
+          "losses": 5,
+          "incomplete": 0,
+          "orders_agree": 18,
+          "win_rate": 0.4815,
+          "order_agreement_rate": 0.6667,
+          "sign_test_p": 0.09625244140625
+        },
+        "summarization": {
+          "items": 24,
+          "wins": 14,
+          "ties": 3,
+          "losses": 6,
+          "incomplete": 1,
+          "orders_agree": 13,
+          "win_rate": 0.6087,
+          "order_agreement_rate": 0.5652,
+          "sign_test_p": 0.11531829833984375
+        },
+        "summarization/ur": {
+          "items": 12,
+          "wins": 8,
+          "ties": 0,
+          "losses": 3,
+          "incomplete": 1,
+          "orders_agree": 8,
+          "win_rate": 0.7273,
+          "order_agreement_rate": 0.7273,
+          "sign_test_p": 0.2265625
+        },
+        "summarization/en": {
+          "items": 12,
+          "wins": 6,
+          "ties": 3,
+          "losses": 3,
+          "incomplete": 0,
+          "orders_agree": 5,
+          "win_rate": 0.5,
+          "order_agreement_rate": 0.4167,
+          "sign_test_p": 0.5078125
+        },
+        "translation": {
+          "items": 24,
+          "wins": 9,
+          "ties": 15,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 21,
+          "win_rate": 0.375,
+          "order_agreement_rate": 0.875,
+          "sign_test_p": 0.00390625
+        },
+        "translation/ur": {
+          "items": 12,
+          "wins": 2,
+          "ties": 10,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 11,
+          "win_rate": 0.1667,
+          "order_agreement_rate": 0.9167,
+          "sign_test_p": 0.5
+        },
+        "translation/en": {
+          "items": 12,
+          "wins": 7,
+          "ties": 5,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 10,
+          "win_rate": 0.5833,
+          "order_agreement_rate": 0.8333,
+          "sign_test_p": 0.015625
+        }
+      }
+    },
+    "cpt2-sft-v5 vs cpt2-sft-v3": {
+      "first": "cpt2-sft-v5",
+      "second": "cpt2-sft-v3",
+      "cells": {
+        "all": {
+          "items": 72,
+          "wins": 19,
+          "ties": 42,
+          "losses": 11,
+          "incomplete": 0,
+          "orders_agree": 57,
+          "win_rate": 0.2639,
+          "order_agreement_rate": 0.7917,
+          "sign_test_p": 0.20048842206597328
+        },
+        "qa": {
+          "items": 24,
+          "wins": 14,
+          "ties": 7,
+          "losses": 3,
+          "incomplete": 0,
+          "orders_agree": 19,
+          "win_rate": 0.5833,
+          "order_agreement_rate": 0.7917,
+          "sign_test_p": 0.012725830078125
+        },
+        "en": {
+          "items": 36,
+          "wins": 8,
+          "ties": 23,
+          "losses": 5,
+          "incomplete": 0,
+          "orders_agree": 27,
+          "win_rate": 0.2222,
+          "order_agreement_rate": 0.75,
+          "sign_test_p": 0.5810546875
+        },
+        "qa/en": {
+          "items": 12,
+          "wins": 7,
+          "ties": 3,
+          "losses": 2,
+          "incomplete": 0,
+          "orders_agree": 8,
+          "win_rate": 0.5833,
+          "order_agreement_rate": 0.6667,
+          "sign_test_p": 0.1796875
+        },
+        "factual": {
+          "items": 18,
+          "wins": 13,
+          "ties": 4,
+          "losses": 1,
+          "incomplete": 0,
+          "orders_agree": 16,
+          "win_rate": 0.7222,
+          "order_agreement_rate": 0.8889,
+          "sign_test_p": 0.0018310546875
+        },
+        "factual/en": {
+          "items": 9,
+          "wins": 6,
+          "ties": 2,
+          "losses": 1,
+          "incomplete": 0,
+          "orders_agree": 7,
+          "win_rate": 0.6667,
+          "order_agreement_rate": 0.7778,
+          "sign_test_p": 0.125
+        },
+        "ur": {
+          "items": 36,
+          "wins": 11,
+          "ties": 19,
+          "losses": 6,
+          "incomplete": 0,
+          "orders_agree": 30,
+          "win_rate": 0.3056,
+          "order_agreement_rate": 0.8333,
+          "sign_test_p": 0.332305908203125
+        },
+        "qa/ur": {
+          "items": 12,
+          "wins": 7,
+          "ties": 4,
+          "losses": 1,
+          "incomplete": 0,
+          "orders_agree": 11,
+          "win_rate": 0.5833,
+          "order_agreement_rate": 0.9167,
+          "sign_test_p": 0.0703125
+        },
+        "factual/ur": {
+          "items": 9,
+          "wins": 7,
+          "ties": 2,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 9,
+          "win_rate": 0.7778,
+          "order_agreement_rate": 1.0,
+          "sign_test_p": 0.015625
+        },
+        "other": {
+          "items": 54,
+          "wins": 6,
+          "ties": 38,
+          "losses": 10,
+          "incomplete": 0,
+          "orders_agree": 41,
+          "win_rate": 0.1111,
+          "order_agreement_rate": 0.7593,
+          "sign_test_p": 0.454498291015625
+        },
+        "other/ur": {
+          "items": 27,
+          "wins": 4,
+          "ties": 17,
+          "losses": 6,
+          "incomplete": 0,
+          "orders_agree": 21,
+          "win_rate": 0.1481,
+          "order_agreement_rate": 0.7778,
+          "sign_test_p": 0.75390625
+        },
+        "other/en": {
+          "items": 27,
+          "wins": 2,
+          "ties": 21,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 20,
+          "win_rate": 0.0741,
+          "order_agreement_rate": 0.7407,
+          "sign_test_p": 0.6875
+        },
+        "summarization": {
+          "items": 24,
+          "wins": 4,
+          "ties": 13,
+          "losses": 7,
+          "incomplete": 0,
+          "orders_agree": 17,
+          "win_rate": 0.1667,
+          "order_agreement_rate": 0.7083,
+          "sign_test_p": 0.548828125
+        },
+        "summarization/ur": {
+          "items": 12,
+          "wins": 4,
+          "ties": 4,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 8,
+          "win_rate": 0.3333,
+          "order_agreement_rate": 0.6667,
+          "sign_test_p": 1.0
+        },
+        "summarization/en": {
+          "items": 12,
+          "wins": 0,
+          "ties": 9,
+          "losses": 3,
+          "incomplete": 0,
+          "orders_agree": 9,
+          "win_rate": 0.0,
+          "order_agreement_rate": 0.75,
+          "sign_test_p": 0.25
+        },
+        "translation": {
+          "items": 24,
+          "wins": 1,
+          "ties": 22,
+          "losses": 1,
+          "incomplete": 0,
+          "orders_agree": 21,
+          "win_rate": 0.0417,
+          "order_agreement_rate": 0.875,
+          "sign_test_p": 1.0
+        },
+        "translation/ur": {
+          "items": 12,
+          "wins": 0,
+          "ties": 11,
+          "losses": 1,
+          "incomplete": 0,
+          "orders_agree": 11,
+          "win_rate": 0.0,
+          "order_agreement_rate": 0.9167,
+          "sign_test_p": 1.0
+        },
+        "translation/en": {
+          "items": 12,
+          "wins": 1,
+          "ties": 11,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 10,
+          "win_rate": 0.0833,
+          "order_agreement_rate": 0.8333,
+          "sign_test_p": 1.0
+        }
+      }
+    },
+    "cpt2-sft-v5 vs sft-direct-v5": {
+      "first": "cpt2-sft-v5",
+      "second": "sft-direct-v5",
+      "cells": {
+        "all": {
+          "items": 72,
+          "wins": 23,
+          "ties": 42,
+          "losses": 7,
+          "incomplete": 0,
+          "orders_agree": 65,
+          "win_rate": 0.3194,
+          "order_agreement_rate": 0.9028,
+          "sign_test_p": 0.005222879350185394
+        },
+        "qa": {
+          "items": 24,
+          "wins": 7,
+          "ties": 17,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 23,
+          "win_rate": 0.2917,
+          "order_agreement_rate": 0.9583,
+          "sign_test_p": 0.015625
+        },
+        "en": {
+          "items": 36,
+          "wins": 10,
+          "ties": 22,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 31,
+          "win_rate": 0.2778,
+          "order_agreement_rate": 0.8611,
+          "sign_test_p": 0.1795654296875
+        },
+        "qa/en": {
+          "items": 12,
+          "wins": 3,
+          "ties": 9,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 11,
+          "win_rate": 0.25,
+          "order_agreement_rate": 0.9167,
+          "sign_test_p": 0.25
+        },
+        "factual": {
+          "items": 18,
+          "wins": 3,
+          "ties": 15,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 18,
+          "win_rate": 0.1667,
+          "order_agreement_rate": 1.0,
+          "sign_test_p": 0.25
+        },
+        "factual/en": {
+          "items": 9,
+          "wins": 0,
+          "ties": 9,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 9,
+          "win_rate": 0.0,
+          "order_agreement_rate": 1.0,
+          "sign_test_p": null
+        },
+        "ur": {
+          "items": 36,
+          "wins": 13,
+          "ties": 20,
+          "losses": 3,
+          "incomplete": 0,
+          "orders_agree": 34,
+          "win_rate": 0.3611,
+          "order_agreement_rate": 0.9444,
+          "sign_test_p": 0.021270751953125
+        },
+        "qa/ur": {
+          "items": 12,
+          "wins": 4,
+          "ties": 8,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 12,
+          "win_rate": 0.3333,
+          "order_agreement_rate": 1.0,
+          "sign_test_p": 0.125
+        },
+        "factual/ur": {
+          "items": 9,
+          "wins": 3,
+          "ties": 6,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 9,
+          "win_rate": 0.3333,
+          "order_agreement_rate": 1.0,
+          "sign_test_p": 0.25
+        },
+        "other": {
+          "items": 54,
+          "wins": 20,
+          "ties": 27,
+          "losses": 7,
+          "incomplete": 0,
+          "orders_agree": 47,
+          "win_rate": 0.3704,
+          "order_agreement_rate": 0.8704,
+          "sign_test_p": 0.0191572904586792
+        },
+        "other/ur": {
+          "items": 27,
+          "wins": 10,
+          "ties": 14,
+          "losses": 3,
+          "incomplete": 0,
+          "orders_agree": 25,
+          "win_rate": 0.3704,
+          "order_agreement_rate": 0.9259,
+          "sign_test_p": 0.09228515625
+        },
+        "other/en": {
+          "items": 27,
+          "wins": 10,
+          "ties": 13,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 22,
+          "win_rate": 0.3704,
+          "order_agreement_rate": 0.8148,
+          "sign_test_p": 0.1795654296875
+        },
+        "summarization": {
+          "items": 24,
+          "wins": 11,
+          "ties": 6,
+          "losses": 7,
+          "incomplete": 0,
+          "orders_agree": 20,
+          "win_rate": 0.4583,
+          "order_agreement_rate": 0.8333,
+          "sign_test_p": 0.480682373046875
+        },
+        "summarization/ur": {
+          "items": 12,
+          "wins": 8,
+          "ties": 1,
+          "losses": 3,
+          "incomplete": 0,
+          "orders_agree": 11,
+          "win_rate": 0.6667,
+          "order_agreement_rate": 0.9167,
+          "sign_test_p": 0.2265625
+        },
+        "summarization/en": {
+          "items": 12,
+          "wins": 3,
+          "ties": 5,
+          "losses": 4,
+          "incomplete": 0,
+          "orders_agree": 9,
+          "win_rate": 0.25,
+          "order_agreement_rate": 0.75,
+          "sign_test_p": 1.0
+        },
+        "translation": {
+          "items": 24,
+          "wins": 5,
+          "ties": 19,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 22,
+          "win_rate": 0.2083,
+          "order_agreement_rate": 0.9167,
+          "sign_test_p": 0.0625
+        },
+        "translation/ur": {
+          "items": 12,
+          "wins": 1,
+          "ties": 11,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 11,
+          "win_rate": 0.0833,
+          "order_agreement_rate": 0.9167,
+          "sign_test_p": 1.0
+        },
+        "translation/en": {
+          "items": 12,
+          "wins": 4,
+          "ties": 8,
+          "losses": 0,
+          "incomplete": 0,
+          "orders_agree": 11,
+          "win_rate": 0.3333,
+          "order_agreement_rate": 0.9167,
+          "sign_test_p": 0.125
         }
       }
     }

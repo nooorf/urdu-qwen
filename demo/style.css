@@ -1,0 +1,637 @@
+/* The look of the chat demo (demo/app.py).
+
+   Two moods, switched by data-mood on <html> (demo/ui.js): "ink" (default, warm black) and "paper" (cream).
+   Every colour is a --gf-* property defined here; the Gradio theme (app.theme) points Gradio's own variables at
+   them, so both moods and both of Gradio's light/dark modes give the same page.
+   Palette: bone on warm black, one accent (marigold) for what the user does, and firozi (the turquoise of
+   Multani tiles) for the model's state. The 8-point star is the motif: logo, avatar and the lattice behind the
+   masthead. No Urdu text lives in this file.
+
+   Gradio serves this file twice: as written, and again with every selector prefixed by its own container
+   classes. The prefixed copy of a rule that starts at :root matches nothing, and the prefixed copy of any other
+   rule outranks it. So a mood changes --gf-* properties and nothing else (never ":root[data-mood] .x"), and no
+   selector list sits inside :is(), which the prefixing splits at the commas. Inside @media only the prefixed copy
+   is served: a rule there has to name something inside the page's content (.gf-*, #gf-*), never the container,
+   html or :root. */
+
+:root {
+  color-scheme: dark;
+  --gf-bg: #0d0b09;
+  --gf-surface: #171411;
+  --gf-surface-2: #1f1b17;
+  --gf-surface-3: #29241e;
+  --gf-line: #2c2721;
+  --gf-line-strong: #40382e;
+  --gf-text: #f3ecdd;
+  --gf-muted: #a59c8d;
+  --gf-faint: #6f685d;
+  --gf-accent: #f5a623;
+  --gf-accent-hi: #ffc04d;
+  --gf-accent-ink: #1a1204;
+  --gf-accent-text: #f5a623;
+  --gf-accent-soft: rgba(245, 166, 35, 0.14);
+  --gf-firozi: #37c4b5;
+  --gf-danger: #f0604a;
+  --gf-glow: rgba(245, 166, 35, 0.10);
+  --gf-lattice: 0.17;
+  --gf-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.85);
+  --gf-show-sun: block;
+  --gf-show-moon: none;
+
+  --gf-sans: "Hanken Grotesk", "GF System Latin", "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Noto Naskh Arabic",
+             "Geeza Pro", ui-sans-serif, system-ui, sans-serif;
+  --gf-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Noto Naskh Arabic", "Geeza Pro", "Hanken Grotesk",
+             "GF System Latin", serif;
+  --gf-serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --gf-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+:root[data-mood="paper"] {
+  color-scheme: light;
+  --gf-bg: #f4eee2;
+  --gf-surface: #fffcf6;
+  --gf-surface-2: #f8f2e7;
+  --gf-surface-3: #efe7d8;
+  --gf-line: #e2d8c5;
+  --gf-line-strong: #cdc1aa;
+  --gf-text: #1d1a15;
+  --gf-muted: #6a6354;
+  --gf-faint: #9b927f;
+  --gf-accent: #f2a21c;
+  --gf-accent-hi: #f7b440;
+  --gf-accent-ink: #1a1204;
+  --gf-accent-text: #a05a00;
+  --gf-accent-soft: rgba(224, 142, 11, 0.16);
+  --gf-firozi: #0e8a7d;
+  --gf-danger: #c8432b;
+  --gf-glow: rgba(242, 162, 28, 0.16);
+  --gf-lattice: 0.30;
+  --gf-shadow: 0 24px 50px -30px rgba(74, 54, 20, 0.45);
+  --gf-show-sun: none;
+  --gf-show-moon: block;
+}
+
+/* The system's own sans, for Latin letters only: without it an offline page would fall through to the Nastaliq
+   font's Latin glyphs, or take Urdu from a system font that draws it in Naskh. */
+@font-face {
+  font-family: "GF System Latin";
+  src: local("Segoe UI"), local("Helvetica Neue"), local("Roboto"), local("Ubuntu"), local("Noto Sans"),
+       local("DejaVu Sans"), local("Arial");
+  unicode-range: U+0000-052F, U+1E00-1FFF, U+2000-22FF;
+}
+
+/* ---------------------------------------------------------------- page */
+
+html, body { background: var(--gf-bg); }
+
+body {
+  background-image: radial-gradient(1000px 460px at 84% -10%, var(--gf-glow), transparent 70%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.gradio-container {
+  --font: var(--gf-sans);
+  --font-mono: var(--gf-mono);
+  position: relative;
+  max-width: 920px !important;
+  min-width: 0 !important;
+  margin-inline: auto !important;
+  padding: 0 clamp(14px, 3.6vw, 22px) clamp(16px, 2.4vw, 22px) !important;      /* no @media: see the note above */
+  background: transparent !important;
+  color: var(--gf-text);
+  font-family: var(--gf-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* The star-and-cross lattice, in the accent colour, fading out from the top right corner. */
+.gradio-container::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 440px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--gf-accent);
+  opacity: var(--gf-lattice);
+  -webkit-mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M96 48L81.9 62.1L81.9 81.9L62.1 81.9L48 96L33.9 81.9L14.1 81.9L14.1 62.1L0 48L14.1 33.9L14.1 14.1L33.9 14.1L48 0L62.1 14.1L81.9 14.1L81.9 33.9Z' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 58% 100% at 88% 0%, #000 0%, rgba(0, 0, 0, 0.55) 35%, transparent 72%);
+  -webkit-mask-size: 96px 96px, 100% 100%;
+  -webkit-mask-composite: source-in;
+  mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M96 48L81.9 62.1L81.9 81.9L62.1 81.9L48 96L33.9 81.9L14.1 81.9L14.1 62.1L0 48L14.1 33.9L14.1 14.1L33.9 14.1L48 0L62.1 14.1L81.9 14.1L81.9 33.9Z' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 58% 100% at 88% 0%, #000 0%, rgba(0, 0, 0, 0.55) 35%, transparent 72%);
+  mask-size: 96px 96px, 100% 100%;
+  mask-composite: intersect;
+}
+
+.gradio-container > * { position: relative; z-index: 1; }
+.gradio-container > .main { padding: 0 !important; gap: 0; }
+
+::selection { background: var(--gf-accent); color: var(--gf-accent-ink); }
+
+.gradio-container * { scrollbar-width: thin; scrollbar-color: var(--gf-line-strong) transparent; }
+.gradio-container *::-webkit-scrollbar { width: 8px; height: 8px; }
+.gradio-container *::-webkit-scrollbar-thumb { background: var(--gf-line-strong); border-radius: 8px; }
+.gradio-container *::-webkit-scrollbar-track { background: transparent; }
+
+/* Blocks that only hold our own HTML take no frame of their own. */
+#gf-mast, #gf-foot {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+/* ---------------------------------------------------------------- masthead */
+
+.gf-mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 30px 2px 18px;
+  border-bottom: 1px solid var(--gf-line);
+}
+
+.gf-brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
+
+.gf-star { flex: none; width: 46px; height: 46px; color: var(--gf-accent); transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.gf-star .gf-star-core { fill: var(--gf-firozi); stroke: none; }
+.gf-brand:hover .gf-star { transform: rotate(45deg); }
+
+.gf-word { display: flex; align-items: baseline; gap: 14px; line-height: 1; white-space: nowrap; }
+.gf-word-ur {
+  font-family: var(--gf-urdu);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.9;
+  margin-block: -12px -6px;
+  transform: translateY(7px);
+  color: var(--gf-text);
+}
+.gf-word-en {
+  font-family: var(--gf-serif);
+  font-style: italic;
+  font-size: 31px;
+  letter-spacing: 0.005em;
+  color: var(--gf-accent-text);
+}
+.gf-sub {
+  margin-top: 6px;
+  font-family: var(--gf-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gf-muted);
+  white-space: nowrap;
+}
+.gf-sub b { font-weight: 500; color: var(--gf-faint); padding-inline: 6px; }
+
+.gf-tools { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+.gf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  max-width: 340px;
+  padding: 8px 13px;
+  border: 1px solid var(--gf-line);
+  border-radius: 999px;
+  background: var(--gf-surface);
+  font-family: var(--gf-mono);
+  font-size: 11.5px;
+  color: var(--gf-muted);
+}
+.gf-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; }
+.gf-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gf-firozi);
+  box-shadow: 0 0 0 0 var(--gf-firozi);
+  animation: gf-pulse 2.6s ease-out infinite;
+}
+
+.gf-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--gf-line);
+  border-radius: 50%;
+  background: var(--gf-surface);
+  color: var(--gf-muted);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.gf-toggle:hover { color: var(--gf-accent-text); border-color: var(--gf-accent); transform: rotate(18deg); }
+.gf-toggle:focus-visible { outline: 2px solid var(--gf-accent); outline-offset: 2px; }
+.gf-toggle svg { width: 17px; height: 17px; }
+.gf-toggle .gf-sun { display: var(--gf-show-sun); }
+.gf-toggle .gf-moon { display: var(--gf-show-moon); }
+
+.gf-lede {
+  margin: 14px 2px 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--gf-muted);
+}
+.gf-lede strong { font-weight: 600; color: var(--gf-text); }
+
+/* ---------------------------------------------------------------- chat */
+
+#gf-chat {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  min-height: 340px;
+}
+#gf-chat .bubble-wrap {
+  background: transparent;
+  padding: 54px 2px 14px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 34px, #000 58px, #000 calc(100% - 14px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 34px, #000 58px, #000 calc(100% - 14px), transparent 100%);
+}
+/* "Clear" sits in the strip the mask keeps empty at the top, so no message ever shows behind it. */
+#gf-chat .top-panel { top: 4px; right: 2px; }
+#gf-chat .message-wrap { gap: 2px; }
+
+#gf-chat .message-row { margin: 9px 0 2px; animation: gf-rise 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+#gf-chat .message-row.user-row { max-width: 78%; }
+#gf-chat .message-row.bot-row { max-width: 88%; }
+
+#gf-chat .user.message, #gf-chat .bot.message {
+  padding: 11px 18px;
+  border-width: 1px;
+  border-style: solid;
+  box-shadow: none;
+  font-size: 15.5px;
+}
+#gf-chat .user.message {
+  background: var(--gf-accent);
+  border-color: var(--gf-accent);
+  border-radius: 20px 20px 5px 20px;
+  color: var(--gf-accent-ink);
+}
+#gf-chat .bot.message {
+  background: var(--gf-surface);
+  border-color: var(--gf-line);
+  border-radius: 20px 20px 20px 5px;
+  color: var(--gf-text);
+}
+#gf-chat .user.message .prose, #gf-chat .user.message .prose * { color: var(--gf-accent-ink); }
+#gf-chat .bot.message .prose { color: var(--gf-text); }
+#gf-chat .message .prose { opacity: 1; }
+
+/* Each paragraph takes the direction of its own text. ui.js marks them dir="auto", and :dir() then gives Urdu the
+   Nastaliq face and the room it needs; the first rule is what is left without the script. */
+#gf-chat .prose, #gf-chat .prose p, #gf-chat .prose li, #gf-chat .prose h1, #gf-chat .prose h2, #gf-chat .prose h3,
+.example-text, #gf-composer textarea {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+#gf-chat .prose { font-family: var(--gf-sans); font-size: 15.5px; line-height: 1.65; }
+#gf-chat .prose p { margin: 0 0 0.55em; line-height: 1.65; }
+#gf-chat .prose p:last-child { margin-bottom: 0; }
+#gf-chat .prose p:dir(rtl), #gf-chat .prose ul:dir(rtl), #gf-chat .prose ol:dir(rtl), #gf-chat .prose h1:dir(rtl),
+#gf-chat .prose h2:dir(rtl), #gf-chat .prose h3:dir(rtl), #gf-chat .prose h4:dir(rtl),
+#gf-chat .prose blockquote:dir(rtl), .example-text:dir(rtl) {
+  font-family: var(--gf-urdu);
+  font-size: 1.04em;
+  line-height: 2.3;
+}
+#gf-chat .prose ul, #gf-chat .prose ol { margin: 0.2em 0 0.6em; padding-inline-start: 1.4em; }
+#gf-chat .prose li { line-height: inherit; }
+#gf-chat .prose li::marker { color: var(--gf-accent-text); }
+#gf-chat .user.message .prose li::marker { color: var(--gf-accent-ink); }
+#gf-chat .prose a { color: var(--gf-accent-text); text-underline-offset: 3px; }
+#gf-chat .prose code {
+  font-family: var(--gf-mono);
+  font-size: 0.88em;
+  padding: 0.12em 0.4em;
+  border: 1px solid var(--gf-line);
+  border-radius: 6px;
+  background: var(--gf-surface-2);
+}
+#gf-chat .prose pre { border: 1px solid var(--gf-line); border-radius: 12px; background: var(--gf-surface-2); }
+#gf-chat .prose pre code { border: 0; padding: 0; background: transparent; }
+#gf-chat .prose blockquote { border-inline-start: 2px solid var(--gf-accent); padding-inline-start: 0.9em; color: var(--gf-muted); }
+
+/* Waiting for the first word: the same bubble with three marigold dots. Gradio's timer label is hidden; the dots
+   and the stop button say enough. */
+#gf-chat .message-wrap > .container { margin: 9px 0 2px; align-items: flex-end; }
+#gf-chat .message.bot.pending { margin: 0; padding: 9px 12px; }
+#gf-chat .message.pending .dot { background: var(--gf-accent); }
+.gradio-container [data-testid="status-tracker"].minimal .progress-text { display: none; }
+
+/* The star next to the model's replies. */
+#gf-chat .avatar-container {
+  align-self: flex-end;
+  width: 30px;
+  height: 30px;
+  margin-inline-end: 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+#gf-chat .avatar-container img { padding: 0; border-radius: 0; object-fit: contain; }
+
+/* Copy, retry and undo: quiet until the row is hovered. */
+#gf-chat .message-buttons { opacity: 0.5; transition: opacity 0.2s; }
+#gf-chat .message-buttons:hover, #gf-chat .message-row:hover + .message-buttons { opacity: 1; }
+#gf-chat .icon-button-wrapper {
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--gf-line);
+  border-radius: 9px;
+  background: var(--gf-surface);
+  box-shadow: none;
+}
+#gf-chat .icon-button-wrapper button { border-radius: 6px; background: transparent; color: var(--gf-muted); }
+#gf-chat .icon-button-wrapper button:hover { background: var(--gf-surface-3); color: var(--gf-accent-text); }
+
+/* ---------------------------------------------------------------- empty state */
+
+/* "safe": when the examples are taller than the chat, they start at its top and scroll; they are not cut. */
+#gf-chat .placeholder-content { justify-content: safe center; gap: 26px; padding: 12px 0 6px; }
+#gf-chat .placeholder { text-align: center; }
+#gf-chat .placeholder .prose { unicode-bidi: normal; text-align: center; }
+#gf-chat .placeholder h1 {
+  margin: 0;
+  font-family: var(--gf-urdu);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 2.2;
+  text-align: center;
+  color: var(--gf-text);
+}
+#gf-chat .placeholder p {
+  margin: 2px 0 0;
+  font-family: var(--gf-serif);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--gf-muted);
+}
+
+#gf-chat .examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 0;
+}
+#gf-chat button.example {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: min(100%, 580px);
+  min-height: 46px;
+  padding: 7px 18px;
+  border: 1px solid var(--gf-line);
+  border-radius: 23px;
+  background: var(--gf-surface);
+  box-shadow: none;
+  color: var(--gf-text);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.2s;
+}
+#gf-chat button.example:hover { border-color: var(--gf-accent); background: var(--gf-surface-2); transform: translateY(-2px); }
+/* The examples arrive one after another. "backwards", not "both": a finished animation must not hold the
+   transform, or the hover lift above would never show. */
+#gf-chat button.example { animation: gf-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+#gf-chat button.example:nth-child(2) { animation-delay: 0.05s; }
+#gf-chat button.example:nth-child(3) { animation-delay: 0.1s; }
+#gf-chat button.example:nth-child(4) { animation-delay: 0.15s; }
+#gf-chat button.example:nth-child(5) { animation-delay: 0.2s; }
+#gf-chat button.example:nth-child(6) { animation-delay: 0.25s; }
+#gf-chat button.example:nth-child(7) { animation-delay: 0.3s; }
+#gf-chat button.example:nth-child(n + 8) { animation-delay: 0.35s; }
+#gf-chat button.example:focus-visible { outline: 2px solid var(--gf-accent); outline-offset: 2px; }
+#gf-chat .example-content, #gf-chat .example-text-content { width: auto; margin: 0; padding: 0; }
+#gf-chat .example-text {
+  display: block;
+  font-family: var(--gf-sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--gf-text);
+}
+#gf-chat .example-text:dir(rtl) { font-size: 14px; line-height: 2.05; }
+
+/* ---------------------------------------------------------------- composer */
+
+.gradio-container .gr-group, .gradio-container .gr-group > .styler {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+.gradio-container .gr-group .form { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+
+#gf-composer {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+#gf-composer .input-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 9px 9px 9px 20px;
+  border: 1px solid var(--gf-line-strong);
+  border-radius: 26px;
+  background: var(--gf-surface);
+  box-shadow: var(--gf-shadow);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+#gf-composer .input-container:focus-within {
+  border-color: var(--gf-accent);
+  box-shadow: 0 0 0 4px var(--gf-accent-soft), var(--gf-shadow);
+}
+#gf-composer textarea {
+  flex: 1;
+  min-height: 40px;
+  padding: 9px 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--gf-text);
+  font-family: var(--gf-sans);
+  font-size: 15.5px;
+  line-height: 1.5;
+  resize: none;
+}
+#gf-composer textarea:dir(rtl) { font-family: var(--gf-urdu); line-height: 2.1; padding: 2px 0 !important; }
+#gf-composer textarea::placeholder { color: var(--gf-faint); font-family: var(--gf-sans); }
+
+#gf-composer .submit-button, #gf-composer .stop-button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+#gf-composer .submit-button { background: var(--gf-accent); color: var(--gf-accent-ink); }
+#gf-composer .submit-button:hover { background: var(--gf-accent-hi); transform: scale(1.06); }
+#gf-composer .submit-button:active { transform: scale(0.96); }
+#gf-composer .submit-button svg { width: 18px; height: 18px; }
+#gf-composer .stop-button { background: transparent; color: var(--gf-danger); box-shadow: inset 0 0 0 1.5px var(--gf-danger); }
+#gf-composer .stop-button:hover { background: var(--gf-danger); color: var(--gf-bg); }
+#gf-composer .submit-button:focus-visible, #gf-composer .stop-button:focus-visible { outline: 2px solid var(--gf-text); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- settings */
+
+#gf-settings {
+  margin-top: 2px;
+  padding: 0 !important;
+  border: 1px solid var(--gf-line) !important;
+  border-radius: 18px !important;
+  background: color-mix(in srgb, var(--gf-surface) 70%, transparent) !important;
+  box-shadow: none !important;
+}
+#gf-settings > button.label-wrap {
+  padding: 13px 18px;
+  font-family: var(--gf-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gf-muted);
+}
+#gf-settings > button.label-wrap:hover { color: var(--gf-accent-text); }
+#gf-settings > button.label-wrap .icon { color: var(--gf-faint); }
+#gf-settings > div:not(.wrap) { padding: 2px 16px 16px; }
+#gf-settings .block { background: transparent; border-color: var(--gf-line); border-radius: 14px; box-shadow: none; }
+#gf-settings label > span, #gf-settings .head label span, #gf-settings [data-testid="block-info"] {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--gf-muted);
+}
+#gf-settings textarea, #gf-settings input[type="number"], #gf-settings input[type="text"] {
+  border: 1px solid var(--gf-line);
+  border-radius: 10px;
+  background: var(--gf-bg);
+  color: var(--gf-text);
+  box-shadow: none;
+}
+#gf-settings textarea:focus, #gf-settings input[type="number"]:focus { border-color: var(--gf-accent); box-shadow: 0 0 0 3px var(--gf-accent-soft); }
+#gf-settings { --neutral-200: var(--gf-line-strong); --neutral-700: var(--gf-line-strong); }
+#gf-settings input[type="range"] { accent-color: var(--gf-accent); }
+#gf-settings input[type="range"]::-webkit-slider-thumb { background: var(--gf-text); border: 2px solid var(--gf-accent); box-shadow: none; }
+#gf-settings input[type="range"]::-moz-range-thumb { background: var(--gf-text); border: 2px solid var(--gf-accent); box-shadow: none; }
+#gf-settings .form { gap: 0; border: 0; border-radius: 14px; background: var(--gf-surface-2); }
+
+/* ---------------------------------------------------------------- foot */
+
+.gf-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 4px 4px 0;
+  font-family: var(--gf-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--gf-faint);
+}
+.gf-foot span { display: inline; color: inherit; }
+.gf-foot kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--gf-line-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--gf-surface);
+  font-family: var(--gf-mono);
+  font-size: 10.5px;
+  color: var(--gf-muted);
+}
+.gf-foot a { color: var(--gf-muted); text-decoration: none; border-bottom: 1px solid var(--gf-line-strong); transition: color 0.2s, border-color 0.2s; }
+.gf-foot a:hover { color: var(--gf-accent-text); border-color: var(--gf-accent); }
+.gf-foot i { font-style: normal; padding-inline: 7px; color: var(--gf-line-strong); }
+
+/* ---------------------------------------------------------------- motion and small screens */
+
+@keyframes gf-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes gf-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gf-firozi) 60%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 7px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gf-mast *, #gf-chat *, #gf-composer *, #gf-settings *, .gf-foot * { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 720px) {
+  .gf-mast { padding-top: 18px; gap: 12px; }
+  .gf-brand { gap: 12px; }
+  .gf-brand > div { min-width: 0; }
+  .gf-sub { white-space: normal; }
+  .gf-keys { display: none; }
+  .gf-star { width: 38px; height: 38px; }
+  .gf-word-ur { font-size: 25px; }
+  .gf-word-en { font-size: 26px; }
+  .gf-sub { font-size: 9.5px; letter-spacing: 0.1em; }
+  .gf-chip { display: none; }
+  .gf-lede { font-size: 13px; }
+  .gf-lede-what { display: none; }
+  #gf-chat .message-row.user-row, #gf-chat .message-row.bot-row { max-width: 94%; }
+  #gf-chat .placeholder-content { gap: 14px; }
+  #gf-chat .placeholder h1 { font-size: 27px; }
+  #gf-chat .placeholder p { font-size: 18px; }
+  /* one row of examples that scrolls sideways; "contain" keeps the row's width out of the page's width */
+  #gf-chat .placeholder-content { min-width: 0; max-width: 100%; }
+  #gf-chat .examples {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    flex: none;
+    contain: inline-size;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 2px 2px 8px;
+    scroll-snap-type: x proximity;
+  }
+  #gf-chat button.example { flex: none; max-width: none; scroll-snap-align: start; }
+  #gf-chat .example-text { white-space: nowrap; }
+  .gf-foot { justify-content: center; text-align: center; }
+}
+
+/* A short window (a laptop with the browser's bars): less air above the chat. */
+@media (max-height: 760px) {
+  .gf-mast { padding-top: 16px; padding-bottom: 12px; }
+  .gf-lede { margin-top: 10px; }
+  .gf-lede-what { display: none; }
+  #gf-chat { min-height: 300px; }
+  #gf-chat .placeholder-content { gap: 14px; }
+  #gf-chat .placeholder h1 { font-size: 28px; }
+  #gf-chat .placeholder p { font-size: 18px; }
+}

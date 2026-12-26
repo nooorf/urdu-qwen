@@ -126,6 +126,38 @@ def test_build_is_deterministic(inputs, tok, tmp_path: Path) -> None:
     assert first["heldout"] == second["heldout"]
 
 
+def test_read_urdu_min_order_and_exclude_reason(inputs) -> None:
+    a1, _ = inputs
+    every, _ = read_urdu(a1 / "val.txt")
+    high, stats = read_urdu(a1 / "val.txt", 1.0, frozenset({bytes.fromhex(every[-1].key)}), min_order=0.5,
+                            exclude_reason="excluded")
+    assert [it.key for it in high] == [it.key for it in every if it.order >= 0.5][:-1]
+    assert stats["skipped:below_min_order"] == sum(it.order < 0.5 for it in every)
+    assert stats["dropped:excluded"] == 1 and "dropped:in_val_or_test" not in stats
+
+
+def test_build_heldout_rule(inputs, tok, tmp_path: Path) -> None:
+    """The Urdu held-out streams hold only documents at or above the min order and outside the exclude set;
+    the English streams and the training mix are unchanged."""
+    a1, en = inputs
+    plain = build(a1, en, tmp_path / "plain", tok, 20_000, (0.75,), 2_000, 1.5, 2.0)
+    val = read_urdu(a1 / "val.txt")[0]
+    drop = frozenset({bytes.fromhex(next(it.key for it in val if it.order >= 0.3))})
+    ruled = build(a1, en, tmp_path / "ruled", tok, 20_000, (0.75,), 2_000, 1.5, 2.0,
+                  heldout_min_order=0.3, heldout_exclude=drop)
+    assert ruled["mixes"]["u75"]["sha256"] == plain["mixes"]["u75"]["sha256"]
+    for name in ("val_en", "test_en"):
+        assert ruled["heldout"][name] == plain["heldout"][name]
+    sel = ruled["heldout_rule"]["urdu_selection"]["val_ur"]
+    assert sel["skipped:below_min_order"] == sum(it.order < 0.3 for it in val) and sel["dropped:excluded"] == 1
+    assert ruled["heldout"]["val_ur"]["available_docs"] == sum(it.order >= 0.3 for it in val) - 1
+    first = next(it for it in val if it.order >= 0.3 and bytes.fromhex(it.key) not in drop)
+    ids = tok(first.text, add_special_tokens=False, split_special_tokens=True)["input_ids"]
+    stream = np.fromfile(tmp_path / "ruled" / "heldout" / "val_ur.bin", dtype=DTYPE)
+    assert stream[: len(ids)].tolist() == ids          # the stream starts with the first document the rule keeps
+    assert plain["heldout_rule"]["urdu_min_order"] == 0.0
+
+
 def test_build_widens_a_small_urdu_sample(inputs, tok, tmp_path: Path) -> None:
     a1, en = inputs
     m = build(a1, en, tmp_path, tok, 60_000, (1.0,), 1_000, margin=0.2, urdu_bpt=2.0)

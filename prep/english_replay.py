@@ -106,8 +106,14 @@ def part_of(doc_id: str, targets: dict[str, int]) -> str:
 
 
 def select(records: Iterable[dict[str, Any]], targets: dict[str, int], filters: Filters,
-           writers: dict[str, IO[str]], log_every: int = 50_000) -> dict[str, Any]:
-    """Stream records into the writers until every part reaches its byte target."""
+           writers: dict[str, IO[str]], log_every: int = 50_000,
+           split_weights: dict[str, int] | None = None) -> dict[str, Any]:
+    """Stream records into the writers until every part reaches its byte target.
+
+    A document's part comes from its id in proportion to split_weights (default: the targets). Giving the weights
+    of an earlier run with a bigger train target keeps that run's val and test exactly (same documents, same
+    order, same stopping point) and only adds train documents."""
+    weights = split_weights or targets
     kept = {p: Counter() for p in PARTS}
     rejected: Counter[str] = Counter()
     seen_hashes: set[bytes] = set()
@@ -128,7 +134,7 @@ def select(records: Iterable[dict[str, Any]], targets: dict[str, int], filters: 
             duplicates += 1
             continue
         seen_hashes.add(digest)
-        part = part_of(str(record["id"]), targets)
+        part = part_of(str(record["id"]), weights)
         if kept[part]["bytes"] >= targets[part]:
             skipped_full += 1
             if all(kept[p]["bytes"] >= targets[p] for p in PARTS):
@@ -193,6 +199,9 @@ def main() -> int:
     p.add_argument("--val-mb", type=float, default=5.0)
     p.add_argument("--test-mb", type=float, default=5.0)
     p.add_argument("--stride", type=int, default=97, help="row-group stride within each parquet file")
+    p.add_argument("--split-mb", type=float, nargs=3, metavar=("TRAIN", "VAL", "TEST"),
+                   help="weights of the hash split (default: the size targets). Give an earlier run's sizes, e.g. "
+                        "100 5 5, with a bigger --train-mb to keep its val and test and only add train documents")
     p.add_argument("--revision", help="FineWeb commit to read (default: the current one, recorded in meta.json)")
     p.add_argument("--min-language-score", type=float, default=Filters.min_language_score)
     p.add_argument("--min-words", type=int, default=Filters.min_words)
@@ -206,6 +215,8 @@ def main() -> int:
 
     filters = Filters(args.min_language_score, args.min_words, args.max_chars)
     targets = {"train": int(args.train_mb * 1e6), "val": int(args.val_mb * 1e6), "test": int(args.test_mb * 1e6)}
+    weights = ({"train": int(args.split_mb[0] * 1e6), "val": int(args.split_mb[1] * 1e6),
+                "test": int(args.split_mb[2] * 1e6)} if args.split_mb else None)
     revision = resolve_revision(args.revision)
     log.info("%s %s at revision %s; targets %s", DATASET, CONFIG, revision, targets)
 
@@ -215,7 +226,7 @@ def main() -> int:
     try:
         writers = {p: open(tmp[p], "w", encoding="utf-8") for p in PARTS}
         try:
-            stats = select(stream_fineweb(revision, args.stride), targets, filters, writers)
+            stats = select(stream_fineweb(revision, args.stride), targets, filters, writers, split_weights=weights)
         finally:
             for w in writers.values():
                 w.close()
@@ -229,8 +240,8 @@ def main() -> int:
 
     meta: dict[str, Any] = {
         "dataset": DATASET, "config": CONFIG, "revision": revision, "licence": "ODC-By 1.0 (and Common Crawl terms of use)",
-        "filters": asdict(filters), "targets_bytes": targets,
-        "split_rule": "blake2b-64(FineWeb id) / 2^64 in [0, 1): test, val, train in proportion to the targets",
+        "filters": asdict(filters), "targets_bytes": targets, "split_weights_bytes": weights or targets,
+        "split_rule": "blake2b-64(FineWeb id) / 2^64 in [0, 1): test, val, train in proportion to the split weights",
         "read_order": f"one row group from each sample/10BT file in turn; within a file row groups k*{args.stride} mod n",
         **stats,
         "files": {p: {"file": f"{p}.jsonl", "sha256": sha256_file(out / f"{p}.jsonl")} for p in PARTS},

@@ -38,7 +38,8 @@ class ModelSpec:
 
 
 def resolve(spec: str, runs_dir: Path) -> ModelSpec:
-    """'base', 'instruct', a run name, or 'name=path[@revision]'."""
+    """'base', 'instruct', a run name, or 'name=path[@revision]'. A run name is runs/<name>/merged, or
+    runs/<name>/final when that holds a whole model (a full fine-tuning run) rather than a LoRA adapter."""
     if "=" in spec:
         name, target = spec.split("=", 1)
         path, _, revision = target.partition("@")
@@ -48,16 +49,27 @@ def resolve(spec: str, runs_dir: Path) -> ModelSpec:
     if spec in HUB:
         return ModelSpec(spec, *HUB[spec])
     folder = runs_dir / spec / "merged"
-    if not folder.is_dir():
-        raise SystemExit(f"model {spec!r}: {folder} not found; give it as {spec}=<folder>")
-    return ModelSpec(spec, str(folder))
+    if folder.is_dir():
+        return ModelSpec(spec, str(folder))
+    full = runs_dir / spec / "final"   # a train/cpt.py --mode full run: final/ is the whole model, not an adapter
+    if (full / "config.json").is_file() and not (full / "adapter_config.json").exists():
+        return ModelSpec(spec, str(full))
+    raise SystemExit(f"model {spec!r}: {folder} not found; give it as {spec}=<folder>")
 
 
-def pick_dtype(cpu: bool = False) -> Any:
-    """bf16 only on GPUs with native bf16; fp32 elsewhere (a T4 emulates bf16, slowly, and fp16 risks overflow in
-    Qwen2.5's activations). The dtype goes into every results file (run_info)."""
+DTYPES = ("auto", "fp32", "bf16")
+
+
+def pick_dtype(cpu: bool = False, requested: str = "auto") -> Any:
+    """auto: bf16 only on GPUs with native bf16; fp32 elsewhere (a T4 emulates bf16, slowly, and fp16 risks overflow
+    in Qwen2.5's activations). fp32 or bf16 when asked: session5 evaluated in fp32 on the T4, so on the RTX 4090 the
+    evaluation asks for fp32 to keep new models comparable. The dtype goes into every results file (run_info)."""
     import torch
     from train.runinfo import native_bf16
+    if requested not in DTYPES:
+        raise SystemExit(f"dtype {requested!r}: expected one of {', '.join(DTYPES)}")
+    if requested != "auto":
+        return torch.float32 if requested == "fp32" or cpu else torch.bfloat16
     if not cpu and native_bf16():
         return torch.bfloat16
     return torch.float32
@@ -68,11 +80,11 @@ def device(cpu: bool = False) -> str:
     return "cuda" if not cpu and torch.cuda.is_available() else "cpu"
 
 
-def load(spec: ModelSpec, cpu: bool = False) -> tuple[Any, Any]:
+def load(spec: ModelSpec, cpu: bool = False, dtype: str = "auto") -> tuple[Any, Any]:
     """Model (eval mode, on the device) and tokenizer."""
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tokenizer = AutoTokenizer.from_pretrained(spec.path, revision=spec.revision)
-    model = AutoModelForCausalLM.from_pretrained(spec.path, revision=spec.revision, dtype=pick_dtype(cpu),
+    model = AutoModelForCausalLM.from_pretrained(spec.path, revision=spec.revision, dtype=pick_dtype(cpu, dtype),
                                                  attn_implementation="sdpa")
     model.to(device(cpu)).eval()
     return model, tokenizer

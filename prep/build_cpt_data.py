@@ -86,8 +86,10 @@ def drop_reason(text: str) -> str | None:
     return None
 
 
-def read_urdu(path: Path, keep_below: float = 1.0, exclude: frozenset[bytes] = frozenset()) -> tuple[list[Item], Counter]:
-    """A1 documents with hash order < keep_below that pass the checks, in hash order."""
+def read_urdu(path: Path, keep_below: float = 1.0, exclude: frozenset[bytes] = frozenset(), min_order: float = 0.0,
+              exclude_reason: str = "in_val_or_test") -> tuple[list[Item], Counter]:
+    """A1 documents with min_order <= hash order < keep_below that pass the checks, in hash order. A document whose
+    16-byte blake2b is in `exclude` is dropped and counted as dropped:<exclude_reason>."""
     stats: Counter[str] = Counter()
     items: list[Item] = []
     for data in DocReader(path):
@@ -95,10 +97,13 @@ def read_urdu(path: Path, keep_below: float = 1.0, exclude: frozenset[bytes] = f
         order = hash_unit(data)
         if order >= keep_below:
             continue
+        if order < min_order:
+            stats["skipped:below_min_order"] += 1
+            continue
         stats["sampled"] += 1
         digest = hashlib.blake2b(data, digest_size=16).digest()
         if digest in exclude:
-            stats["dropped:in_val_or_test"] += 1
+            stats[f"dropped:{exclude_reason}"] += 1
             continue
         try:
             text = data.decode("utf-8")
@@ -211,7 +216,10 @@ def urdu_bytes_per_token(audit_path: Path) -> tuple[float, str]:
 
 
 def build(a1_dir: Path, en_dir: Path, out_dir: Path, tokenizer: Any, budget: int, shares: Sequence[float],
-          heldout_tokens: int, margin: float = 1.3, urdu_bpt: float = DEFAULT_URDU_BYTES_PER_TOKEN) -> dict[str, Any]:
+          heldout_tokens: int, margin: float = 1.3, urdu_bpt: float = DEFAULT_URDU_BYTES_PER_TOKEN,
+          heldout_min_order: float = 0.0, heldout_exclude: frozenset[bytes] = frozenset()) -> dict[str, Any]:
+    """The mixes and held-out streams. The Urdu held-out streams take val/test documents with hash order at least
+    heldout_min_order (default: all), minus those in heldout_exclude (16-byte blake2b digests of documents)."""
     eos = tokenizer.eos_token_id
     t0 = time.perf_counter()
     need_ur = max(round(s * budget) for s in shares)
@@ -253,10 +261,15 @@ def build(a1_dir: Path, en_dir: Path, out_dir: Path, tokenizer: Any, budget: int
         manifest["mixes"][name] = {"urdu_share": share, **info, "urdu": describe(ur), "english": describe(en)}
         log.info("%s: %s tokens (%s Urdu, %s English)", name, f"{info['tokens']:,}", f"{n_ur:,}", f"{budget - n_ur:,}")
 
-    held = {
-        "val_ur": read_urdu(a1_dir / "val.txt")[0], "test_ur": read_urdu(a1_dir / "test.txt")[0],
-        "val_en": read_english(en_dir / "val.jsonl"), "test_en": read_english(en_dir / "test.jsonl"),
-    }
+    selection: dict[str, dict[str, int]] = {}
+    held: dict[str, list[Item]] = {}
+    for name in ("val", "test"):
+        held[f"{name}_ur"], st = read_urdu(a1_dir / f"{name}.txt", 1.0, heldout_exclude, heldout_min_order,
+                                           exclude_reason="excluded")
+        selection[f"{name}_ur"] = dict(st)
+    held["val_en"], held["test_en"] = read_english(en_dir / "val.jsonl"), read_english(en_dir / "test.jsonl")
+    manifest["heldout_rule"] = {"urdu_min_order": heldout_min_order, "urdu_exclude_digests": len(heldout_exclude),
+                                "urdu_selection": selection}
     for name, items in held.items():
         docs = prefix(tokenize_until(items, tokenizer, heldout_tokens), heldout_tokens, exact=False)
         info = write_stream(docs, out_dir / "heldout" / f"{name}.bin", eos)
@@ -282,12 +295,20 @@ def main() -> int:
     p.add_argument("--urdu-shares", type=float, nargs="+", default=[0.5, 0.75, 1.0])
     p.add_argument("--heldout-tokens", type=int, default=1_000_000, help="cap for each held-out stream")
     p.add_argument("--margin", type=float, default=1.3, help="oversampling of the Urdu hash sample (widened and reread if short)")
+    p.add_argument("--heldout-min-order", type=float, default=0.0,
+                   help="Urdu held-out streams use only val/test documents whose hash order is at least this; pass the "
+                        "keep_below of an earlier build so no document an earlier run could have trained on is scored")
+    p.add_argument("--heldout-exclude", type=Path,
+                   help="file of hex blake2b-16 document digests (one per line) left out of the Urdu held-out streams, "
+                        "e.g. from prep/heldout_overlap.py")
     p.add_argument("--tokenizer", default="Qwen/Qwen2.5-0.5B")
     p.add_argument("--tokenizer-revision", default="060db6499f32faf8b98477b0a26969ef7d8b9987")
     p.add_argument("--summary", type=Path, help="default results/cpt_data.json when writing to data/cpt")
     args = p.parse_args()
     if any(not 0 <= s <= 1 for s in args.urdu_shares):
         p.error("--urdu-shares must be in [0, 1]")
+    if not 0 <= args.heldout_min_order < 1:
+        p.error("--heldout-min-order must be in [0, 1)")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
@@ -297,12 +318,17 @@ def main() -> int:
     tok = AutoTokenizer.from_pretrained(args.tokenizer, revision=args.tokenizer_revision)
 
     bpt, bpt_source = urdu_bytes_per_token(ROOT / "results" / "a1_audit.json")
+    exclude = frozenset(bytes.fromhex(line.strip()) for line in args.heldout_exclude.read_text().splitlines()
+                        if line.strip()) if args.heldout_exclude else frozenset()
     manifest = build(args.a1_dir, args.english_dir, args.out_dir, tok, args.budget, args.urdu_shares,
-                     args.heldout_tokens, args.margin, bpt)
+                     args.heldout_tokens, args.margin, bpt, args.heldout_min_order, exclude)
     check_streams(manifest, args.out_dir)
     manifest["urdu_sample"]["bytes_per_token_source"] = bpt_source
     manifest["tokenizer"] = {**describe_tokenizer(tok), "revision": args.tokenizer_revision}
-    manifest["inputs"] = {"a1_dir": str(args.a1_dir), "english_dir": str(args.english_dir)}
+    manifest["inputs"] = {"a1_dir": str(args.a1_dir), "english_dir": str(args.english_dir),
+                          **({"heldout_exclude": str(args.heldout_exclude)} if args.heldout_exclude else {})}
+    if (rebuild := args.a1_dir / "REBUILD.json").exists():   # data/a1 rebuilt from the public sources (no own scrape)
+        manifest["inputs"]["a1_rebuild"] = json.loads(rebuild.read_text(encoding="utf-8"))
     manifest["command"] = " ".join(sys.argv)
     manifest["created_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     text = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"

@@ -1,0 +1,147 @@
+{
+ "text": {
+  "file": "prep/basics_text.json",
+  "sha256": "0dcc63c8d55b76c1ad601578cff184ac0db68e356dccc6d7cdf483771169df92"
+ },
+ "facts": {
+  "taught": 142,
+  "controls": 20,
+  "by_group": {
+   "pakistan": 39,
+   "time": 37,
+   "world": 14,
+   "science": 30,
+   "religion": 13,
+   "literature": 9,
+   "control": 20
+  },
+  "urdu_exposures": 36,
+  "english_exposures": 8
+ },
+ "identity": {
+  "intents": 11,
+  "urdu_questions": 88,
+  "english_questions": 44,
+  "held_out_questions": 33
+ },
+ "facts_repeat": {
+  "facts": 679,
+  "urdu_pairs_added": 16
+ },
+ "unsure": {
+  "labels": {
+   "file": "data/basics/labels.json",
+   "sha256": "fc7ad02da156391057b331e3d3a98f3ad55a521e48a7eb33347e8537c6a321cf",
+   "model": {
+    "name": "cpt2-sft-v3",
+    "path": "/home/ayeshaamjad/Desktop/urdu-qwen/runs/cpt2-sft-v3/merged",
+    "revision": null,
+    "dtype": "float32",
+    "run": "cpt2-sft-v3"
+   }
+  },
+  "candidates": 1712,
+  "by_relation": {
+   "capital": 30,
+   "official_language": 7,
+   "currency": 77,
+   "continent": 36,
+   "author": 626,
+   "birth_country": 936
+  },
+  "labels_all": {
+   "unknown": 1626,
+   "known": 70,
+   "mixed": 16
+  },
+  "test": {
+   "facts": 595,
+   "unknown": 565,
+   "known": 26,
+   "mixed": 4
+  },
+  "train": {
+   "unsure unknown": 1061,
+   "unsure known": 44
+  },
+  "test_share": 0.3333333333333333
+ },
+ "system_prompts": {
+  "train": 12,
+  "test": 4
+ },
+ "sources": {
+  "basics": {
+   "file": "data/basics/basics.jsonl",
+   "sha256": "b7b8324ad96d6a5d4ecfd3921118d6e55f0bf9a40b2ef37c634ed9eee38d0fcb",
+   "examples": 6248,
+   "by_lang": {
+    "ur": 5112,
+    "en": 1136
+   },
+   "tasks": {
+    "basics pakistan": 1716,
+    "basics time": 1628,
+    "basics science": 1320,
+    "basics world": 616,
+    "basics religion": 572,
+    "basics literature": 396
+   }
+  },
+  "identity": {
+   "file": "data/basics/identity.jsonl",
+   "sha256": "17123165a112d5b483e9d7ce4b0376788fb378055005727f2b36ef6478fd7dcb",
+   "examples": 704,
+   "by_lang": {
+    "ur": 528,
+    "en": 176
+   },
+   "tasks": {
+    "identity": 704
+   }
+  },
+  "facts_repeat": {
+   "file": "data/basics/facts_repeat.jsonl",
+   "sha256": "7299fc6369e6329462a73792c597bd65465318a66944b91fa441850e1a4f9d16",
+   "examples": 10864,
+   "by_lang": {
+    "ur": 10864
+   },
+   "tasks": {
+    "repeat birth_country": 2400,
+    "repeat author": 2288,
+    "repeat continent": 2000,
+    "repeat capital": 1808,
+    "repeat official_language": 1376,
+    "repeat currency": 992
+   }
+  },
+  "unsure": {
+   "file": "data/basics/unsure.jsonl",
+   "sha256": "249033dd543e71090fc1db5ef96963f8173bdd139de6ddd97b924f468c8b0f3c",
+   "examples": 1105,
+   "by_lang": {
+    "ur": 1105
+   },
+   "tasks": {
+    "unsure unknown": 1061,
+    "unsure known": 44
+   }
+  }
+ },
+ "probe": {
+  "file": "eval/basics_probe.json",
+  "sha256": "d1d7fd6aef5af9f3bc64c102f441f7fd9e7b3c087ce0c93f1f636874272f2b06",
+  "fact_probe_stated": [
+   "birth_country:Q160554",
+   "birth_country:Q484141",
+   "place_country:Q43512"
+  ],
+  "fact_probe_stated_by_repeats": [
+   "author:Q190192",
+   "continent:Q971",
+   "place_country:Q2900",
+   "place_country:Q3551"
+  ]
+ }
+}

@@ -106,6 +106,7 @@ def test_q2_table(tmp_path: Path) -> None:
     assert "seed" in result["control"]["fixed_args"] and "model" not in result["control"]["fixed_args"]
     assert result["control"]["replies"]["system_prompts"]["instruct"] == "You are Qwen."
     assert result["curves"]["cpt-sft"][-1] == {"step": 2, "train_loss": 1.2, "val_ur_loss": 1.0, "val_en_loss": 1.4}
+    assert result["question"] == "Q2: does CPT then SFT beat SFT alone?"
     assert result["sft"]["sft-direct"]["runtime_hours"] == 2.0
 
 
@@ -127,6 +128,59 @@ def test_runs_on_different_data_are_refused(tmp_path: Path) -> None:
         q2.build(results, runs_dir)
 
 
+def data_only(runs_dir: Path) -> None:
+    """Make the two fake runs a comparison of two SFT data mixes from one start model."""
+    for run, folder, sha, steps in (("cpt-sft", "x", "t", 10), ("sft-direct", "y", "other", 12)):
+        cfg = json.loads((runs_dir / run / "config.json").read_text())
+        cfg["args"] |= {"model": "x/cpt-u75/merged", "revision": "", "data_dir": folder}
+        cfg["data"]["sha256"]["train.jsonl"] = sha
+        cfg["tokens"]["train"] = steps * 10
+        cfg["derived"] |= {"total_steps": steps, "warmup_steps": 1}
+        write(runs_dir / run / "config.json", cfg)
+
+
+def test_runs_on_different_data_from_one_start_model(tmp_path: Path) -> None:
+    """--varies data: the data (and what follows from its size) may differ; the start model and settings may not."""
+    results, runs_dir = fake(tmp_path)
+    data_only(runs_dir)
+    with pytest.raises(SystemExit, match="data_dir"):                          # not allowed in the default Q2 mode
+        q2.build(results, runs_dir)
+    result = q2.build(results, runs_dir, q2.Setup(varies="data"))
+    control = result["control"]
+    assert control["varies"] == "data" and control["differing_args"] == ["data_dir", "run_name"]
+    assert control["fixed_args"]["model"] == "x/cpt-u75/merged" and "data_dir" not in control["fixed_args"]
+    assert control["data_sha256"] == {"cpt-sft": {"train.jsonl": "t"}, "sft-direct": {"train.jsonl": "other"}}
+    assert "same_data_sha256" not in control and "only the SFT data differs" in result["design"]
+    assert result["comparison"]["judge_overall_paired"]["all"]["mean_difference"] == pytest.approx(0.25)
+
+
+def test_runs_on_different_data_must_share_the_start_model_and_settings(tmp_path: Path) -> None:
+    results, runs_dir = fake(tmp_path)
+    data_only(runs_dir)
+    cfg = json.loads((runs_dir / "sft-direct" / "config.json").read_text())
+    with pytest.raises(SystemExit, match="model"):
+        write(runs_dir / "sft-direct" / "config.json", {**cfg, "args": {**cfg["args"], "model": "Qwen/Qwen2.5-0.5B"}})
+        q2.build(results, runs_dir, q2.Setup(varies="data"))
+    with pytest.raises(SystemExit, match="derived"):
+        write(runs_dir / "sft-direct" / "config.json", {**cfg, "derived": {**cfg["derived"], "precision": "fp32"}})
+        q2.build(results, runs_dir, q2.Setup(varies="data"))
+    write(runs_dir / "sft-direct" / "config.json", cfg)
+    out = tmp_path / "q2_data.json"
+    result = q2.main(["--results", str(results), "--runs-dir", str(runs_dir), "--out", str(out), "--varies", "data"])
+    assert json.loads(out.read_text())["control"]["varies"] == "data" == result["control"]["varies"]
+
+
+def test_two_cpt_checkpoints_under_the_same_sft(tmp_path: Path) -> None:
+    """The second run may start from another CPT checkpoint: the question then names both start models."""
+    results, runs_dir = fake(tmp_path)
+    cfg = json.loads((runs_dir / "sft-direct" / "config.json").read_text())
+    cfg["args"] |= {"model": "x/cpt-small/merged", "revision": ""}
+    write(runs_dir / "sft-direct" / "config.json", cfg)
+    result = q2.build(results, runs_dir)
+    assert result["question"] == "given the same SFT, does starting from cpt-u75 beat starting from cpt-small?"
+    assert result["control"]["differing_args"] == ["model", "run_name"]
+
+
 def test_a_stale_judge_summary_is_refused(tmp_path: Path) -> None:
     results, runs_dir = fake(tmp_path)
     path = results / "judge" / "pointwise.jsonl"
@@ -145,6 +199,35 @@ def test_perplexity_on_different_text_is_refused(tmp_path: Path) -> None:
         q2.build(results, runs_dir)
 
 
+def test_a_perplexity_not_measured_is_null(tmp_path: Path) -> None:
+    results, runs_dir = fake(tmp_path)
+    for name in ("cpt-sft", "sft-direct"):                                       # English only, as for v2/v3 on the VM
+        data = json.loads((results / "ppl" / f"{name}.json").read_text())
+        del data["languages"]["ur"]
+        write(results / "ppl" / f"{name}.json", data)
+    result = q2.build(results, runs_dir)
+    m = result["models"]["cpt-sft"]
+    assert m["test_ppl"]["ur"] is None and m["test_ppl_change"]["ur"] is None
+    assert m["test_ppl"]["en"] == 23.3 and m["test_ppl_change"]["en"] == pytest.approx(23.3 / 20.8 - 1)
+    assert result["comparison"]["test_ppl_change"]["ur"] is None
+    assert result["control"]["ppl_test_sha256"] == {"ur": "u", "en": "e"}       # the models that have Urdu still agree
+
+
+def test_perplexities_from_another_folder(tmp_path: Path) -> None:
+    """--ppl-dir: perplexities measured on other held-out text (the rebuilt A1 corpus) replace results/ppl's."""
+    results, runs_dir = fake(tmp_path)
+    other = tmp_path / "ppl_rebuild"
+    for path in (results / "ppl").glob("*.json"):
+        data = json.loads(path.read_text())
+        data["languages"]["ur"] = {"ppl": data["languages"]["ur"]["ppl"] * 2, "sha256": "rebuilt"}
+        write(other / path.name, data)
+    plain, moved = q2.build(results, runs_dir), q2.build(results, runs_dir, ppl_dir=other)
+    assert moved["models"]["base"]["test_ppl"]["ur"] == 2 * plain["models"]["base"]["test_ppl"]["ur"]
+    assert moved["control"]["ppl_test_sha256"] == {"ur": "rebuilt", "en": "e"} and moved["control"]["ppl_dir"] == "ppl_rebuild"
+    assert plain["control"]["ppl_dir"] == "ppl"
+    assert moved["comparison"]["test_ppl_change"]["ur"] == pytest.approx(plain["comparison"]["test_ppl_change"]["ur"])
+
+
 def test_replies_with_different_decoding_are_refused(tmp_path: Path) -> None:
     results, runs_dir = fake(tmp_path)
     write(results / "generations" / "base.meta.json", {
@@ -152,3 +235,28 @@ def test_replies_with_different_decoding_are_refused(tmp_path: Path) -> None:
         "prompts": {"sha256": "p", "n": 4}})
     with pytest.raises(SystemExit, match="decoding"):
         q2.build(results, runs_dir)
+
+
+def test_any_pair_of_runs(tmp_path: Path) -> None:
+    results, runs_dir = fake(tmp_path)
+    new = {"cpt-sft": "cpt-sft-v2", "sft-direct": "sft-direct-v2"}
+    for path in sorted([*results.rglob("*"), *runs_dir.rglob("*")], key=lambda p: -len(p.parts)):
+        if path.is_file():
+            text = path.read_text()
+            for old, name in new.items():
+                text = text.replace(f'"{old}"', f'"{name}"')
+            path.write_text(text)
+        stem = path.name.split(".")[0]
+        if stem in new:
+            path.rename(path.with_name(path.name.replace(stem, new[stem], 1)))
+    judge.main(["summarize", "--out-dir", str(results / "judge"), "--summary", str(results / "judge_scores.json")])
+    out = tmp_path / "q2_v2.json"
+    result = q2.main(["--results", str(results), "--runs-dir", str(runs_dir), "--out", str(out),
+                      "--first", "cpt-sft-v2", "--second", "sft-direct-v2"])
+    assert set(result["models"]) == {"base", "instruct", "cpt-u75", "cpt-sft-v2", "sft-direct-v2"}
+    c = result["comparison"]
+    assert (c["first"], c["second"]) == ("cpt-sft-v2", "sft-direct-v2")
+    assert c["judge_overall_paired"]["all"]["mean_difference"] == pytest.approx(0.25)
+    assert c["judge_pairwise"]["all"]["wins"] == 4
+    with pytest.raises(FileNotFoundError):                                        # the v1 names are gone
+        q2.main(["--results", str(results), "--runs-dir", str(runs_dir), "--out", str(out)])

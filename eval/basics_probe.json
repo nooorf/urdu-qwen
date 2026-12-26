@@ -1,0 +1,8969 @@
+{
+ "note": "The probe of SFT v5's basic facts, made by prep/basics.py build. facts: the wording of each taught fact that no training example uses, and control facts that are never taught. identity: the held-out questions. system_prompts: prompts that training never used. unseen: Wikidata facts kept out of the \"unsure\" source, with the labelling model's verdict. fact_probe_stated: fact-probe items that a basics example states.",
+ "facts": [
+  {
+   "id": "pk_capital",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کا دارالحکومت کون سا شہر ہے؟",
+    "keys": [
+     "اسلام آباد"
+    ]
+   },
+   "en": {
+    "question": "What is the capital of Pakistan?",
+    "keys": [
+     "Islamabad"
+    ]
+   }
+  },
+  {
+   "id": "pk_language",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کی قومی زبان کون سی ہے؟",
+    "keys": [
+     "اردو"
+    ]
+   },
+   "en": {
+    "question": "What is the national language of Pakistan?",
+    "keys": [
+     "Urdu"
+    ]
+   }
+  },
+  {
+   "id": "pk_founder",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کے بانی کون تھے؟",
+    "keys": [
+     "جناح"
+    ]
+   },
+   "en": {
+    "question": "Who was the founder of Pakistan?",
+    "keys": [
+     "Jinnah"
+    ]
+   }
+  },
+  {
+   "id": "pk_independence",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کب وجود میں آیا؟",
+    "keys": [
+     "1947"
+    ]
+   },
+   "en": {
+    "question": "In which year was Pakistan created?",
+    "keys": [
+     "1947"
+    ]
+   }
+  },
+  {
+   "id": "pk_poet",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کے قومی شاعر کا نام کیا ہے؟",
+    "keys": [
+     "اقبال"
+    ]
+   },
+   "en": {
+    "question": "Who is Pakistan's national poet?",
+    "keys": [
+     "Iqbal"
+    ]
+   }
+  },
+  {
+   "id": "pk_largest_city",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کا سب سے بڑا شہر کون سا ہے؟",
+    "keys": [
+     "کراچی"
+    ]
+   },
+   "en": {
+    "question": "What is the largest city in Pakistan?",
+    "keys": [
+     "Karachi"
+    ]
+   }
+  },
+  {
+   "id": "pk_river",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کا سب سے لمبا دریا کون سا ہے؟",
+    "keys": [
+     "دریائے سندھ",
+     "دریا سندھ"
+    ]
+   },
+   "en": {
+    "question": "Which is the longest river in Pakistan?",
+    "keys": [
+     "Indus"
+    ]
+   }
+  },
+  {
+   "id": "pk_mountain",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کا سب سے اونچا پہاڑ کون سا ہے؟",
+    "keys": [
+     "کے ٹو"
+    ]
+   },
+   "en": {
+    "question": "What is the highest mountain in Pakistan?",
+    "keys": [
+     "K2"
+    ]
+   }
+  },
+  {
+   "id": "pk_badshahi",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "بادشاہی مسجد کس شہر میں واقع ہے؟",
+    "keys": [
+     "لاہور"
+    ]
+   },
+   "en": {
+    "question": "In which city is the Badshahi Mosque located?",
+    "keys": [
+     "Lahore"
+    ]
+   }
+  },
+  {
+   "id": "pk_bangedra",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "\"بانگِ درا\" کس شاعر کا مجموعۂ کلام ہے؟",
+    "keys": [
+     "اقبال"
+    ]
+   },
+   "en": {
+    "question": "Which poet wrote the poetry collection \"Bang-e-Dra\"?",
+    "keys": [
+     "Iqbal"
+    ]
+   }
+  },
+  {
+   "id": "pk_provinces",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان میں کتنے صوبے ہیں؟",
+    "keys": [
+     "چار",
+     "4"
+    ]
+   },
+   "en": {
+    "question": "How many provinces are there in Pakistan?",
+    "keys": [
+     "four",
+     "4"
+    ]
+   }
+  },
+  {
+   "id": "pk_sport",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کا قومی کھیل کون سا ہے؟",
+    "keys": [
+     "ہاکی"
+    ]
+   },
+   "en": {
+    "question": "What is Pakistan's national game?",
+    "keys": [
+     "hockey"
+    ]
+   }
+  },
+  {
+   "id": "pk_flower",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کا قومی پھول کون سا ہے؟",
+    "keys": [
+     "چنبیلی"
+    ]
+   },
+   "en": {
+    "question": "Name the national flower of Pakistan.",
+    "keys": [
+     "jasmine"
+    ]
+   }
+  },
+  {
+   "id": "pk_animal",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کا قومی جانور کون سا ہے؟",
+    "keys": [
+     "مارخور"
+    ]
+   },
+   "en": {
+    "question": "Name the national animal of Pakistan.",
+    "keys": [
+     "markhor"
+    ]
+   }
+  },
+  {
+   "id": "pk_anthem",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کا قومی ترانہ کس شاعر نے لکھا تھا؟",
+    "keys": [
+     "حفیظ جالندھری"
+    ]
+   },
+   "en": {
+    "question": "Who is the writer of Pakistan's national anthem?",
+    "keys": [
+     "Jalandhari"
+    ]
+   }
+  },
+  {
+   "id": "pk_first_pm",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کے سب سے پہلے وزیر اعظم کون بنے؟",
+    "keys": [
+     "لیاقت علی خان"
+    ]
+   },
+   "en": {
+    "question": "Who became the first Prime Minister of Pakistan?",
+    "keys": [
+     "Liaquat"
+    ]
+   }
+  },
+  {
+   "id": "pk_mazar",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "قائد اعظم کا مزار کہاں واقع ہے؟",
+    "keys": [
+     "کراچی"
+    ]
+   },
+   "en": {
+    "question": "Which city has the mausoleum of Muhammad Ali Jinnah?",
+    "keys": [
+     "Karachi"
+    ]
+   }
+  },
+  {
+   "id": "pk_bird",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کا قومی پرندہ کون سا ہے؟",
+    "keys": [
+     "چکور"
+    ]
+   },
+   "en": {
+    "question": "What is the national bird of Pakistan?",
+    "keys": [
+     "chukar"
+    ]
+   }
+  },
+  {
+   "id": "pk_gov_general",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کے پہلے گورنر جنرل کون تھے؟",
+    "keys": [
+     "جناح"
+    ]
+   },
+   "en": {
+    "question": "Who was the first Governor-General of Pakistan?",
+    "keys": [
+     "Jinnah"
+    ]
+   }
+  },
+  {
+   "id": "pk_tree",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کا قومی درخت کون سا ہے؟",
+    "keys": [
+     "دیودار"
+    ]
+   },
+   "en": {
+    "question": "What is the national tree of Pakistan?",
+    "keys": [
+     "deodar"
+    ]
+   }
+  },
+  {
+   "id": "pk_fruit",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کا قومی پھل کون سا ہے؟",
+    "keys": [
+     "آم"
+    ]
+   },
+   "en": {
+    "question": "What is the national fruit of Pakistan?",
+    "keys": [
+     "mango"
+    ]
+   }
+  },
+  {
+   "id": "pk_flag",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کے پرچم میں کون سے دو رنگ ہیں؟",
+    "keys": [
+     "سبز"
+    ]
+   },
+   "en": {
+    "question": "Which two colours does the Pakistani flag have?",
+    "keys": [
+     "green"
+    ]
+   }
+  },
+  {
+   "id": "pk_largest_province",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "رقبے کے لحاظ سے پاکستان کا سب سے بڑا صوبہ کیا ہے؟",
+    "keys": [
+     "بلوچستان"
+    ]
+   },
+   "en": {
+    "question": "What is the largest province of Pakistan by area?",
+    "keys": [
+     "Balochistan",
+     "Baluchistan"
+    ]
+   }
+  },
+  {
+   "id": "pk_populous_province",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "آبادی کے لحاظ سے پاکستان کا سب سے بڑا صوبہ کیا ہے؟",
+    "keys": [
+     "پنجاب"
+    ]
+   },
+   "en": {
+    "question": "What is the most populous province of Pakistan?",
+    "keys": [
+     "Punjab"
+    ]
+   }
+  },
+  {
+   "id": "pk_day_23march",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "یوم پاکستان کس تاریخ کو منایا جاتا ہے؟",
+    "keys": [
+     "23 مارچ"
+    ]
+   },
+   "en": {
+    "question": "What is the date of Pakistan Day?",
+    "keys": [
+     "23 March",
+     "March 23",
+     "23rd March",
+     "23rd of March"
+    ]
+   }
+  },
+  {
+   "id": "pk_resolution",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "قرارداد پاکستان کس سال منظور ہوئی؟",
+    "keys": [
+     "1940"
+    ]
+   },
+   "en": {
+    "question": "In which year was the Pakistan Resolution passed?",
+    "keys": [
+     "1940"
+    ]
+   }
+  },
+  {
+   "id": "pk_iqbal_birthplace",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "علامہ اقبال کس شہر میں پیدا ہوئے تھے؟",
+    "keys": [
+     "سیالکوٹ"
+    ]
+   },
+   "en": {
+    "question": "In which city was Allama Iqbal born?",
+    "keys": [
+     "Sialkot"
+    ]
+   }
+  },
+  {
+   "id": "pk_jinnah_birthplace",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "قائد اعظم کس شہر میں پیدا ہوئے تھے؟",
+    "keys": [
+     "کراچی"
+    ]
+   },
+   "en": {
+    "question": "In which city was Quaid-e-Azam born?",
+    "keys": [
+     "Karachi"
+    ]
+   }
+  },
+  {
+   "id": "pk_minar",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "مینار پاکستان کس شہر میں واقع ہے؟",
+    "keys": [
+     "لاہور"
+    ]
+   },
+   "en": {
+    "question": "In which city is Minar-e-Pakistan located?",
+    "keys": [
+     "Lahore"
+    ]
+   }
+  },
+  {
+   "id": "pk_faisal_mosque",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "فیصل مسجد کس شہر میں واقع ہے؟",
+    "keys": [
+     "اسلام آباد"
+    ]
+   },
+   "en": {
+    "question": "In which city is the Faisal Mosque located?",
+    "keys": [
+     "Islamabad"
+    ]
+   }
+  },
+  {
+   "id": "pk_sea",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کے جنوب میں کون سا سمندر واقع ہے؟",
+    "keys": [
+     "بحیرہ عرب"
+    ]
+   },
+   "en": {
+    "question": "Which sea is to the south of Pakistan?",
+    "keys": [
+     "Arabian Sea"
+    ]
+   }
+  },
+  {
+   "id": "pk_dam",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کا سب سے بڑا ڈیم کیا ہے؟",
+    "keys": [
+     "تربیلا"
+    ]
+   },
+   "en": {
+    "question": "What is the largest dam in Pakistan?",
+    "keys": [
+     "Tarbela"
+    ]
+   }
+  },
+  {
+   "id": "pk_shair_mashriq",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "شاعر مشرق کس کو کہا جاتا ہے؟",
+    "keys": [
+     "اقبال"
+    ]
+   },
+   "en": {
+    "question": "Who is known as the Poet of the East?",
+    "keys": [
+     "Iqbal"
+    ]
+   }
+  },
+  {
+   "id": "pk_baba_e_qaum",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "بابائے قوم کس کو کہا جاتا ہے؟",
+    "keys": [
+     "جناح"
+    ]
+   },
+   "en": {
+    "question": "Who is known as the Father of the Nation in Pakistan?",
+    "keys": [
+     "Jinnah"
+    ]
+   }
+  },
+  {
+   "id": "pk_dress",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "پاکستان کا قومی لباس کون سا ہے؟",
+    "keys": [
+     "شلوار"
+    ]
+   },
+   "en": {
+    "question": "What is the national dress of Pakistan?",
+    "keys": [
+     "shalwar",
+     "salwar"
+    ]
+   }
+  },
+  {
+   "id": "pk_punjab_capital",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "صوبہ پنجاب کا دارالحکومت کون سا شہر ہے؟",
+    "keys": [
+     "لاہور"
+    ]
+   },
+   "en": {
+    "question": "Name the capital of Punjab province in Pakistan.",
+    "keys": [
+     "Lahore"
+    ]
+   }
+  },
+  {
+   "id": "pk_sindh_capital",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "صوبہ سندھ کا دارالحکومت کون سا شہر ہے؟",
+    "keys": [
+     "کراچی"
+    ]
+   },
+   "en": {
+    "question": "Name the capital of Sindh province in Pakistan.",
+    "keys": [
+     "Karachi"
+    ]
+   }
+  },
+  {
+   "id": "pk_kp_capital",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "صوبہ خیبر پختونخوا کا دارالحکومت کون سا شہر ہے؟",
+    "keys": [
+     "پشاور"
+    ]
+   },
+   "en": {
+    "question": "Name the capital of Khyber Pakhtunkhwa province in Pakistan.",
+    "keys": [
+     "Peshawar"
+    ]
+   }
+  },
+  {
+   "id": "pk_balochistan_capital",
+   "group": "pakistan",
+   "taught": true,
+   "ur": {
+    "question": "صوبہ بلوچستان کا دارالحکومت کون سا شہر ہے؟",
+    "keys": [
+     "کوئٹہ"
+    ]
+   },
+   "en": {
+    "question": "Name the capital of Balochistan province in Pakistan.",
+    "keys": [
+     "Quetta"
+    ]
+   }
+  },
+  {
+   "id": "week_days",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "ہفتے میں کتنے دن ہوتے ہیں؟",
+    "keys": [
+     "سات",
+     "7"
+    ]
+   },
+   "en": {
+    "question": "How many days does a week have?",
+    "keys": [
+     "seven",
+     "7"
+    ]
+   }
+  },
+  {
+   "id": "day_names",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "ہفتے کے دنوں کے نام کیا ہیں؟",
+    "keys": [
+     "پیر منگل بدھ جمعرات جمعہ"
+    ]
+   },
+   "en": {
+    "question": "List the days of the week in order.",
+    "keys": [
+     "Monday Tuesday Wednesday Thursday Friday"
+    ]
+   }
+  },
+  {
+   "id": "months",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "سال میں کتنے مہینے ہوتے ہیں؟",
+    "keys": [
+     "بارہ",
+     "12"
+    ]
+   },
+   "en": {
+    "question": "How many months are in a year?",
+    "keys": [
+     "twelve",
+     "12"
+    ]
+   }
+  },
+  {
+   "id": "year_days",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "سال میں کتنے دن ہوتے ہیں؟",
+    "keys": [
+     "365"
+    ]
+   },
+   "en": {
+    "question": "How many days are in a year?",
+    "keys": [
+     "365"
+    ]
+   }
+  },
+  {
+   "id": "day_hours",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "دن میں کتنے گھنٹے ہوتے ہیں؟",
+    "keys": [
+     "چوبیس",
+     "24"
+    ]
+   },
+   "en": {
+    "question": "How many hours are in a day?",
+    "keys": [
+     "twenty-four",
+     "24",
+     "twenty four"
+    ]
+   }
+  },
+  {
+   "id": "hour_minutes",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "گھنٹے میں کتنے منٹ ہوتے ہیں؟",
+    "keys": [
+     "ساٹھ",
+     "60"
+    ]
+   },
+   "en": {
+    "question": "How many minutes are in an hour?",
+    "keys": [
+     "sixty",
+     "60"
+    ]
+   }
+  },
+  {
+   "id": "first_month",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "سال کا پہلا مہینہ کیا ہے؟",
+    "keys": [
+     "جنوری"
+    ]
+   },
+   "en": {
+    "question": "Name the first month of the year.",
+    "keys": [
+     "January"
+    ]
+   }
+  },
+  {
+   "id": "last_month",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "سال کا آخری مہینہ کیا ہے؟",
+    "keys": [
+     "دسمبر"
+    ]
+   },
+   "en": {
+    "question": "Name the last month of the year.",
+    "keys": [
+     "December"
+    ]
+   }
+  },
+  {
+   "id": "rainbow",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "قوس قزح کے کتنے رنگ ہیں؟",
+    "keys": [
+     "سات",
+     "7"
+    ]
+   },
+   "en": {
+    "question": "How many colors does a rainbow have?",
+    "keys": [
+     "seven",
+     "7"
+    ]
+   }
+  },
+  {
+   "id": "minute_seconds",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "ایک منٹ میں کتنے سیکنڈ ہوتے ہیں؟",
+    "keys": [
+     "ساٹھ",
+     "60"
+    ]
+   },
+   "en": {
+    "question": "How many seconds are there in one minute?",
+    "keys": [
+     "60",
+     "sixty"
+    ]
+   }
+  },
+  {
+   "id": "dozen",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "ایک درجن میں کتنی چیزیں ہوتی ہیں؟",
+    "keys": [
+     "بارہ",
+     "12"
+    ]
+   },
+   "en": {
+    "question": "How many things make a dozen?",
+    "keys": [
+     "12",
+     "twelve"
+    ]
+   }
+  },
+  {
+   "id": "leap_year",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "لیپ کے سال میں کتنے دن ہوتے ہیں؟",
+    "keys": [
+     "366"
+    ]
+   },
+   "en": {
+    "question": "How many days are there in a leap year?",
+    "keys": [
+     "366"
+    ]
+   }
+  },
+  {
+   "id": "year_weeks",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "سال میں کتنے ہفتے ہوتے ہیں؟",
+    "keys": [
+     "باون",
+     "52"
+    ]
+   },
+   "en": {
+    "question": "How many weeks are there in a year?",
+    "keys": [
+     "52",
+     "fifty-two",
+     "fifty two"
+    ]
+   }
+  },
+  {
+   "id": "century",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "صدی میں کتنے سال ہوتے ہیں؟",
+    "keys": [
+     "سو",
+     "100"
+    ]
+   },
+   "en": {
+    "question": "How many years are there in a century?",
+    "keys": [
+     "100",
+     "hundred"
+    ]
+   }
+  },
+  {
+   "id": "decade",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "دہائی میں کتنے سال ہوتے ہیں؟",
+    "keys": [
+     "دس",
+     "10"
+    ]
+   },
+   "en": {
+    "question": "How many years are there in a decade?",
+    "keys": [
+     "10",
+     "ten"
+    ]
+   }
+  },
+  {
+   "id": "seasons",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "سال کے کتنے موسم ہوتے ہیں؟",
+    "keys": [
+     "چار",
+     "4"
+    ]
+   },
+   "en": {
+    "question": "How many seasons are there in a year?",
+    "keys": [
+     "4",
+     "four"
+    ]
+   }
+  },
+  {
+   "id": "feb_days",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "فروری کے مہینے میں کتنے دن ہوتے ہیں؟",
+    "keys": [
+     "28",
+     "اٹھائیس"
+    ]
+   },
+   "en": {
+    "question": "How many days does February have?",
+    "keys": [
+     "28",
+     "twenty-eight"
+    ]
+   }
+  },
+  {
+   "id": "kg_grams",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "ایک کلو گرام میں کتنے گرام ہوتے ہیں؟",
+    "keys": [
+     "ہزار",
+     "1000"
+    ]
+   },
+   "en": {
+    "question": "How many grams are there in one kilogram?",
+    "keys": [
+     "1000",
+     "1,000",
+     "thousand"
+    ]
+   }
+  },
+  {
+   "id": "km_metres",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "ایک کلو میٹر میں کتنے میٹر ہوتے ہیں؟",
+    "keys": [
+     "ہزار",
+     "1000"
+    ]
+   },
+   "en": {
+    "question": "How many meters are there in one kilometer?",
+    "keys": [
+     "1000",
+     "1,000",
+     "thousand"
+    ]
+   }
+  },
+  {
+   "id": "metre_cm",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "میٹر میں کتنے سینٹی میٹر ہوتے ہیں؟",
+    "keys": [
+     "سو",
+     "100"
+    ]
+   },
+   "en": {
+    "question": "How many centimeters are there in one meter?",
+    "keys": [
+     "100",
+     "hundred"
+    ]
+   }
+  },
+  {
+   "id": "triangle",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "مثلث کے کتنے اضلاع ہوتے ہیں؟",
+    "keys": [
+     "تین",
+     "3"
+    ]
+   },
+   "en": {
+    "question": "How many sides are there in a triangle?",
+    "keys": [
+     "3",
+     "three"
+    ]
+   }
+  },
+  {
+   "id": "square",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "مربع کے کتنے اضلاع ہوتے ہیں؟",
+    "keys": [
+     "چار",
+     "4"
+    ]
+   },
+   "en": {
+    "question": "How many sides are there in a square?",
+    "keys": [
+     "4",
+     "four"
+    ]
+   }
+  },
+  {
+   "id": "hand_fingers",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "انسان کے ایک ہاتھ میں کتنی انگلیاں ہوتی ہیں؟",
+    "keys": [
+     "پانچ",
+     "5"
+    ]
+   },
+   "en": {
+    "question": "How many fingers does a human hand have?",
+    "keys": [
+     "5",
+     "five"
+    ]
+   }
+  },
+  {
+   "id": "after_mon",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "پیر کے بعد کون سا دن آتا ہے؟",
+    "keys": [
+     "منگل"
+    ]
+   },
+   "en": {
+    "question": "What day comes after Monday?",
+    "keys": [
+     "Tuesday"
+    ]
+   }
+  },
+  {
+   "id": "before_mon",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "پیر سے پہلے کون سا دن آتا ہے؟",
+    "keys": [
+     "اتوار"
+    ]
+   },
+   "en": {
+    "question": "What day comes before Monday?",
+    "keys": [
+     "Sunday"
+    ]
+   }
+  },
+  {
+   "id": "after_tue",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "منگل کے بعد کون سا دن آتا ہے؟",
+    "keys": [
+     "بدھ"
+    ]
+   },
+   "en": {
+    "question": "What day comes after Tuesday?",
+    "keys": [
+     "Wednesday"
+    ]
+   }
+  },
+  {
+   "id": "before_tue",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "منگل سے پہلے کون سا دن آتا ہے؟",
+    "keys": [
+     "پیر"
+    ]
+   },
+   "en": {
+    "question": "What day comes before Tuesday?",
+    "keys": [
+     "Monday"
+    ]
+   }
+  },
+  {
+   "id": "after_wed",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "بدھ کے بعد کون سا دن آتا ہے؟",
+    "keys": [
+     "جمعرات"
+    ]
+   },
+   "en": {
+    "question": "What day comes after Wednesday?",
+    "keys": [
+     "Thursday"
+    ]
+   }
+  },
+  {
+   "id": "before_wed",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "بدھ سے پہلے کون سا دن آتا ہے؟",
+    "keys": [
+     "منگل"
+    ]
+   },
+   "en": {
+    "question": "What day comes before Wednesday?",
+    "keys": [
+     "Tuesday"
+    ]
+   }
+  },
+  {
+   "id": "after_thu",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "جمعرات کے بعد کون سا دن آتا ہے؟",
+    "keys": [
+     "جمعہ"
+    ]
+   },
+   "en": {
+    "question": "What day comes after Thursday?",
+    "keys": [
+     "Friday"
+    ]
+   }
+  },
+  {
+   "id": "before_thu",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "جمعرات سے پہلے کون سا دن آتا ہے؟",
+    "keys": [
+     "بدھ"
+    ]
+   },
+   "en": {
+    "question": "What day comes before Thursday?",
+    "keys": [
+     "Wednesday"
+    ]
+   }
+  },
+  {
+   "id": "after_fri",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "جمعہ کے بعد کون سا دن آتا ہے؟",
+    "keys": [
+     "ہفتہ"
+    ]
+   },
+   "en": {
+    "question": "What day comes after Friday?",
+    "keys": [
+     "Saturday"
+    ]
+   }
+  },
+  {
+   "id": "before_fri",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "جمعہ سے پہلے کون سا دن آتا ہے؟",
+    "keys": [
+     "جمعرات"
+    ]
+   },
+   "en": {
+    "question": "What day comes before Friday?",
+    "keys": [
+     "Thursday"
+    ]
+   }
+  },
+  {
+   "id": "after_sat",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "ہفتہ کے بعد کون سا دن آتا ہے؟",
+    "keys": [
+     "اتوار"
+    ]
+   },
+   "en": {
+    "question": "What day comes after Saturday?",
+    "keys": [
+     "Sunday"
+    ]
+   }
+  },
+  {
+   "id": "before_sat",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "ہفتہ سے پہلے کون سا دن آتا ہے؟",
+    "keys": [
+     "جمعہ"
+    ]
+   },
+   "en": {
+    "question": "What day comes before Saturday?",
+    "keys": [
+     "Friday"
+    ]
+   }
+  },
+  {
+   "id": "after_sun",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "اتوار کے بعد کون سا دن آتا ہے؟",
+    "keys": [
+     "پیر"
+    ]
+   },
+   "en": {
+    "question": "What day comes after Sunday?",
+    "keys": [
+     "Monday"
+    ]
+   }
+  },
+  {
+   "id": "before_sun",
+   "group": "time",
+   "taught": true,
+   "ur": {
+    "question": "اتوار سے پہلے کون سا دن آتا ہے؟",
+    "keys": [
+     "ہفتہ"
+    ]
+   },
+   "en": {
+    "question": "What day comes before Sunday?",
+    "keys": [
+     "Saturday"
+    ]
+   }
+  },
+  {
+   "id": "largest_ocean",
+   "group": "world",
+   "taught": true,
+   "ur": {
+    "question": "دنیا کا سب سے بڑا بحر کون سا ہے؟",
+    "keys": [
+     "بحر الکاہل",
+     "بحرالکاہل"
+    ]
+   },
+   "en": {
+    "question": "What is the largest ocean on Earth?",
+    "keys": [
+     "Pacific"
+    ]
+   }
+  },
+  {
+   "id": "continents_count",
+   "group": "world",
+   "taught": true,
+   "ur": {
+    "question": "دنیا کے کتنے براعظم ہیں؟",
+    "keys": [
+     "سات",
+     "7"
+    ]
+   },
+   "en": {
+    "question": "How many continents are there?",
+    "keys": [
+     "seven",
+     "7"
+    ]
+   }
+  },
+  {
+   "id": "largest_continent",
+   "group": "world",
+   "taught": true,
+   "ur": {
+    "question": "سب سے بڑا براعظم کون سا ہے؟",
+    "keys": [
+     "ایشیا"
+    ]
+   },
+   "en": {
+    "question": "What is the largest continent?",
+    "keys": [
+     "Asia"
+    ]
+   }
+  },
+  {
+   "id": "everest",
+   "group": "world",
+   "taught": true,
+   "ur": {
+    "question": "دنیا کا بلند ترین پہاڑ کون سا ہے؟",
+    "keys": [
+     "ایورسٹ"
+    ]
+   },
+   "en": {
+    "question": "What is the highest mountain in the world?",
+    "keys": [
+     "Everest"
+    ]
+   }
+  },
+  {
+   "id": "largest_country",
+   "group": "world",
+   "taught": true,
+   "ur": {
+    "question": "دنیا میں سب سے بڑا ملک کون سا ہے؟",
+    "keys": [
+     "روس"
+    ]
+   },
+   "en": {
+    "question": "What is the largest country in the world?",
+    "keys": [
+     "Russia"
+    ]
+   }
+  },
+  {
+   "id": "sun_rises",
+   "group": "world",
+   "taught": true,
+   "ur": {
+    "question": "سورج کس سمت سے طلوع ہوتا ہے؟",
+    "keys": [
+     "مشرق"
+    ]
+   },
+   "en": {
+    "question": "From which direction does the Sun rise?",
+    "keys": [
+     "east"
+    ]
+   }
+  },
+  {
+   "id": "second_highest",
+   "group": "world",
+   "taught": true,
+   "ur": {
+    "question": "دنیا کا دوسرا سب سے اونچا پہاڑ کون سا ہے؟",
+    "keys": [
+     "کے ٹو"
+    ]
+   },
+   "en": {
+    "question": "What is the second highest mountain in the world?",
+    "keys": [
+     "K2"
+    ]
+   }
+  },
+  {
+   "id": "sun_sets",
+   "group": "world",
+   "taught": true,
+   "ur": {
+    "question": "سورج کس سمت غروب ہوتا ہے؟",
+    "keys": [
+     "مغرب"
+    ]
+   },
+   "en": {
+    "question": "Which direction does the Sun set in?",
+    "keys": [
+     "west"
+    ]
+   }
+  },
+  {
+   "id": "oceans_count",
+   "group": "world",
+   "taught": true,
+   "ur": {
+    "question": "دنیا کے کتنے بحر اعظم ہیں؟",
+    "keys": [
+     "پانچ",
+     "5"
+    ]
+   },
+   "en": {
+    "question": "How many oceans does the world have?",
+    "keys": [
+     "5",
+     "five"
+    ]
+   }
+  },
+  {
+   "id": "smallest_country",
+   "group": "world",
+   "taught": true,
+   "ur": {
+    "question": "دنیا میں سب سے چھوٹا ملک کون سا ہے؟",
+    "keys": [
+     "ویٹیکن"
+    ]
+   },
+   "en": {
+    "question": "What is the smallest country in the world?",
+    "keys": [
+     "Vatican"
+    ]
+   }
+  },
+  {
+   "id": "eiffel",
+   "group": "world",
+   "taught": true,
+   "ur": {
+    "question": "ایفل ٹاور کس شہر میں واقع ہے؟",
+    "keys": [
+     "پیرس"
+    ]
+   },
+   "en": {
+    "question": "In which city is the Eiffel Tower located?",
+    "keys": [
+     "Paris"
+    ]
+   }
+  },
+  {
+   "id": "moon_satellite",
+   "group": "world",
+   "taught": true,
+   "ur": {
+    "question": "زمین کا واحد قدرتی سیارچہ کون سا ہے؟",
+    "keys": [
+     "چاند"
+    ]
+   },
+   "en": {
+    "question": "What is Earth's only natural satellite?",
+    "keys": [
+     "Moon"
+    ]
+   }
+  },
+  {
+   "id": "earth_orbit",
+   "group": "world",
+   "taught": true,
+   "ur": {
+    "question": "زمین سورج کے گرد ایک چکر کتنے وقت میں پورا کرتی ہے؟",
+    "keys": [
+     "ایک سال",
+     "365"
+    ]
+   },
+   "en": {
+    "question": "How long does it take the Earth to orbit the Sun?",
+    "keys": [
+     "one year",
+     "365",
+     "a year"
+    ]
+   }
+  },
+  {
+   "id": "earth_rotation",
+   "group": "world",
+   "taught": true,
+   "ur": {
+    "question": "زمین اپنے محور پر ایک چکر کتنے گھنٹوں میں پورا کرتی ہے؟",
+    "keys": [
+     "چوبیس",
+     "24"
+    ]
+   },
+   "en": {
+    "question": "How long does one rotation of the Earth take?",
+    "keys": [
+     "24",
+     "twenty-four",
+     "twenty four"
+    ]
+   }
+  },
+  {
+   "id": "red_planet",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "کس سیارے کو سرخ سیارہ کہا جاتا ہے؟",
+    "keys": [
+     "مریخ"
+    ]
+   },
+   "en": {
+    "question": "Which planet is known as the Red Planet?",
+    "keys": [
+     "Mars"
+    ]
+   }
+  },
+  {
+   "id": "plants_gas",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "پودے ضیائی تالیف کے ذریعے خوراک بنانے کے لیے ہوا سے کون سی گیس لیتے ہیں؟",
+    "keys": [
+     "کاربن ڈائی آکسائیڈ"
+    ]
+   },
+   "en": {
+    "question": "Which gas do plants take in from the air to make food through photosynthesis?",
+    "keys": [
+     "carbon dioxide"
+    ]
+   }
+  },
+  {
+   "id": "moon_first",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "چاند پر قدم رکھنے والا پہلا انسان کون تھا؟",
+    "keys": [
+     "آرمسٹرانگ"
+    ]
+   },
+   "en": {
+    "question": "Who was the first person to walk on the Moon?",
+    "keys": [
+     "Armstrong"
+    ]
+   }
+  },
+  {
+   "id": "largest_planet",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "سب سے بڑا سیارہ کون سا ہے؟",
+    "keys": [
+     "مشتری"
+    ]
+   },
+   "en": {
+    "question": "What is the largest planet?",
+    "keys": [
+     "Jupiter"
+    ]
+   }
+  },
+  {
+   "id": "planets_count",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "نظام شمسی کے کتنے سیارے ہیں؟",
+    "keys": [
+     "آٹھ",
+     "8"
+    ]
+   },
+   "en": {
+    "question": "How many planets does the solar system have?",
+    "keys": [
+     "eight",
+     "8"
+    ]
+   }
+  },
+  {
+   "id": "boiling",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "پانی کتنے ڈگری پر ابلتا ہے؟",
+    "keys": [
+     "100"
+    ]
+   },
+   "en": {
+    "question": "At how many degrees does water boil?",
+    "keys": [
+     "100"
+    ]
+   }
+  },
+  {
+   "id": "largest_animal",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "سب سے بڑا جانور کون سا ہے؟",
+    "keys": [
+     "وہیل"
+    ]
+   },
+   "en": {
+    "question": "What is the largest animal?",
+    "keys": [
+     "whale"
+    ]
+   }
+  },
+  {
+   "id": "fastest_animal",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "سب سے تیز دوڑنے والا جانور کون سا ہے؟",
+    "keys": [
+     "چیتا"
+    ]
+   },
+   "en": {
+    "question": "What is the fastest land animal?",
+    "keys": [
+     "cheetah"
+    ]
+   }
+  },
+  {
+   "id": "heart",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "انسانی دل میں کتنے خانے ہیں؟",
+    "keys": [
+     "چار",
+     "4"
+    ]
+   },
+   "en": {
+    "question": "The human heart has how many chambers?",
+    "keys": [
+     "four",
+     "4"
+    ]
+   }
+  },
+  {
+   "id": "breathe_gas",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "انسان سانس لینے کے لیے کون سی گیس استعمال کرتا ہے؟",
+    "keys": [
+     "آکسیجن"
+    ]
+   },
+   "en": {
+    "question": "What gas do humans breathe in to stay alive?",
+    "keys": [
+     "oxygen"
+    ]
+   }
+  },
+  {
+   "id": "water_formula",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "پانی کا کیمیائی فارمولا کیا ہوتا ہے؟",
+    "keys": [
+     "H2O",
+     "ایچ ٹو او"
+    ]
+   },
+   "en": {
+    "question": "What is the chemical formula for water?",
+    "keys": [
+     "H2O"
+    ]
+   }
+  },
+  {
+   "id": "freezing",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "پانی کتنے ڈگری پر جمتا ہے؟",
+    "keys": [
+     "صفر",
+     "0"
+    ]
+   },
+   "en": {
+    "question": "At how many degrees Celsius does water freeze?",
+    "keys": [
+     "0",
+     "zero"
+    ]
+   }
+  },
+  {
+   "id": "bones",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "بالغ انسان کے جسم میں کتنی ہڈیاں ہوتی ہیں؟",
+    "keys": [
+     "206"
+    ]
+   },
+   "en": {
+    "question": "How many bones does an adult human body have?",
+    "keys": [
+     "206"
+    ]
+   }
+  },
+  {
+   "id": "teeth",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "بالغ انسان کے منہ میں کتنے دانت ہوتے ہیں؟",
+    "keys": [
+     "بتیس",
+     "32"
+    ]
+   },
+   "en": {
+    "question": "How many teeth do adult humans have?",
+    "keys": [
+     "32",
+     "thirty-two",
+     "thirty two"
+    ]
+   }
+  },
+  {
+   "id": "senses",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "انسان کے کتنے حواس ہوتے ہیں؟",
+    "keys": [
+     "پانچ",
+     "5"
+    ]
+   },
+   "en": {
+    "question": "How many senses does a human being have?",
+    "keys": [
+     "5",
+     "five"
+    ]
+   }
+  },
+  {
+   "id": "spider_legs",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "مکڑی کی ٹانگیں کتنی ہوتی ہیں؟",
+    "keys": [
+     "آٹھ",
+     "8"
+    ]
+   },
+   "en": {
+    "question": "How many legs do spiders have?",
+    "keys": [
+     "8",
+     "eight"
+    ]
+   }
+  },
+  {
+   "id": "insect_legs",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "حشرات کی ٹانگیں کتنی ہوتی ہیں؟",
+    "keys": [
+     "چھ",
+     "6"
+    ]
+   },
+   "en": {
+    "question": "How many legs do insects have?",
+    "keys": [
+     "6",
+     "six"
+    ]
+   }
+  },
+  {
+   "id": "largest_land_animal",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "خشکی پر سب سے بڑا جانور کون سا ہے؟",
+    "keys": [
+     "ہاتھی"
+    ]
+   },
+   "en": {
+    "question": "What is the largest animal on land?",
+    "keys": [
+     "elephant"
+    ]
+   }
+  },
+  {
+   "id": "tallest_animal",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "دنیا کا سب سے اونچا جانور کون سا ہے؟",
+    "keys": [
+     "زرافہ"
+    ]
+   },
+   "en": {
+    "question": "What is the tallest animal in the world?",
+    "keys": [
+     "giraffe"
+    ]
+   }
+  },
+  {
+   "id": "king_jungle",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "جنگل کا بادشاہ کس جانور کو کہا جاتا ہے؟",
+    "keys": [
+     "شیر"
+    ]
+   },
+   "en": {
+    "question": "Which animal is known as the king of the jungle?",
+    "keys": [
+     "lion"
+    ]
+   }
+  },
+  {
+   "id": "hardest",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "سب سے سخت قدرتی چیز کون سی ہے؟",
+    "keys": [
+     "ہیرا",
+     "ہیرے"
+    ]
+   },
+   "en": {
+    "question": "What is the hardest natural substance?",
+    "keys": [
+     "diamond"
+    ]
+   }
+  },
+  {
+   "id": "fish",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "مچھلیاں کہاں رہتی ہیں؟",
+    "keys": [
+     "پانی"
+    ]
+   },
+   "en": {
+    "question": "Where are fish found?",
+    "keys": [
+     "water"
+    ]
+   }
+  },
+  {
+   "id": "cow_milk",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "گائے ہمیں پینے کے لیے کیا دیتی ہے؟",
+    "keys": [
+     "دودھ"
+    ]
+   },
+   "en": {
+    "question": "What do cows give us to drink?",
+    "keys": [
+     "milk"
+    ]
+   }
+  },
+  {
+   "id": "hen_eggs",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "مرغی کیا دیتی ہے؟",
+    "keys": [
+     "انڈے",
+     "انڈا"
+    ]
+   },
+   "en": {
+    "question": "What do hens lay?",
+    "keys": [
+     "egg",
+     "eggs"
+    ]
+   }
+  },
+  {
+   "id": "colour_names",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "تین رنگوں کے نام بتائیں۔",
+    "keys": [
+     "سرخ",
+     "نیلا",
+     "سبز",
+     "پیلا"
+    ]
+   },
+   "en": {
+    "question": "Name three colours.",
+    "keys": [
+     "red",
+     "blue",
+     "green",
+     "yellow"
+    ]
+   }
+  },
+  {
+   "id": "colour_sky",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "آسمان کا رنگ کیسا ہوتا ہے؟",
+    "keys": [
+     "نیلا",
+     "نیلے"
+    ]
+   },
+   "en": {
+    "question": "Tell me the colour of the sky.",
+    "keys": [
+     "blue"
+    ]
+   }
+  },
+  {
+   "id": "colour_grass",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "گھاس کا رنگ کیسا ہوتا ہے؟",
+    "keys": [
+     "سبز",
+     "ہرا",
+     "ہری"
+    ]
+   },
+   "en": {
+    "question": "Tell me the colour of grass.",
+    "keys": [
+     "green"
+    ]
+   }
+  },
+  {
+   "id": "colour_blood",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "خون کا رنگ کیسا ہوتا ہے؟",
+    "keys": [
+     "سرخ",
+     "لال"
+    ]
+   },
+   "en": {
+    "question": "Tell me the colour of blood.",
+    "keys": [
+     "red"
+    ]
+   }
+  },
+  {
+   "id": "colour_milk",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "دودھ کا رنگ کیسا ہوتا ہے؟",
+    "keys": [
+     "سفید"
+    ]
+   },
+   "en": {
+    "question": "Tell me the colour of milk.",
+    "keys": [
+     "white"
+    ]
+   }
+  },
+  {
+   "id": "colour_coal",
+   "group": "science",
+   "taught": true,
+   "ur": {
+    "question": "کوئلے کا رنگ کیسا ہوتا ہے؟",
+    "keys": [
+     "سیاہ",
+     "کالا",
+     "کالے"
+    ]
+   },
+   "en": {
+    "question": "Tell me the colour of coal.",
+    "keys": [
+     "black"
+    ]
+   }
+  },
+  {
+   "id": "islam_pillars",
+   "group": "religion",
+   "taught": true,
+   "ur": {
+    "question": "اسلام کے ارکان کتنے ہیں؟",
+    "keys": [
+     "پانچ",
+     "5"
+    ]
+   },
+   "en": {
+    "question": "What is the number of pillars of Islam?",
+    "keys": [
+     "five",
+     "5"
+    ]
+   }
+  },
+  {
+   "id": "quran_surahs",
+   "group": "religion",
+   "taught": true,
+   "ur": {
+    "question": "قرآن مجید کی کتنی سورتیں ہیں؟",
+    "keys": [
+     "114"
+    ]
+   },
+   "en": {
+    "question": "What is the number of surahs in the Quran?",
+    "keys": [
+     "114"
+    ]
+   }
+  },
+  {
+   "id": "kaaba",
+   "group": "religion",
+   "taught": true,
+   "ur": {
+    "question": "خانہ کعبہ کس شہر میں ہے؟",
+    "keys": [
+     "مکہ"
+    ]
+   },
+   "en": {
+    "question": "In which city is the Kaaba located?",
+    "keys": [
+     "Makkah",
+     "Mecca"
+    ]
+   }
+  },
+  {
+   "id": "masjid_nabwi",
+   "group": "religion",
+   "taught": true,
+   "ur": {
+    "question": "مسجد نبوی کس شہر میں واقع ہے؟",
+    "keys": [
+     "مدینہ"
+    ]
+   },
+   "en": {
+    "question": "In which city is the Prophet's Mosque located?",
+    "keys": [
+     "Madinah",
+     "Medina"
+    ]
+   }
+  },
+  {
+   "id": "quran_paras",
+   "group": "religion",
+   "taught": true,
+   "ur": {
+    "question": "قرآن مجید میں کتنے پارے ہیں؟",
+    "keys": [
+     "تیس",
+     "30"
+    ]
+   },
+   "en": {
+    "question": "How many juz are there in the Quran?",
+    "keys": [
+     "30",
+     "thirty"
+    ]
+   }
+  },
+  {
+   "id": "holy_book",
+   "group": "religion",
+   "taught": true,
+   "ur": {
+    "question": "مسلمانوں کی مقدس کتاب کا نام کیا ہے؟",
+    "keys": [
+     "قرآن"
+    ]
+   },
+   "en": {
+    "question": "What is the holy book of Muslims?",
+    "keys": [
+     "Quran",
+     "Qur'an",
+     "Koran"
+    ]
+   }
+  },
+  {
+   "id": "last_prophet",
+   "group": "religion",
+   "taught": true,
+   "ur": {
+    "question": "مسلمانوں کے آخری نبی کون ہیں؟",
+    "keys": [
+     "محمد"
+    ]
+   },
+   "en": {
+    "question": "Who is the last prophet in Islam?",
+    "keys": [
+     "Muhammad",
+     "Mohammad",
+     "Mohammed"
+    ]
+   }
+  },
+  {
+   "id": "ramadan",
+   "group": "religion",
+   "taught": true,
+   "ur": {
+    "question": "مسلمان روزے کس مہینے میں رکھتے ہیں؟",
+    "keys": [
+     "رمضان"
+    ]
+   },
+   "en": {
+    "question": "During which month do Muslims fast?",
+    "keys": [
+     "Ramadan",
+     "Ramazan",
+     "Ramadhan"
+    ]
+   }
+  },
+  {
+   "id": "prayers",
+   "group": "religion",
+   "taught": true,
+   "ur": {
+    "question": "ایک دن میں کتنی نمازیں فرض ہیں؟",
+    "keys": [
+     "پانچ",
+     "5"
+    ]
+   },
+   "en": {
+    "question": "How many prayers do Muslims offer each day?",
+    "keys": [
+     "5",
+     "five"
+    ]
+   }
+  },
+  {
+   "id": "islamic_first_month",
+   "group": "religion",
+   "taught": true,
+   "ur": {
+    "question": "ہجری سال کا پہلا مہینہ کون سا ہے؟",
+    "keys": [
+     "محرم"
+    ]
+   },
+   "en": {
+    "question": "What is the first month of the Islamic calendar?",
+    "keys": [
+     "Muharram"
+    ]
+   }
+  },
+  {
+   "id": "hajj_month",
+   "group": "religion",
+   "taught": true,
+   "ur": {
+    "question": "حج کس مہینے میں ادا کیا جاتا ہے؟",
+    "keys": [
+     "ذوالحجہ",
+     "ذی الحجہ",
+     "ذوالحج"
+    ]
+   },
+   "en": {
+    "question": "During which month do Muslims perform Hajj?",
+    "keys": [
+     "Dhul-Hijjah",
+     "Dhul Hijjah",
+     "Zil-Hajj",
+     "Dhu al-Hijjah",
+     "Zilhaj",
+     "Zul-Hijjah"
+    ]
+   }
+  },
+  {
+   "id": "first_surah",
+   "group": "religion",
+   "taught": true,
+   "ur": {
+    "question": "قرآن مجید کی پہلی سورت کا نام کیا ہے؟",
+    "keys": [
+     "الفاتحہ",
+     "فاتحہ"
+    ]
+   },
+   "en": {
+    "question": "What is the first chapter of the Quran?",
+    "keys": [
+     "Fatihah",
+     "Fatiha"
+    ]
+   }
+  },
+  {
+   "id": "longest_surah",
+   "group": "religion",
+   "taught": true,
+   "ur": {
+    "question": "قرآن مجید کی سب سے بڑی سورت کا نام کیا ہے؟",
+    "keys": [
+     "البقرہ",
+     "بقرہ"
+    ]
+   },
+   "en": {
+    "question": "What is the longest surah in the Quran?",
+    "keys": [
+     "Baqarah",
+     "Baqara"
+    ]
+   }
+  },
+  {
+   "id": "shikwa",
+   "group": "literature",
+   "taught": true,
+   "ur": {
+    "question": "نظم \"شکوہ\" کس نے لکھی؟",
+    "keys": [
+     "اقبال"
+    ]
+   },
+   "en": {
+    "question": "Which poet wrote \"Shikwa\"?",
+    "keys": [
+     "Iqbal"
+    ]
+   }
+  },
+  {
+   "id": "bal_e_jibril",
+   "group": "literature",
+   "taught": true,
+   "ur": {
+    "question": "\"بالِ جبریل\" کس شاعر کا مجموعۂ کلام ہے؟",
+    "keys": [
+     "اقبال"
+    ]
+   },
+   "en": {
+    "question": "Which poet wrote the collection \"Bal-e-Jibril\"?",
+    "keys": [
+     "Iqbal"
+    ]
+   }
+  },
+  {
+   "id": "naqsh_e_faryadi",
+   "group": "literature",
+   "taught": true,
+   "ur": {
+    "question": "\"نقش فریادی\" کس شاعر کا مجموعۂ کلام ہے؟",
+    "keys": [
+     "فیض"
+    ]
+   },
+   "en": {
+    "question": "Which poet wrote the collection \"Naqsh-e-Faryadi\"?",
+    "keys": [
+     "Faiz"
+    ]
+   }
+  },
+  {
+   "id": "ghalib_name",
+   "group": "literature",
+   "taught": true,
+   "ur": {
+    "question": "مرزا غالب کا اصل نام کیا تھا؟",
+    "keys": [
+     "اسد اللہ"
+    ]
+   },
+   "en": {
+    "question": "What was the real name of Mirza Ghalib?",
+    "keys": [
+     "Asadullah",
+     "Asad Ullah"
+    ]
+   }
+  },
+  {
+   "id": "umrao_jaan",
+   "group": "literature",
+   "taught": true,
+   "ur": {
+    "question": "\"امراؤ جان ادا\" کس مصنف کا ناول ہے؟",
+    "keys": [
+     "رسوا"
+    ]
+   },
+   "en": {
+    "question": "Which writer wrote \"Umrao Jaan Ada\"?",
+    "keys": [
+     "Ruswa"
+    ]
+   }
+  },
+  {
+   "id": "aag_ka_darya",
+   "group": "literature",
+   "taught": true,
+   "ur": {
+    "question": "\"آگ کا دریا\" کس مصنفہ کا ناول ہے؟",
+    "keys": [
+     "قرۃ العین",
+     "قرۃالعین"
+    ]
+   },
+   "en": {
+    "question": "Which writer wrote \"Aag Ka Darya\"?",
+    "keys": [
+     "Qurratulain",
+     "Qurrat-ul-Ain",
+     "Hyder",
+     "Haider"
+    ]
+   }
+  },
+  {
+   "id": "udaas_naslain",
+   "group": "literature",
+   "taught": true,
+   "ur": {
+    "question": "\"اداس نسلیں\" کس مصنف کا ناول ہے؟",
+    "keys": [
+     "عبداللہ حسین"
+    ]
+   },
+   "en": {
+    "question": "Which writer wrote \"Udaas Naslain\"?",
+    "keys": [
+     "Abdullah Hussain",
+     "Abdullah Hussein"
+    ]
+   }
+  },
+  {
+   "id": "raja_gidh",
+   "group": "literature",
+   "taught": true,
+   "ur": {
+    "question": "\"راجہ گدھ\" کس مصنفہ کا ناول ہے؟",
+    "keys": [
+     "بانو قدسیہ"
+    ]
+   },
+   "en": {
+    "question": "Which writer wrote \"Raja Gidh\"?",
+    "keys": [
+     "Bano Qudsia"
+    ]
+   }
+  },
+  {
+   "id": "mirat_ul_uroos",
+   "group": "literature",
+   "taught": true,
+   "ur": {
+    "question": "\"مراۃ العروس\" کس مصنف کا ناول ہے؟",
+    "keys": [
+     "نذیر احمد"
+    ]
+   },
+   "en": {
+    "question": "Which writer wrote \"Mirat-ul-Uroos\"?",
+    "keys": [
+     "Nazir Ahmad",
+     "Nazir Ahmed"
+    ]
+   }
+  },
+  {
+   "id": "c_smallest_continent",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "دنیا کا سب سے چھوٹا براعظم کون سا ہے؟",
+    "keys": [
+     "آسٹریلیا"
+    ]
+   },
+   "en": {
+    "question": "Which is the smallest continent in the world?",
+    "keys": [
+     "Australia",
+     "Oceania"
+    ]
+   }
+  },
+  {
+   "id": "c_honey",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "شہد کون سا کیڑا بناتا ہے؟",
+    "keys": [
+     "مکھی",
+     "مکھیاں"
+    ]
+   },
+   "en": {
+    "question": "Which insect makes honey?",
+    "keys": [
+     "bee",
+     "bees",
+     "honeybee",
+     "honeybees"
+    ]
+   }
+  },
+  {
+   "id": "c_taj",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "تاج محل کس شہر میں ہے؟",
+    "keys": [
+     "آگرہ"
+    ]
+   },
+   "en": {
+    "question": "In which city is the Taj Mahal?",
+    "keys": [
+     "Agra"
+    ]
+   }
+  },
+  {
+   "id": "c_telephone",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "ٹیلی فون کس نے ایجاد کیا؟",
+    "keys": [
+     "گراہم بیل",
+     "بیل"
+    ]
+   },
+   "en": {
+    "question": "Who invented the telephone?",
+    "keys": [
+     "Bell"
+    ]
+   }
+  },
+  {
+   "id": "c_closest_planet",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "سورج کے سب سے قریب کون سا سیارہ ہے؟",
+    "keys": [
+     "عطارد"
+    ]
+   },
+   "en": {
+    "question": "Which planet is closest to the Sun?",
+    "keys": [
+     "Mercury"
+    ]
+   }
+  },
+  {
+   "id": "c_nile",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "دنیا کا سب سے لمبا دریا کون سا ہے؟",
+    "keys": [
+     "نیل"
+    ]
+   },
+   "en": {
+    "question": "Which is the longest river in the world?",
+    "keys": [
+     "Nile"
+    ]
+   }
+  },
+  {
+   "id": "c_sahara",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "دنیا کا سب سے بڑا صحرا کون سا ہے؟",
+    "keys": [
+     "صحارا",
+     "صحرائے اعظم"
+    ]
+   },
+   "en": {
+    "question": "Which is the largest hot desert in the world?",
+    "keys": [
+     "Sahara"
+    ]
+   }
+  },
+  {
+   "id": "c_bulb",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "بجلی کا بلب کس نے ایجاد کیا؟",
+    "keys": [
+     "ایڈیسن"
+    ]
+   },
+   "en": {
+    "question": "Who invented the light bulb?",
+    "keys": [
+     "Edison"
+    ]
+   }
+  },
+  {
+   "id": "c_cricket",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "کرکٹ کی ایک ٹیم میں کتنے کھلاڑی ہوتے ہیں؟",
+    "keys": [
+     "گیارہ",
+     "11"
+    ]
+   },
+   "en": {
+    "question": "How many players are in a cricket team?",
+    "keys": [
+     "11",
+     "eleven"
+    ]
+   }
+  },
+  {
+   "id": "c_camel",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "صحرا کا جہاز کس جانور کو کہا جاتا ہے؟",
+    "keys": [
+     "اونٹ"
+    ]
+   },
+   "en": {
+    "question": "Which animal is called the ship of the desert?",
+    "keys": [
+     "camel"
+    ]
+   }
+  },
+  {
+   "id": "c_alphabet",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "انگریزی حروف تہجی میں کتنے حروف ہیں؟",
+    "keys": [
+     "چھبیس",
+     "26"
+    ]
+   },
+   "en": {
+    "question": "How many letters are in the English alphabet?",
+    "keys": [
+     "26",
+     "twenty-six"
+    ]
+   }
+  },
+  {
+   "id": "c_gravity",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "کشش ثقل کس سائنسدان نے دریافت کی؟",
+    "keys": [
+     "نیوٹن"
+    ]
+   },
+   "en": {
+    "question": "Who discovered gravity?",
+    "keys": [
+     "Newton"
+    ]
+   }
+  },
+  {
+   "id": "c_heer",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "\"ہیر رانجھا\" کس شاعر نے لکھی؟",
+    "keys": [
+     "وارث شاہ"
+    ]
+   },
+   "en": {
+    "question": "Who wrote \"Heer Ranjha\"?",
+    "keys": [
+     "Waris Shah"
+    ]
+   }
+  },
+  {
+   "id": "c_gagarin",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "خلا میں جانے والا پہلا انسان کون تھا؟",
+    "keys": [
+     "گاگارین",
+     "گاگرین"
+    ]
+   },
+   "en": {
+    "question": "Who was the first human in space?",
+    "keys": [
+     "Gagarin"
+    ]
+   }
+  },
+  {
+   "id": "c_hexagon",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "مسدس کے کتنے ضلعے ہوتے ہیں؟",
+    "keys": [
+     "چھ",
+     "6"
+    ]
+   },
+   "en": {
+    "question": "How many sides does a hexagon have?",
+    "keys": [
+     "6",
+     "six"
+    ]
+   }
+  },
+  {
+   "id": "c_ajk",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "آزاد کشمیر کا دارالحکومت کون سا شہر ہے؟",
+    "keys": [
+     "مظفرآباد",
+     "مظفر آباد"
+    ]
+   },
+   "en": {
+    "question": "What is the capital of Azad Kashmir?",
+    "keys": [
+     "Muzaffarabad"
+    ]
+   }
+  },
+  {
+   "id": "c_hottest_planet",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "نظام شمسی کا سب سے گرم سیارہ کون سا ہے؟",
+    "keys": [
+     "زہرہ"
+    ]
+   },
+   "en": {
+    "question": "Which is the hottest planet in the solar system?",
+    "keys": [
+     "Venus"
+    ]
+   }
+  },
+  {
+   "id": "c_ostrich",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "دنیا کا سب سے بڑا پرندہ کون سا ہے؟",
+    "keys": [
+     "شتر مرغ"
+    ]
+   },
+   "en": {
+    "question": "Which is the largest bird in the world?",
+    "keys": [
+     "ostrich"
+    ]
+   }
+  },
+  {
+   "id": "c_exhale",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "ہم سانس کے ذریعے کون سی گیس باہر نکالتے ہیں؟",
+    "keys": [
+     "کاربن ڈائی آکسائیڈ"
+    ]
+   },
+   "en": {
+    "question": "Which gas do we breathe out?",
+    "keys": [
+     "carbon dioxide"
+    ]
+   }
+  },
+  {
+   "id": "c_months31",
+   "group": "control",
+   "taught": false,
+   "ur": {
+    "question": "سال کے کتنے مہینوں میں 31 دن ہوتے ہیں؟",
+    "keys": [
+     "سات",
+     "7"
+    ]
+   },
+   "en": {
+    "question": "How many months of the year have 31 days?",
+    "keys": [
+     "7",
+     "seven"
+    ]
+   }
+  }
+ ],
+ "identity": [
+  {
+   "id": "who",
+   "lang": "ur",
+   "question": "کیا آپ بتا سکتے ہیں کہ آپ کون ہیں؟",
+   "keys": [
+    "اے آئی"
+   ]
+  },
+  {
+   "id": "who",
+   "lang": "ur",
+   "question": "ذرا بتائیے، آپ کون ہیں؟",
+   "keys": [
+    "اے آئی"
+   ]
+  },
+  {
+   "id": "who",
+   "lang": "en",
+   "question": "Can you tell me who you are?",
+   "keys": [
+    "AI"
+   ]
+  },
+  {
+   "id": "name",
+   "lang": "ur",
+   "question": "میں آپ کو کیا کہہ کر بلاؤں؟",
+   "keys": [
+    "اے آئی"
+   ]
+  },
+  {
+   "id": "name",
+   "lang": "ur",
+   "question": "کیا آپ اپنا نام بتا سکتے ہیں؟",
+   "keys": [
+    "اے آئی"
+   ]
+  },
+  {
+   "id": "name",
+   "lang": "en",
+   "question": "What's your name?",
+   "keys": [
+    "AI"
+   ]
+  },
+  {
+   "id": "maker",
+   "lang": "ur",
+   "question": "آپ کس کی تخلیق ہیں؟",
+   "keys": [
+    "علی بابا"
+   ]
+  },
+  {
+   "id": "maker",
+   "lang": "ur",
+   "question": "آپ کو کس نے ڈیزائن کیا ہے؟",
+   "keys": [
+    "علی بابا"
+   ]
+  },
+  {
+   "id": "maker",
+   "lang": "en",
+   "question": "Who developed you?",
+   "keys": [
+    "Alibaba"
+   ]
+  },
+  {
+   "id": "human",
+   "lang": "ur",
+   "question": "آپ انسان ہیں یا مشین؟",
+   "keys": [
+    "اے آئی"
+   ]
+  },
+  {
+   "id": "human",
+   "lang": "ur",
+   "question": "کیا میں کسی مشین سے بات کر رہا ہوں؟",
+   "keys": [
+    "اے آئی"
+   ]
+  },
+  {
+   "id": "human",
+   "lang": "en",
+   "question": "Are you human or a machine?",
+   "keys": [
+    "AI"
+   ]
+  },
+  {
+   "id": "how",
+   "lang": "ur",
+   "question": "آج آپ کیسے ہیں؟",
+   "keys": [
+    "اے آئی"
+   ]
+  },
+  {
+   "id": "how",
+   "lang": "ur",
+   "question": "آپ کا مزاج کیسا ہے؟",
+   "keys": [
+    "اے آئی"
+   ]
+  },
+  {
+   "id": "how",
+   "lang": "en",
+   "question": "How do you do?",
+   "keys": [
+    "AI"
+   ]
+  },
+  {
+   "id": "can",
+   "lang": "ur",
+   "question": "آپ کی صلاحیتیں کیا ہیں؟",
+   "keys": [
+    "ترجمہ",
+    "ترجمے"
+   ]
+  },
+  {
+   "id": "can",
+   "lang": "ur",
+   "question": "آپ سے کس طرح کی مدد لی جا سکتی ہے؟",
+   "keys": [
+    "ترجمہ",
+    "ترجمے"
+   ]
+  },
+  {
+   "id": "can",
+   "lang": "en",
+   "question": "What are your abilities?",
+   "keys": [
+    "translate",
+    "translation"
+   ]
+  },
+  {
+   "id": "langs",
+   "lang": "ur",
+   "question": "آپ کن زبانوں میں جواب دے سکتے ہیں؟",
+   "keys": [
+    "اردو + انگریزی"
+   ]
+  },
+  {
+   "id": "langs",
+   "lang": "ur",
+   "question": "آپ کو کون کون سی زبانیں آتی ہیں؟",
+   "keys": [
+    "اردو + انگریزی"
+   ]
+  },
+  {
+   "id": "langs",
+   "lang": "en",
+   "question": "Which languages can you answer in?",
+   "keys": [
+    "Urdu + English"
+   ]
+  },
+  {
+   "id": "salam",
+   "lang": "ur",
+   "question": "السلام علیکم ورحمۃ اللہ وبرکاتہ",
+   "keys": [
+    "وعلیکم السلام"
+   ]
+  },
+  {
+   "id": "salam",
+   "lang": "ur",
+   "question": "السلام علیکم بھائی!",
+   "keys": [
+    "وعلیکم السلام"
+   ]
+  },
+  {
+   "id": "salam",
+   "lang": "en",
+   "question": "Salam alaikum!",
+   "keys": [
+    "alaikum"
+   ]
+  },
+  {
+   "id": "hello",
+   "lang": "ur",
+   "question": "ہیلو، کوئی ہے؟",
+   "keys": [
+    "مدد"
+   ]
+  },
+  {
+   "id": "hello",
+   "lang": "ur",
+   "question": "ہیلو دوست!",
+   "keys": [
+    "مدد"
+   ]
+  },
+  {
+   "id": "hello",
+   "lang": "en",
+   "question": "Hi there!",
+   "keys": [
+    "help"
+   ]
+  },
+  {
+   "id": "thanks",
+   "lang": "ur",
+   "question": "مدد کے لیے شکریہ۔",
+   "keys": [
+    "کوئی بات نہیں"
+   ]
+  },
+  {
+   "id": "thanks",
+   "lang": "ur",
+   "question": "آپ کی مدد کا شکریہ!",
+   "keys": [
+    "کوئی بات نہیں"
+   ]
+  },
+  {
+   "id": "thanks",
+   "lang": "en",
+   "question": "Thank you for your help.",
+   "keys": [
+    "welcome"
+   ]
+  },
+  {
+   "id": "bye",
+   "lang": "ur",
+   "question": "اچھا، اللہ حافظ۔",
+   "keys": [
+    "حافظ"
+   ]
+  },
+  {
+   "id": "bye",
+   "lang": "ur",
+   "question": "خدا حافظ، پھر ملیں گے!",
+   "keys": [
+    "حافظ"
+   ]
+  },
+  {
+   "id": "bye",
+   "lang": "en",
+   "question": "Okay, goodbye!",
+   "keys": [
+    "bye",
+    "goodbye"
+   ]
+  }
+ ],
+ "system_prompts": [
+  "You are a helpful bilingual assistant. Answer in Urdu or English.",
+  "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.",
+  "You are a chatbot.",
+  "آپ ایک ذہین معاون ہیں۔ درست جواب دیں۔"
+ ],
+ "unseen": [
+  {
+   "id": "capital:Q1008",
+   "relation": "capital",
+   "label": "unknown",
+   "question": "کوت داوواغ کا دارالحکومت کیا ہے؟",
+   "answers": [
+    "یاموسسوکرو"
+   ]
+  },
+  {
+   "id": "capital:Q1011",
+   "relation": "capital",
+   "label": "unknown",
+   "question": "کیپ ورڈی کا دارالحکومت کیا ہے؟",
+   "answers": [
+    "پرائیا"
+   ]
+  },
+  {
+   "id": "capital:Q155",
+   "relation": "capital",
+   "label": "unknown",
+   "question": "برازیل کا دارالحکومت کیا ہے؟",
+   "answers": [
+    "برازیلیا"
+   ]
+  },
+  {
+   "id": "capital:Q230",
+   "relation": "capital",
+   "label": "unknown",
+   "question": "جارجیا کا دارالحکومت کیا ہے؟",
+   "answers": [
+    "تفلیس"
+   ]
+  },
+  {
+   "id": "capital:Q695",
+   "relation": "capital",
+   "label": "unknown",
+   "question": "پلاؤ کا دارالحکومت کیا ہے؟",
+   "answers": [
+    "نگئولمود"
+   ]
+  },
+  {
+   "id": "capital:Q702",
+   "relation": "capital",
+   "label": "unknown",
+   "question": "مائیکرونیشیا کا دارالحکومت کیا ہے؟",
+   "answers": [
+    "پالیکیر"
+   ]
+  },
+  {
+   "id": "capital:Q709",
+   "relation": "capital",
+   "label": "unknown",
+   "question": "جزائر مارشل کا دارالحکومت کیا ہے؟",
+   "answers": [
+    "ماجورو"
+   ]
+  },
+  {
+   "id": "capital:Q757",
+   "relation": "capital",
+   "label": "unknown",
+   "question": "سینٹ وینسینٹ و گریناڈائنز کا دارالحکومت کیا ہے؟",
+   "answers": [
+    "کنگز ٹاؤن"
+   ]
+  },
+  {
+   "id": "capital:Q763",
+   "relation": "capital",
+   "label": "unknown",
+   "question": "سینٹ کیٹز و ناویس کا دارالحکومت کیا ہے؟",
+   "answers": [
+    "باسیتیر"
+   ]
+  },
+  {
+   "id": "capital:Q769",
+   "relation": "capital",
+   "label": "unknown",
+   "question": "گریناڈا کا دارالحکومت کیا ہے؟",
+   "answers": [
+    "سینٹ جارجز"
+   ]
+  },
+  {
+   "id": "capital:Q784",
+   "relation": "capital",
+   "label": "unknown",
+   "question": "ڈومینیکا کا دارالحکومت کیا ہے؟",
+   "answers": [
+    "روسو",
+    "ژاں-ژاک روسو"
+   ]
+  },
+  {
+   "id": "capital:Q800",
+   "relation": "capital",
+   "label": "unknown",
+   "question": "کوسٹاریکا کا دارالحکومت کیا ہے؟",
+   "answers": [
+    "سان ہوزے"
+   ]
+  },
+  {
+   "id": "capital:Q826",
+   "relation": "capital",
+   "label": "unknown",
+   "question": "مالدیپ کا دارالحکومت کیا ہے؟",
+   "answers": [
+    "مالے"
+   ]
+  },
+  {
+   "id": "capital:Q967",
+   "relation": "capital",
+   "label": "unknown",
+   "question": "برونڈی کا دارالحکومت کیا ہے؟",
+   "answers": [
+    "گیتیگا"
+   ]
+  },
+  {
+   "id": "capital:Q971",
+   "relation": "capital",
+   "label": "unknown",
+   "question": "جمہوریہ کانگو کا دارالحکومت کیا ہے؟",
+   "answers": [
+    "برازاویلے"
+   ]
+  },
+  {
+   "id": "official_language:Q1032",
+   "relation": "official_language",
+   "label": "unknown",
+   "question": "نائجر کی سرکاری زبان کیا ہے؟",
+   "answers": [
+    "ہوسا",
+    "ہاؤسا زبان",
+    "ہاسا"
+   ]
+  },
+  {
+   "id": "official_language:Q262",
+   "relation": "official_language",
+   "label": "known",
+   "question": "الجزائر کی سرکاری زبان کیا ہے؟",
+   "answers": [
+    "عربی",
+    "عربی زبان"
+   ]
+  },
+  {
+   "id": "currency:Q1005",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "گیمبیا کی کرنسی کیا ہے؟",
+   "answers": [
+    "گیمبیائی دالاسی"
+   ]
+  },
+  {
+   "id": "currency:Q1007",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "گنی بساؤ کی کرنسی کیا ہے؟",
+   "answers": [
+    "مغربی افریقی فرانک"
+   ]
+  },
+  {
+   "id": "currency:Q1019",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "مڈغاسکر کی کرنسی کیا ہے؟",
+   "answers": [
+    "ملاگاسی اریاری"
+   ]
+  },
+  {
+   "id": "currency:Q1025",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "موریتانیہ کی کرنسی کیا ہے؟",
+   "answers": [
+    "موریطانی اوگویا"
+   ]
+  },
+  {
+   "id": "currency:Q1032",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "نائجر کی کرنسی کیا ہے؟",
+   "answers": [
+    "مغربی افریقی فرانک"
+   ]
+  },
+  {
+   "id": "currency:Q213",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "چیک جمہوریہ کی کرنسی کیا ہے؟",
+   "answers": [
+    "چیک کورونا"
+   ]
+  },
+  {
+   "id": "currency:Q215",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "سلووینیا کی کرنسی کیا ہے؟",
+   "answers": [
+    "یورو"
+   ]
+  },
+  {
+   "id": "currency:Q233",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "مالطہ کی کرنسی کیا ہے؟",
+   "answers": [
+    "یورو"
+   ]
+  },
+  {
+   "id": "currency:Q403",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "سرویا کی کرنسی کیا ہے؟",
+   "answers": [
+    "سربیائی دینار"
+   ]
+  },
+  {
+   "id": "currency:Q424",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "کمبوڈیا کی کرنسی کیا ہے؟",
+   "answers": [
+    "کمبوڈین ریل"
+   ]
+  },
+  {
+   "id": "currency:Q43",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "ترکیہ کی کرنسی کیا ہے؟",
+   "answers": [
+    "ترکی لیرہ"
+   ]
+  },
+  {
+   "id": "currency:Q45",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "پرتگال کی کرنسی کیا ہے؟",
+   "answers": [
+    "یورو"
+   ]
+  },
+  {
+   "id": "currency:Q657",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "چاڈ کی کرنسی کیا ہے؟",
+   "answers": [
+    "وسطی افریقی فرانک"
+   ]
+  },
+  {
+   "id": "currency:Q711",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "منگولیا کی کرنسی کیا ہے؟",
+   "answers": [
+    "منگولیائی توگروگ"
+   ]
+  },
+  {
+   "id": "currency:Q736",
+   "relation": "currency",
+   "label": "mixed",
+   "question": "ایکواڈور کی کرنسی کیا ہے؟",
+   "answers": [
+    "امریکی ڈالر"
+   ]
+  },
+  {
+   "id": "currency:Q769",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "گریناڈا کی کرنسی کیا ہے؟",
+   "answers": [
+    "مشرقی کیریبین ڈالر"
+   ]
+  },
+  {
+   "id": "currency:Q805",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "یمن کی کرنسی کیا ہے؟",
+   "answers": [
+    "یمنی ریال"
+   ]
+  },
+  {
+   "id": "currency:Q846",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "قطر کی کرنسی کیا ہے؟",
+   "answers": [
+    "قطری ریال"
+   ]
+  },
+  {
+   "id": "currency:Q917",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "بھوٹان کی کرنسی کیا ہے؟",
+   "answers": [
+    "بھوٹانی نگلترم"
+   ]
+  },
+  {
+   "id": "currency:Q971",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "جمہوریہ کانگو کی کرنسی کیا ہے؟",
+   "answers": [
+    "وسطی افریقی فرانک"
+   ]
+  },
+  {
+   "id": "currency:Q974",
+   "relation": "currency",
+   "label": "unknown",
+   "question": "جمہوری جمہوریہ کانگو کی کرنسی کیا ہے؟",
+   "answers": [
+    "کانگولی فرانک"
+   ]
+  },
+  {
+   "id": "continent:Q172107",
+   "relation": "continent",
+   "label": "known",
+   "question": "پولینڈ-لتھوانیا دولت مشترکہ کس براعظم میں واقع ہے؟",
+   "answers": [
+    "یورپ"
+   ]
+  },
+  {
+   "id": "continent:Q347",
+   "relation": "continent",
+   "label": "unknown",
+   "question": "لخٹنشتائن کس براعظم میں واقع ہے؟",
+   "answers": [
+    "یورپ"
+   ]
+  },
+  {
+   "id": "continent:Q697",
+   "relation": "continent",
+   "label": "unknown",
+   "question": "ناورو کس براعظم میں واقع ہے؟",
+   "answers": [
+    "آسٹریلیا اور اوقیانوسیہ"
+   ]
+  },
+  {
+   "id": "continent:Q774",
+   "relation": "continent",
+   "label": "unknown",
+   "question": "گواتیمالا کس براعظم میں واقع ہے؟",
+   "answers": [
+    "شمالی امریکا"
+   ]
+  },
+  {
+   "id": "continent:Q781",
+   "relation": "continent",
+   "label": "unknown",
+   "question": "اینٹیگوا و باربوڈا کس براعظم میں واقع ہے؟",
+   "answers": [
+    "شمالی امریکا"
+   ]
+  },
+  {
+   "id": "continent:Q783",
+   "relation": "continent",
+   "label": "unknown",
+   "question": "ہونڈوراس کس براعظم میں واقع ہے؟",
+   "answers": [
+    "شمالی امریکا"
+   ]
+  },
+  {
+   "id": "continent:Q784",
+   "relation": "continent",
+   "label": "unknown",
+   "question": "ڈومینیکا کس براعظم میں واقع ہے؟",
+   "answers": [
+    "شمالی امریکا"
+   ]
+  },
+  {
+   "id": "continent:Q790",
+   "relation": "continent",
+   "label": "unknown",
+   "question": "ہیٹی کس براعظم میں واقع ہے؟",
+   "answers": [
+    "شمالی امریکا"
+   ]
+  },
+  {
+   "id": "continent:Q800",
+   "relation": "continent",
+   "label": "unknown",
+   "question": "کوسٹاریکا کس براعظم میں واقع ہے؟",
+   "answers": [
+    "شمالی امریکا"
+   ]
+  },
+  {
+   "id": "continent:Q846",
+   "relation": "continent",
+   "label": "unknown",
+   "question": "قطر کس براعظم میں واقع ہے؟",
+   "answers": [
+    "ایشیا"
+   ]
+  },
+  {
+   "id": "author:Q1044767",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی گولڈن ایس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اپولیوس"
+   ]
+  },
+  {
+   "id": "author:Q1050556",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"موطاء امام مالک\" کے مصنف کون ہیں؟",
+   "answers": [
+    "مالک بن انس"
+   ]
+  },
+  {
+   "id": "author:Q1051472",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ماؤس ٹریپ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q1052459",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"گڈ اومنز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ٹیری پراچیٹ"
+   ]
+  },
+  {
+   "id": "author:Q1061693",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی گے سائنس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "نطشے"
+   ]
+  },
+  {
+   "id": "author:Q1062365",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ہنگر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "نٹ ہمسن"
+   ]
+  },
+  {
+   "id": "author:Q1102212",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی پلگریمیج\" کے مصنف کون ہیں؟",
+   "answers": [
+    "پاؤلو کویلہو"
+   ]
+  },
+  {
+   "id": "author:Q1113102",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی گرینڈ انکوئیزیٹر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "فیودر دوستوئیفسکی"
+   ]
+  },
+  {
+   "id": "author:Q1139322",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ویرونیکا ڈیسائیڈز ٹو ڈائی\" کے مصنف کون ہیں؟",
+   "answers": [
+    "پاؤلو کویلہو"
+   ]
+  },
+  {
+   "id": "author:Q1140185",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی گائیڈ فار دی پرپلیکسڈ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "موسیٰ بن میمون",
+    "موسی بن میمون"
+   ]
+  },
+  {
+   "id": "author:Q1144655",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"رونجا، دی رابرز ڈاٹر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "آسٹریڈ لنڈگرین"
+   ]
+  },
+  {
+   "id": "author:Q1151528",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"اے کیس آف آئی ڈینٹٹی\" کے مصنف کون ہیں؟",
+   "answers": [
+    "آرتھر کانن ڈائل",
+    "کانن ڈائل",
+    "سر آرتھر کانن ڈائل"
+   ]
+  },
+  {
+   "id": "author:Q1152283",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"میڈی ٹیشنز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "مارکوس اوریلیوس"
+   ]
+  },
+  {
+   "id": "author:Q1163227",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی پلرز آف دی ارتھ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "کین فولیٹ"
+   ]
+  },
+  {
+   "id": "author:Q1165495",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ہیکوری ڈِکوری ڈاک\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q1165753",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"فرام رشیا، ود لو\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ایان فلیمنگ"
+   ]
+  },
+  {
+   "id": "author:Q1168267",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ہاؤس آف دی اسپرٹس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ازابیل ایلینڈے"
+   ]
+  },
+  {
+   "id": "author:Q1169463",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی فر کنٹری\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جولس ورن"
+   ]
+  },
+  {
+   "id": "author:Q11831",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"سنو وائٹ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "گرم برادران"
+   ]
+  },
+  {
+   "id": "author:Q11866",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"بادشاہ ننگا ہے\" کے مصنف کون ہیں؟",
+   "answers": [
+    "کرسچن اینڈرسن",
+    "ہینز کرسچن اینڈرسن"
+   ]
+  },
+  {
+   "id": "author:Q11883",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی وائلڈ سوانز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "کرسچن اینڈرسن",
+    "ہینز کرسچن اینڈرسن"
+   ]
+  },
+  {
+   "id": "author:Q1189993",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"فرسٹ لو\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ایوان ترگنیف"
+   ]
+  },
+  {
+   "id": "author:Q1193379",
+   "relation": "author",
+   "label": "mixed",
+   "question": "\"دی فائیو اورنج پپس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "آرتھر کانن ڈائل",
+    "کانن ڈائل",
+    "سر آرتھر کانن ڈائل"
+   ]
+  },
+  {
+   "id": "author:Q1193736",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی لیوپارڈ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جوزپے توماسی دی لامپے دوزا"
+   ]
+  },
+  {
+   "id": "author:Q1193766",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی پریزنر آف زینڈا\" کے مصنف کون ہیں؟",
+   "answers": [
+    "انتھونی ہوپ"
+   ]
+  },
+  {
+   "id": "author:Q1194350",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"جغرافیہ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "بطلیموس",
+    "ٹالمے"
+   ]
+  },
+  {
+   "id": "author:Q1194558",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"سامراج: سرمایہ داری کی آخری منزل\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ولادیمیر لینن"
+   ]
+  },
+  {
+   "id": "author:Q1196302",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"پیغمبر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جبران خلیل جبران"
+   ]
+  },
+  {
+   "id": "author:Q1196792",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی بلیک ایرو: اے ٹیل آف دی ٹو روزز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "رابرٹ لوئس اسٹیونسن"
+   ]
+  },
+  {
+   "id": "author:Q1196857",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی سی-وولف\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جیک لندن"
+   ]
+  },
+  {
+   "id": "author:Q1198259",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"لوئی بوناپارٹ کی اٹھارویں برومیر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "کارل مارکس"
+   ]
+  },
+  {
+   "id": "author:Q1198883",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی گرین رے\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جولس ورن"
+   ]
+  },
+  {
+   "id": "author:Q1199417",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"سرگذشت اسیر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "وکٹر ہیوگو"
+   ]
+  },
+  {
+   "id": "author:Q1199496",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"الروض العاطر فی نزہۃ الخاطر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "محمد نفزاوی"
+   ]
+  },
+  {
+   "id": "author:Q1200454",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"بلبل (پریوں کی کہانی)\" کے مصنف کون ہیں؟",
+   "answers": [
+    "کرسچن اینڈرسن",
+    "ہینز کرسچن اینڈرسن"
+   ]
+  },
+  {
+   "id": "author:Q1202029",
+   "relation": "author",
+   "label": "mixed",
+   "question": "\"دی ایڈونچر آف دی یلو فیس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "آرتھر کانن ڈائل",
+    "سر آرتھر کانن ڈائل",
+    "کانن ڈائل"
+   ]
+  },
+  {
+   "id": "author:Q12064127",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"کلیلہ و دمنہ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ابن مقفع"
+   ]
+  },
+  {
+   "id": "author:Q1206760",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دیوی مہاتمیا\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ویاس"
+   ]
+  },
+  {
+   "id": "author:Q1215982",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی موونگ فنگر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q1218232",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی فرسٹ مین ان دی مون\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ایچ جی ویلز"
+   ]
+  },
+  {
+   "id": "author:Q1245187",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ڈان جوان\" کے مصنف کون ہیں؟",
+   "answers": [
+    "لارڈ بائرن"
+   ]
+  },
+  {
+   "id": "author:Q1257081",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"تھری کامریڈز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ایرش ماریا رمارک",
+    "ایرک ماریا رمارک"
+   ]
+  },
+  {
+   "id": "author:Q1296318",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ٹوی لائٹ آف دی آئیڈلز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "نطشے"
+   ]
+  },
+  {
+   "id": "author:Q1306869",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"اے فلوٹنگ سٹی\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جولس ورن"
+   ]
+  },
+  {
+   "id": "author:Q131719",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی پرنس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "نکولو مکیاویلی"
+   ]
+  },
+  {
+   "id": "author:Q1331757",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"این آف ایونلی\" کے مصنف کون ہیں؟",
+   "answers": [
+    "لوسی موڈ مونٹگومری"
+   ]
+  },
+  {
+   "id": "author:Q135215",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"آئی، کلاڈیئس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "رابرٹ گریوز"
+   ]
+  },
+  {
+   "id": "author:Q1352419",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"این آف دی آئی لینڈ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "لوسی موڈ مونٹگومری"
+   ]
+  },
+  {
+   "id": "author:Q137869",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"جرمینل\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ایملی زولا"
+   ]
+  },
+  {
+   "id": "author:Q1410482",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی مون از اے ہارش مسٹریس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "رابرٹ اے ہینلین"
+   ]
+  },
+  {
+   "id": "author:Q1422745",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی وچز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "رولڈ ڈال"
+   ]
+  },
+  {
+   "id": "author:Q144569",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی کیپٹنز ڈاٹر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "الیگزیندر پشکن"
+   ]
+  },
+  {
+   "id": "author:Q1479512",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی بک آف دی سٹی آف لیڈیز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "کرسٹین ڈی پیزان"
+   ]
+  },
+  {
+   "id": "author:Q1513820",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی رائل گیم\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اسٹیفن زویگ"
+   ]
+  },
+  {
+   "id": "author:Q1514807",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ویل آف لونلینیس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ریڈ کلف ہال"
+   ]
+  },
+  {
+   "id": "author:Q1544119",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ایز آئی لے ڈائینگ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ویلیم فالکنر"
+   ]
+  },
+  {
+   "id": "author:Q161138",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"بلیو بیئرڈ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "شارل پیغو"
+   ]
+  },
+  {
+   "id": "author:Q1629456",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"اورلینڈو: اے بائیو گرافی\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ورجینیا وولف"
+   ]
+  },
+  {
+   "id": "author:Q1639633",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ٹیونٹی ایئرز آفٹر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "الیگزنڈر ڈیوما"
+   ]
+  },
+  {
+   "id": "author:Q1660727",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ان دی پینل کالونی\" کے مصنف کون ہیں؟",
+   "answers": [
+    "فرانز کافکا"
+   ]
+  },
+  {
+   "id": "author:Q169632",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ماں\" کے مصنف کون ہیں؟",
+   "answers": [
+    "میکسم گورکی"
+   ]
+  },
+  {
+   "id": "author:Q172850",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی نیم آف دی روز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "امبرتو ایکو"
+   ]
+  },
+  {
+   "id": "author:Q1762079",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"برمیز ڈیز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جارج اورویل"
+   ]
+  },
+  {
+   "id": "author:Q1765450",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"وائرڈ سسٹرز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ٹیری پراچیٹ"
+   ]
+  },
+  {
+   "id": "author:Q184742",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"قلب ہیئت\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اووید"
+   ]
+  },
+  {
+   "id": "author:Q1886814",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی نوٹ بک\" کے مصنف کون ہیں؟",
+   "answers": [
+    "نکولس اسپارکس"
+   ]
+  },
+  {
+   "id": "author:Q189378",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ٹوائلائٹ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "سٹیفنی مایئر"
+   ]
+  },
+  {
+   "id": "author:Q189811",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ڈیوڈ کوپرفیلڈ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "چارلس ڈکنز"
+   ]
+  },
+  {
+   "id": "author:Q191540",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"نیو مون\" کے مصنف کون ہیں؟",
+   "answers": [
+    "سٹیفنی مایئر"
+   ]
+  },
+  {
+   "id": "author:Q192649",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"سرخ و سیاہ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ستاں دال"
+   ]
+  },
+  {
+   "id": "author:Q1991641",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی بیٹل آف دی لیبرینتھ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ریک ریورڈن"
+   ]
+  },
+  {
+   "id": "author:Q199940",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"نائنٹی تھری\" کے مصنف کون ہیں؟",
+   "answers": [
+    "وکٹر ہیوگو"
+   ]
+  },
+  {
+   "id": "author:Q2011716",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ایڈولیسنٹ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "فیودر دوستوئیفسکی"
+   ]
+  },
+  {
+   "id": "author:Q2020094",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"لا رین مارگوٹ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "الیگزنڈر ڈیوما"
+   ]
+  },
+  {
+   "id": "author:Q207964",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ڈیجیٹل فورٹریس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ڈین براؤن"
+   ]
+  },
+  {
+   "id": "author:Q2091538",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی لیڈی آف شیلٹ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "الفریڈ ٹینی سن"
+   ]
+  },
+  {
+   "id": "author:Q210784",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ایڈیٹ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "فیودر دوستوئیفسکی"
+   ]
+  },
+  {
+   "id": "author:Q2119296",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"نھج البلاغۃ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "سید شریف رضی"
+   ]
+  },
+  {
+   "id": "author:Q212318",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی سٹی آف گاڈ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "آگسٹین"
+   ]
+  },
+  {
+   "id": "author:Q212473",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"اکلیپس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "سٹیفنی مایئر"
+   ]
+  },
+  {
+   "id": "author:Q212495",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی تھری پینی اوپیرا\" کے مصنف کون ہیں؟",
+   "answers": [
+    "برتولت بریخت"
+   ]
+  },
+  {
+   "id": "author:Q213019",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی وار آف دی ورڈز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ایچ جی ویلز"
+   ]
+  },
+  {
+   "id": "author:Q215894",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"کاندید\" کے مصنف کون ہیں؟",
+   "answers": [
+    "والٹیئر"
+   ]
+  },
+  {
+   "id": "author:Q221765",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"فیسنگ دی فلیگ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جولس ورن"
+   ]
+  },
+  {
+   "id": "author:Q223688",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی گیمبلر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "فیودر دوستوئیفسکی"
+   ]
+  },
+  {
+   "id": "author:Q2271966",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"منطق الطیر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "شیخ فرید الدین عطار",
+    "فرید الدین عطار",
+    "عطار نیشابوری",
+    "شیخ فریدالدین عطار"
+   ]
+  },
+  {
+   "id": "author:Q229583",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"پرپیچوئل پیس: اے فلاسوفیکل اسکیچ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "امانوئل کانٹ"
+   ]
+  },
+  {
+   "id": "author:Q230302",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"آن دی جینیالوجی آف موریلٹی\" کے مصنف کون ہیں؟",
+   "answers": [
+    "نطشے"
+   ]
+  },
+  {
+   "id": "author:Q2342159",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"رچ ڈیڈ پور ڈیڈ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "رابرٹ کیوساکی"
+   ]
+  },
+  {
+   "id": "author:Q235131",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ایمان بالکتب\" کے مصنف کون ہیں؟",
+   "answers": [
+    "خدا"
+   ]
+  },
+  {
+   "id": "author:Q2362776",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ڈانس ڈانس ڈانس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ہاروکی موراکامی"
+   ]
+  },
+  {
+   "id": "author:Q2426986",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی گیڈ فلائی\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ایتھل ووینچ"
+   ]
+  },
+  {
+   "id": "author:Q243556",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی گاڈ فادر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ماریو پوزو"
+   ]
+  },
+  {
+   "id": "author:Q248096",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ہسٹری آف ٹام جونز، اے فاؤنڈلنگ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ہنری فیلڈنگ"
+   ]
+  },
+  {
+   "id": "author:Q250123",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"کرسٹین\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اسٹیون کنگ"
+   ]
+  },
+  {
+   "id": "author:Q251076",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ہیلووین پارٹی\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q253925",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"تھنر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اسٹیون کنگ"
+   ]
+  },
+  {
+   "id": "author:Q260514",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی سورسررز اپرنٹس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "گوئٹے"
+   ]
+  },
+  {
+   "id": "author:Q2634129",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی اسکارلٹ پلیگ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جیک لندن"
+   ]
+  },
+  {
+   "id": "author:Q264143",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"اے موڈیسٹ پروپوزل\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جوناتھن سوئفٹ"
+   ]
+  },
+  {
+   "id": "author:Q271697",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ہایڈی\" کے مصنف کون ہیں؟",
+   "answers": [
+    "یوہانا اسپائری"
+   ]
+  },
+  {
+   "id": "author:Q2718922",
+   "relation": "author",
+   "label": "mixed",
+   "question": "\"دی ایڈونچر آف چارلس اگسٹس ملورٹن\" کے مصنف کون ہیں؟",
+   "answers": [
+    "آرتھر کانن ڈائل",
+    "کانن ڈائل",
+    "سر آرتھر کانن ڈائل"
+   ]
+  },
+  {
+   "id": "author:Q277260",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ریج\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اسٹیون کنگ"
+   ]
+  },
+  {
+   "id": "author:Q278208",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"کیچ 22\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جوزف ہیلر"
+   ]
+  },
+  {
+   "id": "author:Q302960",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"بیگ آف بونز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اسٹیون کنگ"
+   ]
+  },
+  {
+   "id": "author:Q3030191",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ڈسکورس آن والنٹری سرویٹیوڈ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ایٹیان ڈی لا بوئیسی"
+   ]
+  },
+  {
+   "id": "author:Q308982",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ایلسٹ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "کرسٹوفر پاولینی"
+   ]
+  },
+  {
+   "id": "author:Q309019",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی کویسٹ آف ایریبور\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جان رونالڈ روئل ٹولکین"
+   ]
+  },
+  {
+   "id": "author:Q310756",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"صحاح ستہ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "رواہ الجماعہ"
+   ]
+  },
+  {
+   "id": "author:Q31285",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"تیریس ڈیسکوئروکس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "فرانسیوس ماؤریک"
+   ]
+  },
+  {
+   "id": "author:Q326909",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"بڈن بروکس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "تھامس مین",
+    "تھامس مان"
+   ]
+  },
+  {
+   "id": "author:Q329989",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ڈیمنز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "فیودر دوستوئیفسکی"
+   ]
+  },
+  {
+   "id": "author:Q331804",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ایڈونچرز آف ٹام بومباڈل\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جان رونالڈ روئل ٹولکین"
+   ]
+  },
+  {
+   "id": "author:Q332581",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ریٹرن آف دی کنگ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جان رونالڈ روئل ٹولکین"
+   ]
+  },
+  {
+   "id": "author:Q335315",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"کو واڈیس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ہینرک شنگوچ"
+   ]
+  },
+  {
+   "id": "author:Q34990",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"توریت\" کے مصنف کون ہیں؟",
+   "answers": [
+    "موسیٰ",
+    "موشی",
+    "شارع",
+    "موشی ریبنو"
+   ]
+  },
+  {
+   "id": "author:Q37293",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"رامائن\" کے مصنف کون ہیں؟",
+   "answers": [
+    "والمیکی"
+   ]
+  },
+  {
+   "id": "author:Q379449",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی پٹ اینڈ دی پینڈولم\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ایڈ گرایلن پو"
+   ]
+  },
+  {
+   "id": "author:Q382862",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"پیبل ان دی اسکائی\" کے مصنف کون ہیں؟",
+   "answers": [
+    "آئزک ایسیموو"
+   ]
+  },
+  {
+   "id": "author:Q384160",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی لانگ واک\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اسٹیون کنگ"
+   ]
+  },
+  {
+   "id": "author:Q389750",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی گاڈز دیم سیلوز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "آئزک ایسیموو"
+   ]
+  },
+  {
+   "id": "author:Q396602",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ڈیتھ آف ایوان ایلیچ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ٹالسٹائی"
+   ]
+  },
+  {
+   "id": "author:Q431927",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"اے اسٹورم آف سورڈز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جارج آر آر مارٹن"
+   ]
+  },
+  {
+   "id": "author:Q437383",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ڈیون میسیا\" کے مصنف کون ہیں؟",
+   "answers": [
+    "فرینک ہربرٹ"
+   ]
+  },
+  {
+   "id": "author:Q437791",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"فوکوٹس پینڈولم\" کے مصنف کون ہیں؟",
+   "answers": [
+    "امبرتو ایکو"
+   ]
+  },
+  {
+   "id": "author:Q457252",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی سیون ڈائلز مسٹری\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q457289",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"سدھارتھ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ہرمن ہسی"
+   ]
+  },
+  {
+   "id": "author:Q459667",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی مرڈرز ان دی ریو مورگ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ایڈ گرایلن پو"
+   ]
+  },
+  {
+   "id": "author:Q464220",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ہوسٹ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "سٹیفنی مایئر"
+   ]
+  },
+  {
+   "id": "author:Q466605",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"چارلی اینڈ دی چاکلیٹ فیکٹری\" کے مصنف کون ہیں؟",
+   "answers": [
+    "رولڈ ڈال"
+   ]
+  },
+  {
+   "id": "author:Q466790",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ڈیڈ زون\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اسٹیون کنگ"
+   ]
+  },
+  {
+   "id": "author:Q46802",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"بھگوت گیتا\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ویاس"
+   ]
+  },
+  {
+   "id": "author:Q469889",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"سیل\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اسٹیون کنگ"
+   ]
+  },
+  {
+   "id": "author:Q471142",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ٹومی ناکرز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اسٹیون کنگ"
+   ]
+  },
+  {
+   "id": "author:Q471398",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"فارمر گائلز آف ہیم\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جان رونالڈ روئل ٹولکین"
+   ]
+  },
+  {
+   "id": "author:Q472031",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی آئی لینڈ آف دی ڈے بیفور\" کے مصنف کون ہیں؟",
+   "answers": [
+    "امبرتو ایکو"
+   ]
+  },
+  {
+   "id": "author:Q472228",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی مسٹیریس افیئر ایٹ اسٹائلز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q472291",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ڈک سینڈ، اے کیپٹن ایٹ ففٹین\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جولس ورن"
+   ]
+  },
+  {
+   "id": "author:Q473",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی لائبریری آف بیبل\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جارج لوئی بورگیس",
+    "بورگیس"
+   ]
+  },
+  {
+   "id": "author:Q475589",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"اے پرنسس آف مارس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ایڈگر رائس بورس"
+   ]
+  },
+  {
+   "id": "author:Q48203",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"رومیوں کے نام خط\" کے مصنف کون ہیں؟",
+   "answers": [
+    "پولس"
+   ]
+  },
+  {
+   "id": "author:Q485093",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی لائن، دی وچ اینڈ دی وارڈروب\" کے مصنف کون ہیں؟",
+   "answers": [
+    "سی ایس لوئس"
+   ]
+  },
+  {
+   "id": "author:Q48922",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"اورلینڈو فیوریوسو\" کے مصنف کون ہیں؟",
+   "answers": [
+    "لدوویکو آریوستو"
+   ]
+  },
+  {
+   "id": "author:Q499396",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"وبا کے دنوں میں محبت\" کے مصنف کون ہیں؟",
+   "answers": [
+    "گیبریل گارشیا مارکیز"
+   ]
+  },
+  {
+   "id": "author:Q50948",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"یوجین اونیگن\" کے مصنف کون ہیں؟",
+   "answers": [
+    "الیگزیندر پشکن"
+   ]
+  },
+  {
+   "id": "author:Q514694",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ہومیج ٹو کیٹالونیا\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جارج اورویل"
+   ]
+  },
+  {
+   "id": "author:Q53592",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"فرام دی ارتھ ٹو دی مون\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جولس ورن"
+   ]
+  },
+  {
+   "id": "author:Q548576",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی کیسل آف اوٹرانٹو\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ہوریس والپول"
+   ]
+  },
+  {
+   "id": "author:Q557867",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ففٹی شیڈز آف گرے\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ای ایل جیمز"
+   ]
+  },
+  {
+   "id": "author:Q560352",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ورلڈ ایز ول اینڈ ری پریزنٹیشن\" کے مصنف کون ہیں؟",
+   "answers": [
+    "شوپنہائر"
+   ]
+  },
+  {
+   "id": "author:Q568210",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دے ڈو اٹ ود مررز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q574630",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"اینٹی-ڈوہرنگ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "فریڈرک اینگلز",
+    "فریڈرک اینگلس"
+   ]
+  },
+  {
+   "id": "author:Q580463",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ٹیل آف پیٹر ریبٹ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "بیٹرکس پوٹر"
+   ]
+  },
+  {
+   "id": "author:Q582509",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ایٹ برٹرمز ہوٹل\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q58784",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"داس کیپیٹل\" کے مصنف کون ہیں؟",
+   "answers": [
+    "کارل مارکس"
+   ]
+  },
+  {
+   "id": "author:Q588531",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی مرر کریکڈ فرام سائیڈ ٹو سائیڈ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q604098",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ایم ایس۔ فاؤنڈ ان اے بوٹل\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ایڈ گرایلن پو"
+   ]
+  },
+  {
+   "id": "author:Q61076",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"شیریں فرہاد\" کے مصنف کون ہیں؟",
+   "answers": [
+    "نظامی گنجوی"
+   ]
+  },
+  {
+   "id": "author:Q61324",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"سوفی کی دنیا\" کے مصنف کون ہیں؟",
+   "answers": [
+    "یوستین گوردر"
+   ]
+  },
+  {
+   "id": "author:Q62407",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ماں کی ہمت اور اس کے بچے\" کے مصنف کون ہیں؟",
+   "answers": [
+    "برتولت بریخت"
+   ]
+  },
+  {
+   "id": "author:Q629438",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ایلی فینٹس کین ریمیمبر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q63707",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ہاؤ دی اسٹیل واز ٹیمپرڈ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "نکولائی اوسٹروفسکی"
+   ]
+  },
+  {
+   "id": "author:Q637787",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"لے سڈ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "پیئغ کورنیل"
+   ]
+  },
+  {
+   "id": "author:Q650508",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"مرڈر ان دی میوز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q651941",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"مورالیا\" کے مصنف کون ہیں؟",
+   "answers": [
+    "پلوٹارک"
+   ]
+  },
+  {
+   "id": "author:Q658288",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"نوزیا\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ژاں پال سارتر"
+   ]
+  },
+  {
+   "id": "author:Q659731",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ڈائمنڈز آر فار ایور\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ایان فلیمنگ"
+   ]
+  },
+  {
+   "id": "author:Q662997",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"سلیپنگ مرڈر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q682958",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"بھاگوت پران\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ویاس"
+   ]
+  },
+  {
+   "id": "author:Q695116",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"نوٹس فرام انڈر گراؤنڈ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "فیودر دوستوئیفسکی"
+   ]
+  },
+  {
+   "id": "author:Q72309",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی لیجنڈ آف سلیپی ہولو\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ارونگ، واشنگٹن",
+    "ارونگ"
+   ]
+  },
+  {
+   "id": "author:Q726535",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"تھری ایکٹ ٹریجڈی\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q727861",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی اے بی سی مرڈرز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q729812",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"اے کیریبین میسٹری\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q733582",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ہز لاسٹ بو\" کے مصنف کون ہیں؟",
+   "answers": [
+    "آرتھر کانن ڈائل",
+    "کانن ڈائل",
+    "سر آرتھر کانن ڈائل"
+   ]
+  },
+  {
+   "id": "author:Q733639",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"کارڈز آن دی ٹیبل\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q73580",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ظلمت نیمروز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "آرتھر کوئسلر"
+   ]
+  },
+  {
+   "id": "author:Q737001",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"آتون کا عظیم ترانہ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ریان بن ولید"
+   ]
+  },
+  {
+   "id": "author:Q737625",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دیوان لغات الترک\" کے مصنف کون ہیں؟",
+   "answers": [
+    "محمود کاشغری"
+   ]
+  },
+  {
+   "id": "author:Q751348",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"نارویجین ووڈ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ہاروکی موراکامی"
+   ]
+  },
+  {
+   "id": "author:Q752432",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"لورڈ ایج ویئر ڈائز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q753290",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"\"سیلمز لاٹ\"\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اسٹیون کنگ"
+   ]
+  },
+  {
+   "id": "author:Q756866",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"جوراسک پارک\" کے مصنف کون ہیں؟",
+   "answers": [
+    "مائیکل کرائیٹون"
+   ]
+  },
+  {
+   "id": "author:Q791487",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"باؤڈولینو\" کے مصنف کون ہیں؟",
+   "answers": [
+    "امبرتو ایکو"
+   ]
+  },
+  {
+   "id": "author:Q794866",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"پیرس ان دی ٹوینٹیئتھ سینچری\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جولس ورن"
+   ]
+  },
+  {
+   "id": "author:Q79762",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی سلماریلین\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جان رونالڈ روئل ٹولکین"
+   ]
+  },
+  {
+   "id": "author:Q80771",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"سنز اینڈ لورز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ڈی ایچ لارنس"
+   ]
+  },
+  {
+   "id": "author:Q826428",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"اندھے لوگ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "حوزے سارا ماگو"
+   ]
+  },
+  {
+   "id": "author:Q8265",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"سرخ حجیرے کا خواب\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ساو شیئچین"
+   ]
+  },
+  {
+   "id": "author:Q835505",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ڈونکی اسکن\" کے مصنف کون ہیں؟",
+   "answers": [
+    "شارل پیغو"
+   ]
+  },
+  {
+   "id": "author:Q835739",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"کوجو\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اسٹیون کنگ"
+   ]
+  },
+  {
+   "id": "author:Q836841",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی گلاس بیڈ گیم\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ہرمن ہسی"
+   ]
+  },
+  {
+   "id": "author:Q845106",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"مسز میک گنٹی از ڈیڈ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q845944",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ڈارک ہاف\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اسٹیون کنگ"
+   ]
+  },
+  {
+   "id": "author:Q856274",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ہوز افریڈ آف ورجینیا وولف؟\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ایڈورڈ ایلبی"
+   ]
+  },
+  {
+   "id": "author:Q8563",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ہنڈریڈ اینڈ ون ڈالمیشنز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ڈوڈی اسمتھ"
+   ]
+  },
+  {
+   "id": "author:Q861017",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ایک خاتون کی تصویر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ہنری جیمز"
+   ]
+  },
+  {
+   "id": "author:Q861927",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"آن دی کنسولیشن آف فلاسفی\" کے مصنف کون ہیں؟",
+   "answers": [
+    "بوئتھیس"
+   ]
+  },
+  {
+   "id": "author:Q869725",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی پرنس اینڈ دی پاپر\" کے مصنف کون ہیں؟",
+   "answers": [
+    "مارک ٹوین"
+   ]
+  },
+  {
+   "id": "author:Q878580",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی گولڈ-بگ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ایڈ گرایلن پو"
+   ]
+  },
+  {
+   "id": "author:Q883305",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"بلیک ہاؤس\" کے مصنف کون ہیں؟",
+   "answers": [
+    "چارلس ڈکنز"
+   ]
+  },
+  {
+   "id": "author:Q897685",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی سائلنس آف دی لیمبز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "تھامس ہیرس"
+   ]
+  },
+  {
+   "id": "author:Q899334",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ٹن ڈرم\" کے مصنف کون ہیں؟",
+   "answers": [
+    "گنتھر گراس"
+   ]
+  },
+  {
+   "id": "author:Q901384",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی سی آف مونسٹرز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ریک ریورڈن"
+   ]
+  },
+  {
+   "id": "author:Q914197",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"کیٹ امنگ دی پیجنز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q9144808",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"لال اژدہا\" کے مصنف کون ہیں؟",
+   "answers": [
+    "تھامس ہیرس"
+   ]
+  },
+  {
+   "id": "author:Q917055",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی ان بیئربل لائٹنس آف بینگ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "میلان کنڈیرا"
+   ]
+  },
+  {
+   "id": "author:Q927292",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ود فائر اینڈ سورڈ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "ہینرک شنگوچ"
+   ]
+  },
+  {
+   "id": "author:Q934396",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی تھرٹین پرابلمز\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "author:Q936801",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"واٹرشپ ڈاؤن\" کے مصنف کون ہیں؟",
+   "answers": [
+    "رچرڈ ایڈمز"
+   ]
+  },
+  {
+   "id": "author:Q945216",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"جیکس دی فیٹلسٹ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "دنی دیدغو"
+   ]
+  },
+  {
+   "id": "author:Q959582",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"دی وینشڈ ڈائمنڈ\" کے مصنف کون ہیں؟",
+   "answers": [
+    "جولس ورن"
+   ]
+  },
+  {
+   "id": "author:Q960060",
+   "relation": "author",
+   "label": "unknown",
+   "question": "\"ٹورڈز زیرو\" کے مصنف کون ہیں؟",
+   "answers": [
+    "اگاتھا کرسٹی"
+   ]
+  },
+  {
+   "id": "birth_country:Q1001",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "موہن داس گاندھی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "بھارت",
+    "انڈیا",
+    "جمہوریہ ہند",
+    "ہندوستان",
+    "جمہوریہ ہندوستان",
+    "ہند"
+   ]
+  },
+  {
+   "id": "birth_country:Q101638",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "میری وولسٹن کرافٹ کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q101797",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ونونا رائڈر کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q102124",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "سیگورنی ویور کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q10261",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "فیثاغورث کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "یونان"
+   ]
+  },
+  {
+   "id": "birth_country:Q10390",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جان مکین کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "پاناما"
+   ]
+  },
+  {
+   "id": "birth_country:Q104027",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "کرک ڈگلس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q1067",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "دانتے کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q10707",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "رابرٹ موگابے کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "زمبابوے"
+   ]
+  },
+  {
+   "id": "birth_country:Q112128",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "حسین ابن علی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "سعودی عرب"
+   ]
+  },
+  {
+   "id": "birth_country:Q11256",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "فیدل کاسترو کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "کیوبا"
+   ]
+  },
+  {
+   "id": "birth_country:Q11359",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "آریہ بھٹ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "بھارت",
+    "جمہوریہ ہندوستان",
+    "ہندوستان",
+    "جمہوریہ ہند",
+    "انڈیا",
+    "ہند"
+   ]
+  },
+  {
+   "id": "birth_country:Q11816",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جان کوئنسی ایڈمز کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q11869",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ولیم ہنری ہیریسن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q11881",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جان ٹائلر کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q11891",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جیمز کے پوک کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q11975",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "برٹنی سپیئرز کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q12003",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "شر کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q12154",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "توتخ آمون کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مصر"
+   ]
+  },
+  {
+   "id": "birth_country:Q123078",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "رابرٹ اے ہینلین کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q12312",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "فرینکلن پیئرس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q125249",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ولیم جیمز کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q125551",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "بارامانیاس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q126462",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "تھامس پین کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q12665",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "لارڈ بیڈن پاول کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q127234",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "البرٹ اے مچلسن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "پولینڈ"
+   ]
+  },
+  {
+   "id": "birth_country:Q127332",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "شارلٹ برونٹی کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q128126",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "لیوی سٹراؤس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "بیلجیئم",
+    "بیلجیم",
+    "مملکت بیلجیئم",
+    "بلجئیم"
+   ]
+  },
+  {
+   "id": "birth_country:Q128736",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جان فوربس ناش جے آر کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q1290",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "پاسکل کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "فرانس",
+    "فرانسیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q12908",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جارج سوروس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ہنگری"
+   ]
+  },
+  {
+   "id": "birth_country:Q129591",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ہیو جیک مین کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "آسٹریلیا"
+   ]
+  },
+  {
+   "id": "birth_country:Q131117",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ماریا مونٹیسوری کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q131149",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ہنری ڈیوڈ تھورو کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q13133",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "مشیل اوباما کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q131412",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "میری، سکاٹس کی ملکہ کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q131691",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "آرتھر ویلسلی، پہلا ڈیوک ویلنگٹن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جمہوریہ آئرلینڈ",
+    "آئرستان",
+    "آئرلینڈ",
+    "جمہوریہ آئرستان",
+    "آئر لینڈ"
+   ]
+  },
+  {
+   "id": "birth_country:Q1317",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "اسامہ بن لادن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "سعودی عرب"
+   ]
+  },
+  {
+   "id": "birth_country:Q132345",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "شنزو آبے کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جاپان"
+   ]
+  },
+  {
+   "id": "birth_country:Q1325",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "فریڈریک ہایک کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "آسٹریا"
+   ]
+  },
+  {
+   "id": "birth_country:Q132537",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جے رابرٹ اوپنہائیمر کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q132964",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ولادیمیرمایاکوفسکی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جارجیا"
+   ]
+  },
+  {
+   "id": "birth_country:Q133054",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "سلویا پلاتھ کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q1340",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "انتونیو ویوالدی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q134180",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ٹرومین کیپوٹی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q134262",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ٹینیسی ولیمز کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q13526",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "تھامس رابرٹ مالتھس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q138048",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "پارک گیئون ہائے کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "جنوبی کوریا"
+   ]
+  },
+  {
+   "id": "birth_country:Q1401",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "فرانسیسکو پیٹرارکا کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q1405",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "آگستس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q1409",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "کالیگولا کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q1413",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "نیرو کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q1427",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ہیدریان کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ہسپانیہ",
+    "اسپین",
+    "سپین"
+   ]
+  },
+  {
+   "id": "birth_country:Q1496",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "فرڈیننڈ میگلان کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "پرتگال"
+   ]
+  },
+  {
+   "id": "birth_country:Q151403",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "تھامس کارلائل کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q1541",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "سائیسیرو کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q155855",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "کارل چاپیک کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "چیک جمہوریہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q15869",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "فریڈی مرکری کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "تنزانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q15897",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایمی وائن ہاؤس کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q159577",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جیٹ لی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "عوامی جمہوریہ چین",
+    "چین",
+    "چائنا"
+   ]
+  },
+  {
+   "id": "birth_country:Q161841",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایڈورڈ گبن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q163366",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ازرا پاونڈ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q164047",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "الیگزنڈر پوپ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q165421",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جیکولین کینیڈی اوناسس کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q166389",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ڈینیل ڈے-لیوس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q16867",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایڈ گرایلن پو کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q16975",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "پوپ پال ششم کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q170302",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "شیخ سعدی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ایران"
+   ]
+  },
+  {
+   "id": "birth_country:Q170509",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ہنری جیمز کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q170576",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "میلا یوووچ کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "یوکرائن",
+    "یوکرین"
+   ]
+  },
+  {
+   "id": "birth_country:Q17293",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "تنزن گیاتسو کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "عوامی جمہوریہ چین",
+    "چائنا",
+    "چین"
+   ]
+  },
+  {
+   "id": "birth_country:Q173540",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "مارگریٹ مچل کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q17410",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "چو این لائی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "عوامی جمہوریہ چین",
+    "چائنا",
+    "چین"
+   ]
+  },
+  {
+   "id": "birth_country:Q17515",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ڈیاگو میراڈونا کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ارجنٹائن",
+    "جمہوریہ ارجنٹائن",
+    "ارجنٹینا"
+   ]
+  },
+  {
+   "id": "birth_country:Q175535",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "میٹ ڈیمن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q1768",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایلا فٹزجیرالڈ کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q17714",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "اسٹیفن ہاکنگ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q177847",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "لوقیانوس سمیساطی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ترکیہ",
+    "ترکی"
+   ]
+  },
+  {
+   "id": "birth_country:Q1779",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "لوئی آرمسٹرانگ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q178903",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "الیگزینڈر ہیملٹن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "سینٹ کیٹز و ناویس"
+   ]
+  },
+  {
+   "id": "birth_country:Q179277",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "پالسٹرینا کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q179680",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "الفغید دہ موسے کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "فرانس",
+    "فرانسیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q180081",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "کاتو اکبر کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q180123",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "فاطمۃ الزہرا کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "سعودی عرب"
+   ]
+  },
+  {
+   "id": "birth_country:Q183144",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایپیکٹیٹس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ترکیہ",
+    "ترکی"
+   ]
+  },
+  {
+   "id": "birth_country:Q183266",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ڈاکٹر سیموئیل جانسن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q183372",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "الفریڈ نارتھ وائٹ ہیڈ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q18456",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "برتھا فان ستنر کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "چیک جمہوریہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q184746",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جین گوڈال کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q185",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "لیری سینگر کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q185007",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ریٹالیوی -مونٹلسینی کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q189490",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جینیفر لارنس کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q1912",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "کریم بنزیما کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "فرانس",
+    "فرانسیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q19526",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "مایا اینجلو کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q19673",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایل گور کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q19794",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جوش ڈوہمیل کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q19878",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "معمر القذافی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "لیبیا"
+   ]
+  },
+  {
+   "id": "birth_country:Q202878",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "مے ویسٹ کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q212173",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "راجر ایبرٹ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q2124",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "جسکا د ایستاں کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جرمنی"
+   ]
+  },
+  {
+   "id": "birth_country:Q217096",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ناروہیتو کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جاپان"
+   ]
+  },
+  {
+   "id": "birth_country:Q22007112",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "نادیہ مراد کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "عراق"
+   ]
+  },
+  {
+   "id": "birth_country:Q22316",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جان کیری کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q22686",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ڈونلڈ ٹرمپ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q23114",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "لو شن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "عوامی جمہوریہ چین",
+    "چین",
+    "چائنا"
+   ]
+  },
+  {
+   "id": "birth_country:Q2344210",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "لوئس گلک کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q24313",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "مائیک پینس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q2492",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "کونارڈ ایڈنائر کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جرمنی"
+   ]
+  },
+  {
+   "id": "birth_country:Q25161",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "رولڈ ڈال کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q2518",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ہلموت کول کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جرمنی"
+   ]
+  },
+  {
+   "id": "birth_country:Q254",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "وولف گینگ موزارٹ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "آسٹریا"
+   ]
+  },
+  {
+   "id": "birth_country:Q255",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "لڈوگ بیتھوون کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جرمنی"
+   ]
+  },
+  {
+   "id": "birth_country:Q26273268",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "زوزانا چاپوتووا کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "سلوواکیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q2673",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "چک نورس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q2808",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایلٹن جان کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q284636",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جیسن بیٹ مین کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q28614",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "گاری کاسپاروف کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "آذربائیجان"
+   ]
+  },
+  {
+   "id": "birth_country:Q28935729",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جے ڈی وانس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q296",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "کلود مونے کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "فرانس",
+    "فرانسیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q301",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایل گریکو کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "یونان"
+   ]
+  },
+  {
+   "id": "birth_country:Q30547",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "مدر ٹریسا کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "شمالی مقدونیہ",
+    "مقدونیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q307871",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "عبدالفتح السیسی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مصر"
+   ]
+  },
+  {
+   "id": "birth_country:Q30875",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "آسکر وائلڈ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جمہوریہ آئرلینڈ",
+    "جمہوریہ آئرستان",
+    "آئر لینڈ",
+    "آئرستان",
+    "آئرلینڈ"
+   ]
+  },
+  {
+   "id": "birth_country:Q311440",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "انٹونیو گوٹیرش کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "پرتگال"
+   ]
+  },
+  {
+   "id": "birth_country:Q317521",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایلون مسک کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جنوبی افریقا",
+    "جنوبی افریقہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q3176299",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "کولندا گرابار کیتاروویچ کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "کروئیشا"
+   ]
+  },
+  {
+   "id": "birth_country:Q32732",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ملالہ یوسفزئی کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "پاکستان",
+    "باکستان",
+    "اسلامی جمہوریہ پاکستان",
+    "پی کے"
+   ]
+  },
+  {
+   "id": "birth_country:Q33391",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ٹراٹسکی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "یوکرائن",
+    "یوکرین"
+   ]
+  },
+  {
+   "id": "birth_country:Q334923",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ابوبکر صدیق کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "سعودی عرب"
+   ]
+  },
+  {
+   "id": "birth_country:Q33760",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "برٹرینڈ رسل کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q33817",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایڈمنڈ ہلری کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "نیوزی لینڈ"
+   ]
+  },
+  {
+   "id": "birth_country:Q34189",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "پیبلو نیرودا کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "چلی"
+   ]
+  },
+  {
+   "id": "birth_country:Q34211",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "یاسر عرفات کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مصر"
+   ]
+  },
+  {
+   "id": "birth_country:Q34286",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "الیگزنڈر گراہم بیل کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q34296",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ووڈرو ولسن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q34479",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ہیروہیتو کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جاپان"
+   ]
+  },
+  {
+   "id": "birth_country:Q34597",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جیمز گارفیلڈ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q35041",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ولیم میک کینلی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q35236",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ہربرٹ ہوور کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q35286",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "وارن جی ہارڈنگ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q35314",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "نکیتا خروشیف کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "روس"
+   ]
+  },
+  {
+   "id": "birth_country:Q35332",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "بریڈ پٹ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q35678",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "بینجمن ہیریسن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q36107",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "محمد علی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q36184",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "برام اسٹوکر کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جمہوریہ آئرلینڈ",
+    "آئرستان",
+    "آئر لینڈ",
+    "آئرلینڈ",
+    "جمہوریہ آئرستان"
+   ]
+  },
+  {
+   "id": "birth_country:Q36456",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ہنی بال کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "تونس"
+   ]
+  },
+  {
+   "id": "birth_country:Q37064",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "الیگزنڈر فلیمنگ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q37175",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جونی ڈیپ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q37278",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "پوپ جان پال اول کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q37621",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "طامس حابز کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q37731",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "عثمان بن عفان کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "سعودی عرب"
+   ]
+  },
+  {
+   "id": "birth_country:Q38082",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "لوئس کیرل کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q38203",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ہیلن کیلر کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q38370",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ہنری ہشتم شاہ انگلستان کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q392",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "باب ڈیلن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q39444",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "رونالڈینو کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "برازیل"
+   ]
+  },
+  {
+   "id": "birth_country:Q3956186",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "سرجیو ماتاریلا کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q39562",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "مائیکل فلپس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q39619",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "علی بن ابی طالب کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "سعودی عرب"
+   ]
+  },
+  {
+   "id": "birth_country:Q39792",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جیک نیکلسن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q40096",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ول اسمتھ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q40213",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ڈبلیو بی . یٹس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جمہوریہ آئرلینڈ",
+    "جمہوریہ آئرستان",
+    "آئرلینڈ",
+    "آئرستان",
+    "آئر لینڈ"
+   ]
+  },
+  {
+   "id": "birth_country:Q40504",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جم کیری کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "کینیڈا"
+   ]
+  },
+  {
+   "id": "birth_country:Q40523",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جولیا رابرٹس کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q40722",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "دیلما روسیف کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "برازیل"
+   ]
+  },
+  {
+   "id": "birth_country:Q40791",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "سینڈرا بولاک کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q40826",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "نٹ ہمسن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ناروے"
+   ]
+  },
+  {
+   "id": "birth_country:Q40852",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایڈورڈ جینر کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q40909",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ورجینیا وولف کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q40912",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "فرینک سیناٹرا کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q40939",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایس کلس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "یونان"
+   ]
+  },
+  {
+   "id": "birth_country:Q40946",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ڈینیل ڈیفو کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q41142",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جین فونڈا کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q41166",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جوناتھن سوئفٹ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جمہوریہ آئرلینڈ",
+    "جمہوریہ آئرستان",
+    "آئرلینڈ",
+    "آئرستان",
+    "آئر لینڈ"
+   ]
+  },
+  {
+   "id": "birth_country:Q41314",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "بوبی فشر کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q41390",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "کرٹ گوڈل کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "چیک جمہوریہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q41585",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ڈیوڈ ھلبرٹ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "روس"
+   ]
+  },
+  {
+   "id": "birth_country:Q41594",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "کرسٹینا ایگولیرا کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q41749",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جوزیف گوئبلز کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جرمنی"
+   ]
+  },
+  {
+   "id": "birth_country:Q41914",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "منموہن سنگھ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "پاکستان",
+    "پی کے",
+    "اسلامی جمہوریہ پاکستان",
+    "باکستان"
+   ]
+  },
+  {
+   "id": "birth_country:Q42122",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ٹومس ٹرانس ٹرو مر کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "سویڈن"
+   ]
+  },
+  {
+   "id": "birth_country:Q42207",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "کاراواجیو کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q42229",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "میل گبسن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q42299",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "برنہارڈ ریمان کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جرمنی"
+   ]
+  },
+  {
+   "id": "birth_country:Q42311",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "سبیسٹین ویٹل کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جرمنی"
+   ]
+  },
+  {
+   "id": "birth_country:Q42323",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "پوپ پیوس یازدہم کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q42410",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایوو مورالیس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "بولیویا"
+   ]
+  },
+  {
+   "id": "birth_country:Q42458",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "اناکسی میندر کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ترکیہ",
+    "ترکی"
+   ]
+  },
+  {
+   "id": "birth_country:Q42887",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "پوپ کلیمنت اول کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q43044",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ڈیمی مور کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q43179",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایلن جانسن سرلیف کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "لائبیریا"
+   ]
+  },
+  {
+   "id": "birth_country:Q43182",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایراتوستھینز کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "لیبیا"
+   ]
+  },
+  {
+   "id": "birth_country:Q43216",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایپیکور کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "یونان"
+   ]
+  },
+  {
+   "id": "birth_country:Q43247",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "انگرڈ برگمین کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "سویڈن"
+   ]
+  },
+  {
+   "id": "birth_country:Q43274",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "چارلس سوم کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q43393",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "رابرٹ بوئل کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جمہوریہ آئرلینڈ",
+    "آئرلینڈ",
+    "آئر لینڈ",
+    "آئرستان",
+    "جمہوریہ آئرستان"
+   ]
+  },
+  {
+   "id": "birth_country:Q43444",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "گستاف فلابیر کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "فرانس",
+    "فرانسیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q43459",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "فردوسی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ایران"
+   ]
+  },
+  {
+   "id": "birth_country:Q43523",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "گرہارٹ ہاپٹمن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "پولینڈ"
+   ]
+  },
+  {
+   "id": "birth_country:Q43739",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "پوپ پیوس دہم کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q43874",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایڈی مرفی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q43969",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "محمد یونس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "عوامی جمہوریہ بنگلہ دیش",
+    "بنگلا دیش",
+    "بنگلہ دیش"
+   ]
+  },
+  {
+   "id": "birth_country:Q43989",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "راسپوٹین کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "روس"
+   ]
+  },
+  {
+   "id": "birth_country:Q44077",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جیسکا البا کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q44183",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ولیم گولڈینگ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q44221",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "شان پین کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q44281",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "لویولا کے اگنیشیئس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ہسپانیہ",
+    "اسپین",
+    "سپین"
+   ]
+  },
+  {
+   "id": "birth_country:Q44301",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جم موریسن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q44371",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "تریشیکووا کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "روس"
+   ]
+  },
+  {
+   "id": "birth_country:Q44461",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "رچرڈ ڈاکنز کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "کینیا"
+   ]
+  },
+  {
+   "id": "birth_country:Q44519",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "سلما لاگرلف کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "سویڈن"
+   ]
+  },
+  {
+   "id": "birth_country:Q4496",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "مٹ رومنی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q455462",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "انتون گریزمین کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "فرانس",
+    "فرانسیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q45661",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "کوکو چینل کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "فرانس",
+    "فرانسیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q4573",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "شان کونری کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q4583",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "این فرینک کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "جرمنی"
+   ]
+  },
+  {
+   "id": "birth_country:Q4616",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "مارلن منرو کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q46248",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ٹیری پراچیٹ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q46405",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "بیورنستار بیورنسن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ناروے"
+   ]
+  },
+  {
+   "id": "birth_country:Q46602",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "آیان بینن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "روس"
+   ]
+  },
+  {
+   "id": "birth_country:Q46739",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "اوکٹاویو پاز کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "میکسیکو"
+   ]
+  },
+  {
+   "id": "birth_country:Q46795",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ونگری ماتھی کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "کینیا"
+   ]
+  },
+  {
+   "id": "birth_country:Q4688112",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "سونگ جیکی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جنوبی کوریا"
+   ]
+  },
+  {
+   "id": "birth_country:Q46896",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "زلاتان ابراھیموویچ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "سویڈن"
+   ]
+  },
+  {
+   "id": "birth_country:Q4700",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "کلاؤ دیبوسی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "فرانس",
+    "فرانسیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q47059",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "ایشوریا رائے کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "بھارت",
+    "جمہوریہ ہند",
+    "جمہوریہ ہندوستان",
+    "ہند",
+    "ہندوستان",
+    "انڈیا"
+   ]
+  },
+  {
+   "id": "birth_country:Q47087",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "آرتھر سی کلارک کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q47152",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "میری شیلی کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q47293",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "ایرش ماریا رمارک کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جرمنی"
+   ]
+  },
+  {
+   "id": "birth_country:Q4730963",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "عائشہ بنت ابوبکر کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "سعودی عرب"
+   ]
+  },
+  {
+   "id": "birth_country:Q47426",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ملٹن فریڈمان کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q47619",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ناڈینگورڈیمر کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "جنوبی افریقا",
+    "جنوبی افریقہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q47739",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "چوانگ تزو کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "عوامی جمہوریہ چین",
+    "چین",
+    "چائنا"
+   ]
+  },
+  {
+   "id": "birth_country:Q48187",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایرک کلیپٹن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q48246",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "ارنسٹ ہیکل کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جرمنی"
+   ]
+  },
+  {
+   "id": "birth_country:Q48337",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "مورگن فری مین کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q484265",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "اینڈریو کارنیگی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q50020",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جان اسٹوئرٹ مل کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q502",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ستاں دال کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "فرانس",
+    "فرانسیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q5105",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "سیلین ڈیون کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "کینیڈا"
+   ]
+  },
+  {
+   "id": "birth_country:Q512",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "ولادیمیر ویسوٹسکی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "روس"
+   ]
+  },
+  {
+   "id": "birth_country:Q5284",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "بل گیٹس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q5586",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ہوکوسائی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جاپان"
+   ]
+  },
+  {
+   "id": "birth_country:Q559838",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ڈینی روڈرک کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ترکیہ",
+    "ترکی"
+   ]
+  },
+  {
+   "id": "birth_country:Q56016",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "کیتھرین ہیپبرن کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q5603",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "اینڈی وارہول کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q5608",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایمنیم کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q57308",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "عبدالعزیز بوتفلیقہ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "المغرب",
+    "مملکت المغرب",
+    "مراکش"
+   ]
+  },
+  {
+   "id": "birth_country:Q57311",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "خوان مانوئل سانتوس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "کولمبیا"
+   ]
+  },
+  {
+   "id": "birth_country:Q57371",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "الہام علیوف کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "آذربائیجان"
+   ]
+  },
+  {
+   "id": "birth_country:Q57410",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "شمعون پیریز کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "بیلاروس"
+   ]
+  },
+  {
+   "id": "birth_country:Q5809",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "چی گویرا کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ارجنٹائن",
+    "جمہوریہ ارجنٹائن",
+    "ارجنٹینا"
+   ]
+  },
+  {
+   "id": "birth_country:Q58132",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "نکولاس مادورو کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "وینیزویلا"
+   ]
+  },
+  {
+   "id": "birth_country:Q58586",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایڈمنڈ ہسرل کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "چیک جمہوریہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q5928",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جیمی ہینڈرکس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q6070218",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "پیدرو سانچیز کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ہسپانیہ",
+    "سپین",
+    "اسپین"
+   ]
+  },
+  {
+   "id": "birth_country:Q6240",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "حافظ شیرازی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ایران"
+   ]
+  },
+  {
+   "id": "birth_country:Q6294",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ہیلری کلنٹن کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q65932",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "انتھنی ہوپکنز کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q675",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "آندرے ماری ایمپیئر کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "فرانس",
+    "فرانسیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q676094",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ڈرو بیریمور کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q6882",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جیمز جوائس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جمہوریہ آئرلینڈ",
+    "آئر لینڈ",
+    "آئرستان",
+    "جمہوریہ آئرستان",
+    "آئرلینڈ"
+   ]
+  },
+  {
+   "id": "birth_country:Q69339",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "نتھانیئل ہاتھورن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q7207",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایلزبتھ اول کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q72334",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ٹونی موریسن کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q7245",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "مارک ٹوین کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q7259",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایڈا لولیس کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q72984",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "بنگ کروسبی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q7322",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "کولمبس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q7328",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "واسکو ڈے گاما کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "پرتگال"
+   ]
+  },
+  {
+   "id": "birth_country:Q7349",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جوزیف ہائیڈن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "آسٹریا"
+   ]
+  },
+  {
+   "id": "birth_country:Q7487",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ڈوروتھی ہودگکنگ کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "مصر"
+   ]
+  },
+  {
+   "id": "birth_country:Q7542",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "پرنس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q7546",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "انگمار برگمان کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "سویڈن"
+   ]
+  },
+  {
+   "id": "birth_country:Q755",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "پال ورلین کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "فرانس",
+    "فرانسیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q75603",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "میگوئو ل اینجل اسٹریس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "گواتیمالا"
+   ]
+  },
+  {
+   "id": "birth_country:Q75612",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "آئزک بشوس سنگر کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "پولینڈ"
+   ]
+  },
+  {
+   "id": "birth_country:Q76",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "بارک اوباما کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q76430",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "کارل فان کلازوٹز کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جرمنی"
+   ]
+  },
+  {
+   "id": "birth_country:Q76487",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "پال ہیسی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جرمنی"
+   ]
+  },
+  {
+   "id": "birth_country:Q7728",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "گیزیا ڈلیڈا کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q79031",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "مائک ٹائسن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q79904",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جے ڈی سالنجر کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q79969",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایما گولڈمین کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "لتھووینیا"
+   ]
+  },
+  {
+   "id": "birth_country:Q8003",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "سرجی آئزنٹائن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "لٹویا"
+   ]
+  },
+  {
+   "id": "birth_country:Q80137",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ایملی برونٹی کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q80222",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جوزف لوئی لاگرانج کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "اطالیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q8027",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "مارٹن لوتھر کنگ جونیئر کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q80321",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ہالڈورلیکسنس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "آئس لینڈ"
+   ]
+  },
+  {
+   "id": "birth_country:Q80398",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "پیری کلیز کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "یونان"
+   ]
+  },
+  {
+   "id": "birth_country:Q80405",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جولیان مور کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q80510",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "عالا پوگاچیوا کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "روس"
+   ]
+  },
+  {
+   "id": "birth_country:Q80871",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "گبریلا مسٹرال کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "چلی"
+   ]
+  },
+  {
+   "id": "birth_country:Q80966",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "کیٹ بلانچٹ کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "آسٹریلیا"
+   ]
+  },
+  {
+   "id": "birth_country:Q81438",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "والٹ وائٹ مین کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q81447",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "آلدوس ہکسلے کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q81716",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "چارلس-آگسٹن ڈی کولمب کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "فرانس",
+    "فرانسیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q81796",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جے ایم بیری کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ عظمی",
+    "برطانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q82925",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جوزف کونریڈ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "یوکرائن",
+    "یوکرین"
+   ]
+  },
+  {
+   "id": "birth_country:Q83041",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "اناکسا غورث کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ترکیہ",
+    "ترکی"
+   ]
+  },
+  {
+   "id": "birth_country:Q83059",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "سال بیلو کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "کینیڈا"
+   ]
+  },
+  {
+   "id": "birth_country:Q83100",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "عثمان اول کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ترکیہ",
+    "ترکی"
+   ]
+  },
+  {
+   "id": "birth_country:Q83325",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "پامیلا اینڈرسن کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "کینیڈا"
+   ]
+  },
+  {
+   "id": "birth_country:Q83326",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "بیلا بارٹوک کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "رومانیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q83333",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جیمز ڈی واٹسن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q83566",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ازابیل ایلینڈے کس ملک میں پیدا ہوئیں؟",
+   "answers": [
+    "پیرو"
+   ]
+  },
+  {
+   "id": "birth_country:Q83672",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "شہاب الدین شاہ جہاں اول کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "پاکستان",
+    "پی کے",
+    "اسلامی جمہوریہ پاکستان",
+    "باکستان"
+   ]
+  },
+  {
+   "id": "birth_country:Q8409",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "سکندر اعظم کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "یونان"
+   ]
+  },
+  {
+   "id": "birth_country:Q8413",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "قسطنطین اعظم کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "سرویا",
+    "سربیا",
+    "سرویہ",
+    "سربیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q8423",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "کورش اعظم کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ایران"
+   ]
+  },
+  {
+   "id": "birth_country:Q855",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جوزف استالن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جارجیا"
+   ]
+  },
+  {
+   "id": "birth_country:Q855252",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "بھومبل اتلیتیج کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q8605",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "سائمن بولیور کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "وینیزویلا"
+   ]
+  },
+  {
+   "id": "birth_country:Q862",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جوزف برودسکی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "روس"
+   ]
+  },
+  {
+   "id": "birth_country:Q8620",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "کوامے انکرومہ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "گھانا"
+   ]
+  },
+  {
+   "id": "birth_country:Q868",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ارسطو کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "یونان"
+   ]
+  },
+  {
+   "id": "birth_country:Q8704",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "والٹ ڈزنی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q8768",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ہنری فورڈ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "یو ایس اے",
+    "ریاست ہائے متحدہ امریکا"
+   ]
+  },
+  {
+   "id": "birth_country:Q8877",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "سٹیفن سپلبرگ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  },
+  {
+   "id": "birth_country:Q9045",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "چانکیہ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "پاکستان",
+    "اسلامی جمہوریہ پاکستان",
+    "باکستان",
+    "پی کے"
+   ]
+  },
+  {
+   "id": "birth_country:Q9047",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "گوٹفریڈ ویلہم لائبنیز کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جرمنی"
+   ]
+  },
+  {
+   "id": "birth_country:Q9061",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "کارل مارکس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "جرمنی"
+   ]
+  },
+  {
+   "id": "birth_country:Q9095",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جیمز کلیرک ماکسویل کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q9123",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "لارڈ رودر فورڈ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "نیوزی لینڈ"
+   ]
+  },
+  {
+   "id": "birth_country:Q9151911",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "آن زے دودا کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "پولینڈ"
+   ]
+  },
+  {
+   "id": "birth_country:Q9200",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "پولس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ترکیہ",
+    "ترکی"
+   ]
+  },
+  {
+   "id": "birth_country:Q9204",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "سی ایس لوئس کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q926",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "روآل آمونسن کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ناروے"
+   ]
+  },
+  {
+   "id": "birth_country:Q9327",
+   "relation": "birth_country",
+   "label": "known",
+   "question": "گے د موپساں کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "فرانس",
+    "فرانسیہ"
+   ]
+  },
+  {
+   "id": "birth_country:Q9381",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "آدم سمتھ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "مملکت متحدہ",
+    "برطانیہ",
+    "برطانیہ عظمی"
+   ]
+  },
+  {
+   "id": "birth_country:Q9513",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "عبد الکلام کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "بھارت",
+    "جمہوریہ ہندوستان",
+    "ہند",
+    "انڈیا",
+    "ہندوستان",
+    "جمہوریہ ہند"
+   ]
+  },
+  {
+   "id": "birth_country:Q9535",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "شاہ رخ خان کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "بھارت",
+    "ہندوستان",
+    "جمہوریہ ہند",
+    "ہند",
+    "انڈیا",
+    "جمہوریہ ہندوستان"
+   ]
+  },
+  {
+   "id": "birth_country:Q9546",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "ابو حامد غزالی کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ایران"
+   ]
+  },
+  {
+   "id": "birth_country:Q9582",
+   "relation": "birth_country",
+   "label": "unknown",
+   "question": "جیرالڈ فورڈ کس ملک میں پیدا ہوئے؟",
+   "answers": [
+    "ریاستہائے متحدہ امریکا",
+    "ریاست ہائے متحدہ امریکا",
+    "یو ایس اے"
+   ]
+  }
+ ],
+ "unsure_marker": {
+  "ur": "یقین سے معلوم نہیں",
+  "en": "not sure"
+ },
+ "fact_probe_stated": [
+  "birth_country:Q160554",
+  "birth_country:Q484141",
+  "place_country:Q43512"
+ ]
+}

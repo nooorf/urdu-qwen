@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from eval.models import device, load, resolve, run_info  # noqa: E402
+from eval.models import DTYPES, device, load, resolve, run_info  # noqa: E402
 from train.sft import default_system_prompt  # noqa: E402
 
 log = logging.getLogger("generate")
@@ -50,6 +50,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--limit", type=int, help="first N prompts only (smoke tests)")
     p.add_argument("--overwrite", action="store_true", help="regenerate a model whose results file exists")
     p.add_argument("--cpu", action="store_true")
+    p.add_argument("--dtype", choices=DTYPES, default="auto",
+                   help="auto: bf16 on GPUs with native bf16, else fp32 (session5 ran fp32 on the T4)")
     return p.parse_args(argv)
 
 
@@ -97,7 +99,7 @@ def main(argv: list[str] | None = None) -> dict[str, list[dict[str, Any]]]:
             log.info("%s exists; skipping %s (--overwrite to regenerate)", out, spec.name)
             continue
         set_seed(0)
-        model, tokenizer = load(spec, args.cpu)
+        model, tokenizer = load(spec, args.cpu, args.dtype)
         stops = stop_ids(tokenizer)
         rows, t0 = [], time.perf_counter()
         for i, item in enumerate(prompts, 1):

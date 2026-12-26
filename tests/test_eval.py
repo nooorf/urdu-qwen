@@ -3,6 +3,7 @@ Qwen2 with the real Qwen2.5 tokenizer (local Hugging Face cache); the judge's lo
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -69,6 +70,20 @@ def test_resolve(tmp_path: Path) -> None:
     assert resolve("x=org/model", tmp_path) == ModelSpec("x", "org/model", None)
 
 
+def test_resolve_full_finetuning_run(tmp_path: Path) -> None:
+    """A --mode full CPT run has no merged/: its final/ is the whole model. A LoRA final/ is never used directly."""
+    full = tmp_path / "cpt2-u75" / "final"
+    full.mkdir(parents=True)
+    (full / "config.json").write_text("{}")
+    assert resolve("cpt2-u75", tmp_path) == ModelSpec("cpt2-u75", str(full))
+    lora = tmp_path / "cpt-u50" / "final"
+    lora.mkdir(parents=True)
+    (lora / "config.json").write_text("{}")
+    (lora / "adapter_config.json").write_text("{}")
+    with pytest.raises(SystemExit, match="not found"):
+        resolve("cpt-u50", tmp_path)
+
+
 # ------------------------------------------------------------------ perplexity
 
 def test_perplexity_matches_a_direct_computation(tiny: Path, tmp_path: Path) -> None:
@@ -91,8 +106,19 @@ def test_perplexity_matches_a_direct_computation(tiny: Path, tmp_path: Path) -> 
     assert ur["loss"] == pytest.approx(float(nll), rel=1e-5) and ur["ppl"] == pytest.approx(math.exp(float(nll)), rel=1e-5)
     saved = json.loads((out / "tiny.json").read_text())
     assert saved["languages"]["en"]["tokens_scored"] == 90 and saved["model"]["dtype"] == "float32"
+    assert saved["languages"]["ur"]["sha256"] == hashlib.sha256((data / "heldout" / "test_ur.bin").read_bytes()).hexdigest()
+    (data / "manifest.json").write_text(json.dumps({"heldout": {"test_ur": {"sha256": "0" * 64}}}))
+    with pytest.raises(SystemExit, match="does not match manifest"):
+        perplexity.main(["--models", f"tiny={tiny}", "--data-dir", str(data), "--out-dir", str(tmp_path / "bad"),
+                         "--seq-len", "16", "--cpu"])
+    (data / "manifest.json").unlink()
     assert perplexity.main(["--models", f"tiny={tiny}", "--data-dir", str(data), "--out-dir", str(out),
                             "--seq-len", "16", "--cpu"]) == {}                # results exist: skipped
+    (data / "heldout" / "test_ur.bin").unlink()                                 # English only: no Urdu stream needed
+    en = perplexity.main(["--models", f"tiny={tiny}", "--data-dir", str(data), "--out-dir", str(tmp_path / "en"),
+                          "--seq-len", "16", "--cpu", "--langs", "en"])
+    assert set(en["tiny"]["languages"]) == {"en"} and en["tiny"]["languages"]["en"]["loss"] == pytest.approx(
+        saved["languages"]["en"]["loss"])
 
 
 # ------------------------------------------------------------------ generate
@@ -249,7 +275,8 @@ def test_pointwise_run_resume_and_summary(tmp_path: Path, prompts_file: Path) ->
     write_gens(tmp_path / "gen", "m2", {})
     fake = FakeJudge()
     counts = run(tmp_path, prompts_file, fake, "--mode", "pointwise", "--models", "m1", "m2")
-    assert counts == {"total": 24, "skipped": 0, "judged": 23, "empty": 1, "unparsed": 0, "out_of_memory": 0}
+    assert counts == {"total": 24, "skipped": 0, "reused": 0, "judged": 23, "empty": 1, "unparsed": 0,
+                      "out_of_memory": 0}
     assert len(fake.calls) == 23                                                # the empty answer is not sent
     for call in fake.calls:                                                     # blind: no model name outside the answer
         rest = re.sub(r"\[Assistant's answer\].*?\[End of assistant's answer\]", "", call, flags=re.S)
@@ -275,6 +302,57 @@ def test_regenerated_answers_replace_old_judgments(tmp_path: Path, prompts_file:
     assert counts["judged"] == 12                                               # new answers, new keys
     res = summarize(tmp_path)["pointwise"]["m"]["all"]
     assert res["n"] == 12 and res["overall"] == 5.0                             # only the newest judgment counts
+
+
+def test_a_reply_judged_for_another_model_gets_the_same_verdict(tmp_path: Path, prompts_file: Path) -> None:
+    ids = [p["id"] for p in prompt_rows()]
+    shared = {ids[0]: "", ids[1]: "a good answer", ids[2]: "same words"}
+    write_gens(tmp_path / "gen", "m1", shared)
+    run(tmp_path, prompts_file, FakeJudge(), "--mode", "pointwise", "--models", "m1")
+    write_gens(tmp_path / "gen", "m2", shared)                         # a later model says the same on three prompts
+    fake = FakeJudge()
+    counts = run(tmp_path, prompts_file, fake, "--mode", "pointwise", "--models", "m1", "m2")
+    assert (counts["skipped"], counts["reused"], counts["judged"]) == (12, 3, 9) and len(fake.calls) == 9
+    lines = [json.loads(x) for x in (tmp_path / "judge" / "pointwise.jsonl").read_text().splitlines()]
+    copies = [r for r in lines if r.get("reused_from")]
+    assert sorted(r["id"] for r in copies) == sorted(shared)
+    assert all(r["models"] == ["m2"] and r["reused_from"]["models"] == ["m1"] for r in copies)
+    res = summarize(tmp_path)["pointwise"]
+    assert res["m2"]["all"]["n"] == 12 and res["m2"]["all"]["empty"] == 1   # skipped, they would be missing
+    assert res["m2"]["all"]["overall"] == res["m1"]["all"]["overall"] == pytest.approx(26 / 12, abs=1e-4)
+    again = FakeJudge()
+    counts = run(tmp_path, prompts_file, again, "--mode", "pointwise", "--models", "m1", "m2")
+    assert counts["skipped"] == 24 and counts["reused"] == 0 and again.calls == []
+
+
+def test_the_judge_model_loads_only_when_something_is_left_to_ask(tmp_path: Path, prompts_file: Path,
+                                                                   monkeypatch: pytest.MonkeyPatch) -> None:
+    write_gens(tmp_path / "gen", "m", {})
+    run(tmp_path, prompts_file, FakeJudge(), "--mode", "pointwise", "--models", "m")
+    loads: list[str] = []
+
+    class Judge(FakeJudge):
+        def __init__(self, *args) -> None:
+            super().__init__()
+            loads.append(args[0])
+
+    monkeypatch.setattr(judge, "TransformersJudge", Judge)
+    assert run(tmp_path, prompts_file, None, "--mode", "pointwise", "--models", "m")["skipped"] == 12
+    assert loads == []                                                          # all judged: no model loaded
+    write_gens(tmp_path / "gen", "n", {})
+    assert run(tmp_path, prompts_file, None, "--mode", "pointwise", "--models", "n")["judged"] == 12
+    assert loads == [judge.JUDGE_MODEL]                                         # loaded once, on the first chunk
+
+
+def test_a_pair_asked_both_ways_round_keeps_both(tmp_path: Path, prompts_file: Path) -> None:
+    write_gens(tmp_path / "gen", "x", {p["id"]: "good" for p in prompt_rows()})
+    write_gens(tmp_path / "gen", "y", {})
+    run(tmp_path, prompts_file, FakeJudge(), "--mode", "pairwise", "--pairs", "x:y")
+    fake = FakeJudge()
+    counts = run(tmp_path, prompts_file, fake, "--mode", "pairwise", "--pairs", "y:x")
+    assert counts["reused"] == 24 and fake.calls == []                       # the same judge prompts, judged already
+    res = summarize(tmp_path)["pairwise"]
+    assert res["x vs y"]["cells"]["all"]["wins"] == 12 and res["y vs x"]["cells"]["all"]["losses"] == 12
 
 
 def test_pairwise_both_orders(tmp_path: Path, prompts_file: Path) -> None:
@@ -383,6 +461,20 @@ def test_judgments_out_of_memory_are_recorded_and_retried(tmp_path: Path, prompt
     assert res["unparsed"] == 0 and res["n"] == 12 and res["overall"] == 5.0
 
 
+def test_a_reply_that_does_not_parse_is_final(tmp_path: Path, prompts_file: Path) -> None:
+    write_gens(tmp_path / "gen", "m", {})
+
+    def misspelled(prompts):                    # a judge format failure seen in the real runs
+        return ["Rationale: r\nAccuracy: 3\nFluency: 3\nInstructions: 3\nHallination: no"] * len(prompts)
+
+    counts = run(tmp_path, prompts_file, misspelled, "--mode", "pointwise", "--models", "m")
+    assert counts["judged"] == 12 and counts["unparsed"] == 12
+    again = FakeJudge()
+    counts = run(tmp_path, prompts_file, again, "--mode", "pointwise", "--models", "m")
+    assert counts["skipped"] == 12 and again.calls == []                       # greedy: the same reply again
+    assert summarize(tmp_path)["pointwise"]["m"]["all"]["unparsed"] == 12
+
+
 def test_sign_test_and_bootstrap() -> None:
     assert judge.sign_test(0, 0) is None and judge.sign_test(5, 5) == 1.0
     assert judge.sign_test(10, 0) == pytest.approx(2 / 1024)
@@ -396,3 +488,24 @@ def test_transformers_judge_runs_a_chat_model(tiny: Path) -> None:
     assert len(out) == 3 and all(isinstance(x, str) for x in out)
     with pytest.raises(SystemExit, match="CUDA"):
         judge.TransformersJudge(str(tiny), None, quant="4bit", cpu=True)
+
+
+def test_judge_cells_split_the_factual_questions_from_the_rest() -> None:
+    """Mix v5 teaches the nine facts of the factual questions, so scores are also given without those prompts."""
+    factual = judge.factual_ids()
+    prompts = judge.read_jsonl(judge.PROMPTS_FILE)
+    assert len(factual) == 18 and all(i.startswith("qa-") for i in factual)
+    assert sum(p["lang"] == "ur" for p in prompts if p["id"] in factual) == 9
+    assert len({p["source"]["pair"] for p in prompts if p["id"] in factual}) == 9
+    one = next(p for p in prompts if p["id"] in factual and p["lang"] == "ur")
+    assert judge.cell_keys(one) == ["all", "qa", "ur", "qa/ur", "factual", "factual/ur"]
+    other = next(p for p in prompts if p["task"] == "summarization" and p["lang"] == "en")
+    assert judge.cell_keys(other) == ["all", "summarization", "en", "summarization/en", "other", "other/en"]
+    explanatory = next(p for p in prompts if p["task"] == "qa" and p["id"] not in factual)
+    assert "other" in judge.cell_keys(explanatory)
+    recs = [{"mode": "pointwise", "models": ["m"], "id": p["id"], "task": p["task"], "lang": p["lang"],
+             "parsed": {"accuracy": 5 if p["id"] in factual else 2, "fluency": 3, "instructions": 3, "hallucination": False,
+                        "overall": (5 + 6) / 3 if p["id"] in factual else (2 + 6) / 3}} for p in prompts]
+    cells = judge.summarize_pointwise(recs)["m"]
+    assert (cells["all"]["n"], cells["factual"]["n"], cells["other"]["n"], cells["other/ur"]["n"]) == (72, 18, 54, 27)
+    assert cells["factual"]["accuracy"] == 5 and cells["other"]["accuracy"] == 2 and 2 < cells["all"]["accuracy"] < 5

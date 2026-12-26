@@ -1,0 +1,112 @@
+{
+  "dataset": "HuggingFaceFW/fineweb",
+  "config": "sample-10BT",
+  "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+  "licence": "ODC-By 1.0 (and Common Crawl terms of use)",
+  "filters": {
+    "min_language_score": 0.85,
+    "min_words": 50,
+    "max_chars": 100000
+  },
+  "targets_bytes": {
+    "train": 300000000,
+    "val": 5000000,
+    "test": 5000000
+  },
+  "split_weights_bytes": {
+    "train": 100000000,
+    "val": 5000000,
+    "test": 5000000
+  },
+  "split_rule": "blake2b-64(FineWeb id) / 2^64 in [0, 1): test, val, train in proportion to the split weights",
+  "read_order": "one row group from each sample/10BT file in turn; within a file row groups k*97 mod n",
+  "seen": 114246,
+  "rejected": {
+    "language_score": 10326,
+    "too_short": 302,
+    "replacement_char": 77,
+    "arabic_script": 54,
+    "too_long": 35
+  },
+  "exact_duplicates": 1,
+  "skipped_part_full": 6233,
+  "parts": {
+    "train": {
+      "docs": 94103,
+      "bytes": 300002832,
+      "words": 50318067,
+      "chars": 298080313
+    },
+    "val": {
+      "docs": 1566,
+      "bytes": 5000280,
+      "words": 840924,
+      "chars": 4968142
+    },
+    "test": {
+      "docs": 1549,
+      "bytes": 5000885,
+      "words": 837261,
+      "chars": 4967797
+    }
+  },
+  "complete": true,
+  "dumps": 95,
+  "top_dumps": {
+    "CC-MAIN-2020-40": 1841,
+    "CC-MAIN-2023-14": 1703,
+    "CC-MAIN-2021-31": 1634,
+    "CC-MAIN-2018-30": 1588,
+    "CC-MAIN-2022-21": 1564,
+    "CC-MAIN-2023-23": 1534,
+    "CC-MAIN-2021-04": 1530,
+    "CC-MAIN-2022-05": 1523,
+    "CC-MAIN-2023-06": 1492,
+    "CC-MAIN-2022-27": 1482
+  },
+  "seconds": 1812.8,
+  "files": {
+    "train": {
+      "file": "train.jsonl",
+      "sha256": "ddb44fe96e1720f5d72a23c0af2a2c397828735152186b8538806bddb5e5ea6e"
+    },
+    "val": {
+      "file": "val.jsonl",
+      "sha256": "1960719a8807faefb5a352fc820df975066974dc445ae7c681ae0a5817745b09"
+    },
+    "test": {
+      "file": "test.jsonl",
+      "sha256": "520a395b82afdef39eedc15daf8296ee566e6c1bc78d4629242bfbd52ee0189c"
+    }
+  },
+  "command": "prep/english_replay.py --revision 9bb295ddab0e05d785b879661af7260fed5140fc --train-mb 300 --split-mb 100 5 5 --out-dir data/english-cpt2 --summary results/english_replay_cpt2.json",
+  "created_utc": "2026-12-21T15:08:08Z",
+  "qwen_tokenizer": {
+    "tokenizer": {
+      "name": "Qwen/Qwen2.5-0.5B",
+      "vocab_size": 151665,
+      "revision": null
+    },
+    "sample": "val.jsonl, all of it",
+    "english": {
+      "docs": 1566,
+      "bytes": 5000280,
+      "chars": 4968142,
+      "words": 840924,
+      "tokens": 1093091,
+      "bytes_per_token": 4.5744,
+      "chars_per_token": 4.545,
+      "tokens_per_word": 1.2999,
+      "partial_char_token_share": 0.0001,
+      "distinct_tokens": 42178,
+      "doc_tokens": {
+        "mean": 698.0,
+        "median": 446,
+        "p90": 1376,
+        "p99": 4401,
+        "max": 17079
+      },
+      "share_docs_over_1024_tokens": 0.1903
+    }
+  }
+}

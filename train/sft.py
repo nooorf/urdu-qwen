@@ -159,6 +159,9 @@ def check_data(data_dir: Path) -> dict[str, Any]:
     if not meta.get("final"):
         raise SystemExit(f"{meta_path}: not a final build (test builds skip decontamination); rebuild without "
                          "--allow-no-eval / --allow-missing-heldout")
+    if skipped := meta.get("decontamination", {}).get("heldout", {}).get("skipped"):
+        log.warning("%s: built without the held-out check against %s (%s)", meta_path, ", ".join(skipped["files"]),
+                    skipped["reason"])
     return {"sha256": files, "meta": {k: meta.get(k) for k in ("created_utc", "totals", "decontamination")}}
 
 

@@ -9,12 +9,14 @@ every token after the first of a block is predicted from the block before it, as
 Qwen's tokenizer, so per-token perplexities compare directly.
 
 Writes <out-dir>/<model>.json: per language the tokens scored, mean loss (nats per token) and perplexity, with the
-model's spec, the data's sha256 (from the Step 3 manifest), precision, versions and GPU.
+model's spec, the sha256 of the stream scored (checked against the Step 3 manifest if present), precision, versions and GPU. --langs scores only some
+languages (on the VM the Urdu stream cannot be rebuilt: A1 test.txt is not there); the file then holds only those.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import logging
 import math
@@ -27,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from eval.models import device, load, resolve, run_info  # noqa: E402
+from eval.models import DTYPES, device, load, resolve, run_info  # noqa: E402
 
 log = logging.getLogger("perplexity")
 LANGS = ("ur", "en")
@@ -39,20 +41,28 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--runs-dir", type=Path, default=ROOT / "runs", help="where trained runs are (<name>/merged)")
     p.add_argument("--data-dir", type=Path, default=ROOT / "data" / "cpt", help="Step 3 output (heldout/, manifest.json)")
     p.add_argument("--split", choices=["test", "val"], default="test")
+    p.add_argument("--langs", nargs="+", choices=LANGS, default=list(LANGS), help="the languages to score")
     p.add_argument("--seq-len", type=int, default=1024)
     p.add_argument("--batch-size", type=int, default=4, help="blocks per forward pass (logits are 0.6 GB per block in fp32)")
     p.add_argument("--max-blocks", type=int, help="first N blocks of each stream only (smoke tests)")
     p.add_argument("--out-dir", type=Path, default=ROOT / "results" / "ppl")
     p.add_argument("--overwrite", action="store_true", help="recompute a model whose results file exists")
     p.add_argument("--cpu", action="store_true")
+    p.add_argument("--dtype", choices=DTYPES, default="auto",
+                   help="auto: bf16 on GPUs with native bf16, else fp32 (session5 ran fp32 on the T4)")
     return p.parse_args(argv)
 
 
-def stream_sha256(data_dir: Path, key: str) -> str | None:
+def stream_sha256(data_dir: Path, key: str) -> str:
+    """sha256 of the stream as scored, checked against the Step 3 manifest when there is one (on the VM the English
+    streams were rebuilt without the manifest; their sha256 matches results/cpt_data.json)."""
+    digest = hashlib.sha256((data_dir / "heldout" / f"{key}.bin").read_bytes()).hexdigest()
     path = data_dir / "manifest.json"
-    if not path.exists():
-        return None
-    return json.loads(path.read_text(encoding="utf-8")).get("heldout", {}).get(key, {}).get("sha256")
+    if path.exists():
+        expected = json.loads(path.read_text(encoding="utf-8")).get("heldout", {}).get(key, {}).get("sha256")
+        if expected and expected != digest:
+            raise SystemExit(f"{data_dir}/heldout/{key}.bin: sha256 {digest[:12]} does not match manifest.json ({expected[:12]})")
+    return digest
 
 
 def score_stream(model: Any, path: Path, seq_len: int, batch_size: int, max_blocks: int | None,
@@ -86,10 +96,10 @@ def main(argv: list[str] | None = None) -> dict[str, Any]:
         if out.exists() and not args.overwrite:
             log.info("%s exists; skipping %s (--overwrite to recompute)", out, spec.name)
             continue
-        model, _ = load(spec, args.cpu)
+        model, _ = load(spec, args.cpu, args.dtype)
         record: dict[str, Any] = {"model": run_info(spec, model), "split": args.split, "seq_len": args.seq_len,
                                   "max_blocks": args.max_blocks, "languages": {}}
-        for lang in LANGS:
+        for lang in args.langs:
             key = f"{args.split}_{lang}"
             t0 = time.perf_counter()
             r = score_stream(model, args.data_dir / "heldout" / f"{key}.bin", args.seq_len, args.batch_size,

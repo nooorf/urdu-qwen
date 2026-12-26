@@ -1,0 +1,407 @@
+{
+  "step": 6,
+  "final": true,
+  "mix": {
+    "name": "v1",
+    "quotas": {
+      "aya_ur": null,
+      "urdu_instruct": 9000,
+      "bactrian_ur": 8000,
+      "xlsum_ur": 2500,
+      "dolly": 7000,
+      "magpie_ultra": 8000,
+      "smol_summarize": 3000,
+      "everyday": null
+    },
+    "grounded": [],
+    "common_share": 0.01,
+    "eval_facts": false,
+    "task_caps": {}
+  },
+  "filters": {
+    "urdu_min": 0.5,
+    "english_max": 0.1,
+    "max_tokens": 1024
+  },
+  "val_share": 0.025,
+  "tokenizer": {
+    "name": "Qwen/Qwen2.5-0.5B",
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "count": "chat template with its default system prompt"
+  },
+  "sources": {
+    "aya_ur": {
+      "repo": "CohereLabs/aya_dataset",
+      "revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+      "files": [
+        "data/train-00000-of-00001.parquet"
+      ],
+      "license": "Apache-2.0",
+      "made_by": "written by human annotators (Aya community), Urdu rows only",
+      "group": "ur",
+      "quota": null,
+      "examined": 654,
+      "rejected": {
+        "too_long": 142,
+        "duplicate": 84,
+        "wrong_language": 60,
+        "ai_boilerplate": 2
+      },
+      "kept": {
+        "train": 354,
+        "val": 12
+      },
+      "tokens": {
+        "total": 161514,
+        "mean": 441.3,
+        "p50": 401,
+        "p90": 767,
+        "max": 999
+      },
+      "tasks": {
+        "open": 366
+      },
+      "langs": {
+        "ur": 366
+      }
+    },
+    "urdu_instruct": {
+      "repo": "large-traversaal/urdu-instruct",
+      "revision": "ef3bd1c37d13702335f57801d459f8c3818152c7",
+      "files": [
+        "data/train-00000-of-00001.parquet"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "made_by": "GPT-4o, self-instruct from Urdu seed tasks (Alif project); 7 task types incl. translation",
+      "group": "ur",
+      "quota": 9000,
+      "examined": 9040,
+      "rejected": {
+        "wrong_language": 39,
+        "eval_overlap": 1
+      },
+      "kept": {
+        "train": 8777,
+        "val": 223
+      },
+      "tokens": {
+        "total": 1079882,
+        "mean": 120.0,
+        "p50": 113,
+        "p90": 184,
+        "max": 346
+      },
+      "tasks": {
+        "translation": 1761,
+        "reasoning": 1675,
+        "ethics": 1599,
+        "qa": 1420,
+        "generation": 1024,
+        "classification": 816,
+        "sentiment": 705
+      },
+      "langs": {
+        "ur": 7784,
+        "en": 1216
+      }
+    },
+    "bactrian_ur": {
+      "repo": "MBZUAI/Bactrian-X",
+      "revision": "3698480a001cb3f62c61c314d4acb181eb31e983",
+      "files": [
+        "data/ur.json.gz"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "made_by": "Alpaca + Dolly prompts machine-translated to Urdu (Google Translate), answered by gpt-3.5-turbo",
+      "group": "ur",
+      "quota": 8000,
+      "examined": 9127,
+      "rejected": {
+        "wrong_language": 716,
+        "too_long": 379,
+        "ai_boilerplate": 23,
+        "duplicate": 8,
+        "replacement_char": 1
+      },
+      "kept": {
+        "train": 7783,
+        "val": 217
+      },
+      "tokens": {
+        "total": 2786825,
+        "mean": 348.4,
+        "p50": 278,
+        "p90": 736,
+        "max": 1024
+      },
+      "tasks": {
+        "general": 8000
+      },
+      "langs": {
+        "ur": 7989,
+        "en": 11
+      }
+    },
+    "xlsum_ur": {
+      "repo": "csebuetnlp/xlsum",
+      "revision": "30fece425f9a3866e04321773ca7a80056d55ca6",
+      "files": [
+        "data/urdu_XLSum_v2.0.tar.bz2"
+      ],
+      "license": "CC-BY-NC-SA-4.0",
+      "made_by": "BBC Urdu articles with their professional summaries (train split), in our Urdu instruction templates",
+      "group": "ur",
+      "quota": 2500,
+      "examined": 9406,
+      "rejected": {
+        "too_long": 6864,
+        "heldout_overlap": 40,
+        "wrong_language": 1,
+        "eval_overlap": 1
+      },
+      "kept": {
+        "train": 2451,
+        "val": 49
+      },
+      "tokens": {
+        "total": 1952405,
+        "mean": 781.0,
+        "p50": 808,
+        "p90": 977,
+        "max": 1024
+      },
+      "tasks": {
+        "summarization": 2500
+      },
+      "langs": {
+        "ur": 2500
+      }
+    },
+    "dolly": {
+      "repo": "databricks/databricks-dolly-15k",
+      "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+      "files": [
+        "databricks-dolly-15k.jsonl"
+      ],
+      "license": "CC-BY-SA-3.0",
+      "made_by": "written by Databricks employees; QA, closed QA, extraction, summarization, brainstorming",
+      "group": "en",
+      "quota": 7000,
+      "examined": 7145,
+      "rejected": {
+        "too_long": 84,
+        "duplicate": 56,
+        "ai_boilerplate": 4,
+        "wrong_language": 1
+      },
+      "kept": {
+        "train": 6819,
+        "val": 181
+      },
+      "tokens": {
+        "total": 1220539,
+        "mean": 174.4,
+        "p50": 121,
+        "p90": 373,
+        "max": 1021
+      },
+      "tasks": {
+        "open_qa": 1785,
+        "general_qa": 1022,
+        "classification": 992,
+        "brainstorming": 854,
+        "closed_qa": 813,
+        "information_extraction": 662,
+        "summarization": 543,
+        "creative_writing": 329
+      },
+      "langs": {
+        "en": 7000
+      }
+    },
+    "magpie_ultra": {
+      "repo": "HuggingFaceTB/smoltalk",
+      "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+      "files": [
+        "data/smol-magpie-ultra/train-00000-of-00006.parquet"
+      ],
+      "license": "Apache-2.0",
+      "made_by": "Llama-3.1-405B-Instruct (Magpie), first exchange only, quality good or excellent; shard 1 of 6",
+      "group": "en",
+      "quota": 8000,
+      "examined": 11947,
+      "rejected": {
+        "low_quality": 3536,
+        "duplicate": 248,
+        "too_long": 159,
+        "ai_boilerplate": 4
+      },
+      "kept": {
+        "train": 7798,
+        "val": 202
+      },
+      "tokens": {
+        "total": 3751783,
+        "mean": 469.0,
+        "p50": 456,
+        "p90": 672,
+        "max": 1023
+      },
+      "tasks": {
+        "coding": 1417,
+        "math": 1296,
+        "data-analysis": 991,
+        "creative-writing": 767,
+        "editing": 725,
+        "role-playing": 706,
+        "reasoning": 698,
+        "planning": 478,
+        "brainstorming": 418,
+        "advice-seeking": 363,
+        "information-seeking": 141
+      },
+      "langs": {
+        "en": 8000
+      }
+    },
+    "smol_summarize": {
+      "repo": "HuggingFaceTB/smoltalk",
+      "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+      "files": [
+        "data/smol-summarize/train-00000-of-00001.parquet"
+      ],
+      "license": "Apache-2.0",
+      "made_by": "synthetic email and news summarization (SmolTalk); system instruction folded into the user turn",
+      "group": "en",
+      "quota": 3000,
+      "examined": 3587,
+      "rejected": {
+        "too_long": 586,
+        "control_char": 1
+      },
+      "kept": {
+        "train": 2927,
+        "val": 73
+      },
+      "tokens": {
+        "total": 950493,
+        "mean": 316.8,
+        "p50": 251,
+        "p90": 647,
+        "max": 1024
+      },
+      "tasks": {
+        "summarization": 3000
+      },
+      "langs": {
+        "en": 3000
+      }
+    },
+    "everyday": {
+      "repo": "HuggingFaceTB/smoltalk",
+      "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+      "files": [
+        "data/everyday-conversations/train-00000-of-00001.parquet"
+      ],
+      "license": "Apache-2.0",
+      "made_by": "short synthetic multi-turn everyday conversations (SmolTalk): the multi-turn examples",
+      "group": "en",
+      "quota": null,
+      "examined": 2260,
+      "rejected": {
+        "duplicate": 1
+      },
+      "kept": {
+        "train": 2197,
+        "val": 62
+      },
+      "tokens": {
+        "total": 450156,
+        "mean": 199.3,
+        "p50": 201,
+        "p90": 245,
+        "max": 320
+      },
+      "tasks": {
+        "conversation": 2259
+      },
+      "langs": {
+        "en": 2259
+      }
+    }
+  },
+  "totals": {
+    "train": {
+      "examples": 39106,
+      "tokens": 12054895,
+      "by_lang": {
+        "ur": {
+          "examples": 18182,
+          "tokens": 5756797
+        },
+        "en": {
+          "examples": 20924,
+          "tokens": 6298098
+        }
+      },
+      "urdu_share_examples": 0.4649,
+      "urdu_share_tokens": 0.4775,
+      "multi_turn": 2197
+    },
+    "val": {
+      "examples": 1019,
+      "tokens": 298702,
+      "by_lang": {
+        "ur": {
+          "examples": 457,
+          "tokens": 138503
+        },
+        "en": {
+          "examples": 562,
+          "tokens": 160199
+        }
+      },
+      "urdu_share_examples": 0.4485,
+      "urdu_share_tokens": 0.4637,
+      "multi_turn": 62
+    }
+  },
+  "decontamination": {
+    "eval": {
+      "file": "eval/prompts.jsonl",
+      "sha256": "4b6d3214e38efbfe4778211c4cc2f870321784e13ae63913530df53ea7578efc",
+      "n": 13,
+      "keep_mod": 1,
+      "texts": 144,
+      "ngrams": 6918,
+      "short_texts": 24
+    },
+    "heldout": {
+      "files": [
+        "a1/val.txt",
+        "a1/test.txt",
+        "english/val.jsonl",
+        "english/test.jsonl"
+      ],
+      "missing": [],
+      "skipped": null,
+      "n": 13,
+      "keep_mod": 4,
+      "texts": 22001,
+      "ngrams": 1087997,
+      "short_texts": 5164
+    }
+  },
+  "files": {
+    "train.jsonl": {
+      "file": "train.jsonl",
+      "sha256": "5a0f92de2164f94563faded90d8b4ba4f06abc00f1591e5d20739604c99f70a0"
+    },
+    "val.jsonl": {
+      "file": "val.jsonl",
+      "sha256": "986a3f084972e52867ec6395d30b7497e67d8d2df588e83d62baf3453bcb5589"
+    }
+  },
+  "command": "prep/build_sft_data.py --mix v1 --out-dir data/sft-v1-rebuilt --summary results/sft_data_v1_rebuilt.json",
+  "created_utc": "2026-12-21T16:08:34Z"
+}

@@ -24,8 +24,10 @@ of memory is split in two down to one prompt, and a prompt that does not fit alo
 error "out of memory" and no verdict, so the summary counts it unparsed and the next run tries it again.
 
 Resumable: each judgment is keyed by a hash of the judge, the prompt version and the full judge prompt, and a run
-skips keys already in --out-dir, so a dead session continues where it stopped, and new models add only their own
-judgments. Writes <out-dir>/<mode>[.shard<i>of<n>].jsonl, one judgment per line with the judge's raw reply.
+skips the units that already have a verdict in --out-dir, so a dead session continues where it stopped, and new
+models add only their own judgments. The key holds no model name, so a model whose reply to a prompt is the same as
+one already judged gets a copy of that verdict, marked reused_from, without a judge call (run_units). Writes
+<out-dir>/<mode>[.shard<i>of<n>].jsonl, one judgment per line with the judge's raw reply.
 """
 
 from __future__ import annotations
@@ -43,6 +45,7 @@ import sys
 import time
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -52,6 +55,7 @@ if str(ROOT) not in sys.path:
 
 log = logging.getLogger("judge")
 
+PROMPTS_FILE = ROOT / "eval" / "prompts.jsonl"
 JUDGE_MODEL = "google/gemma-4-12B-it"
 JUDGE_REVISION = "43c9d014b231474fa7212dbb48a762566c2b255d"
 PROMPT_VERSION = "v1"
@@ -261,11 +265,31 @@ def shard_of(units: list[Unit], shard: tuple[int, int]) -> list[Unit]:
     return units[i::n]
 
 
-def done_keys(out_dir: Path, mode: str) -> set[str]:
-    keys = set()
+def verdict(rec: dict[str, Any]) -> Any:
+    """A record's verdict, parsed again from its stored reply, so a parser fix applies to judgments already made;
+    records with no reply (empty answers, out of memory) keep theirs."""
+    if not rec.get("raw"):
+        return rec.get("parsed")
+    return parse_pointwise(rec["raw"]) if rec["mode"] == "pointwise" else parse_pairwise(rec["raw"])
+
+
+def slot_of(models: Sequence[str], pair: Sequence[str] | None, item_id: str) -> tuple[Any, ...]:
+    """Where a judgment counts: the model (pointwise) or the order shown and the pair as asked for (pairwise),
+    and the prompt."""
+    return (tuple(models), tuple(pair or ()), item_id)
+
+
+def answered_records(out_dir: Path, mode: str) -> dict[str, list[dict[str, Any]]]:
+    """The records in out_dir's `mode` files that are final, by key: the judge's reply is stored, parsed or not, or
+    the answer was empty. A reply the parser cannot read stays unparsed (a judge format failure, decisions Step 9):
+    greedy decoding would give the same reply again. Only a prompt that ran out of memory has no reply and is
+    judged again."""
+    by_key: dict[str, list[dict[str, Any]]] = {}
     for path in sorted(out_dir.glob(f"{mode}*.jsonl")):
-        keys.update(r["key"] for r in read_jsonl(path) if r.get("parsed") is not None or r.get("empty"))
-    return keys
+        for r in read_jsonl(path):
+            if r.get("raw") is not None:
+                by_key.setdefault(r["key"], []).append(r)
+    return by_key
 
 
 # ---------------------------------------------------------------- the judge model
@@ -375,24 +399,63 @@ def free_cuda_cache() -> None:
 
 # ---------------------------------------------------------------- run
 
+def new_record(u: Unit, key: str, judge: str) -> dict[str, Any]:
+    rec = {"key": key, "mode": u.mode, "prompt_version": PROMPT_VERSION, "judge": judge, "id": u.item["id"],
+           "task": u.item["task"], "lang": u.item["lang"], "models": list(u.models), "time": time.time()}
+    if u.pair:
+        rec["pair"] = list(u.pair)
+    return rec
+
+
+def append_records(out_path: Path, records: list[dict[str, Any]]) -> None:
+    with open(out_path, "a", encoding="utf-8") as f:
+        for rec in records:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
 def run_units(units: list[Unit], backend: Callable[[Sequence[str]], list[str | None]], judge: str, out_path: Path,
-              done: set[str], chunk: int = 16) -> dict[str, int]:
-    """Judges the units not in `done`, appending each chunk's records to out_path as soon as it is ready."""
-    todo = [u for u in units if unit_key(u, judge) not in done]
-    counts = {"total": len(units), "skipped": len(units) - len(todo), "judged": 0, "empty": 0, "unparsed": 0,
+              done: dict[str, list[dict[str, Any]]], chunk: int = 16) -> dict[str, int]:
+    """Judges the units not judged yet, appending each chunk's records to out_path as soon as it is ready.
+
+    `done` holds the final records, by key (answered_records). A key covers the judge and the judge prompt, which
+    shows the answers but no model names, so models (or pairs) that gave the same reply to a prompt share it. A
+    unit with a record under its key in its own slot (slot_of) is skipped. One whose key has records only in other
+    slots gets a copy of one (parsed first, then newest, as latest picks), marked reused_from, and the judge is not
+    asked: it would see the same prompt.
+    (Skipping those instead would leave the model with no judgment for that prompt.)"""
+    counts = {"total": len(units), "skipped": 0, "reused": 0, "judged": 0, "empty": 0, "unparsed": 0,
               "out_of_memory": 0}
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    todo: list[Unit] = []
+    reused: list[dict[str, Any]] = []
+    for u in units:
+        key = unit_key(u, judge)
+        have = done.get(key, [])
+        here = slot_of(u.models, u.pair, u.item["id"])
+        if any(slot_of(r["models"], r.get("pair"), r["id"]) == here for r in have):
+            counts["skipped"] += 1
+        elif have:
+            src = max(have, key=lambda r: (verdict(r) is not None, r.get("time", 0.0)))
+            rec = new_record(u, key, judge)
+            rec.update(raw=src["raw"], parsed=verdict(src),
+                       reused_from={k: src[k] for k in ("models", "pair", "id", "time") if k in src})
+            if src.get("empty"):
+                rec["empty"] = True
+            reused.append(rec)
+        else:
+            todo.append(u)
+    if reused:
+        append_records(out_path, reused)
+        counts["reused"] = len(reused)
+        log.info("%d judgments reused: the same judge prompt was judged for another model, pair or prompt id",
+                 len(reused))
     t0 = time.perf_counter()
     for start in range(0, len(todo), chunk):
         part = todo[start:start + chunk]
         records: list[dict[str, Any]] = []
         to_ask = []
         for u in part:
-            rec = {"key": unit_key(u, judge), "mode": u.mode, "prompt_version": PROMPT_VERSION, "judge": judge,
-                   "id": u.item["id"], "task": u.item["task"], "lang": u.item["lang"], "models": list(u.models),
-                   "time": time.time()}
-            if u.pair:
-                rec["pair"] = list(u.pair)
+            rec = new_record(u, unit_key(u, judge), judge)
             if u.mode == "pointwise" and not u.answers[0].strip():
                 rec.update(empty=True, raw="", parsed={**{c: 1 for c in CRITERIA}, "hallucination": False,
                                                        "overall": 1.0})
@@ -410,9 +473,7 @@ def run_units(units: list[Unit], backend: Callable[[Sequence[str]], list[str | N
             rec["parsed"] = parse_pointwise(raw) if u.mode == "pointwise" else parse_pairwise(raw)
             counts["judged"] += 1
             counts["unparsed"] += rec["parsed"] is None
-        with open(out_path, "a", encoding="utf-8") as f:
-            for rec in records:
-                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        append_records(out_path, records)
         log.info("%d/%d judged (%.0f s); %d unparsed, %d out of memory so far", min(start + chunk, len(todo)),
                  len(todo), time.perf_counter() - t0, counts["unparsed"], counts["out_of_memory"])
     return counts
@@ -451,11 +512,18 @@ def cmd_run(args: argparse.Namespace, backend: Callable[[Sequence[str]], list[st
     if backend is None:
         # before CUDA starts: lets the allocator grow segments instead of failing on fragmentation
         os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
-        backend = TransformersJudge(args.judge_model, args.judge_revision, args.quant, args.compute,
-                                    args.max_new_tokens, args.batch_size, args.cpu)
+        loaded: list[TransformersJudge] = []
+
+        def load_on_first_call(prompts: Sequence[str]) -> list[str | None]:   # a run with nothing to ask loads nothing
+            if not loaded:
+                loaded.append(TransformersJudge(args.judge_model, args.judge_revision, args.quant, args.compute,
+                                                args.max_new_tokens, args.batch_size, args.cpu))
+            return loaded[0](prompts)
+
+        backend = load_on_first_call
     suffix = f".shard{i}of{n}" if n > 1 else ""
     counts = run_units(units, backend, judge, args.out_dir / f"{args.mode}{suffix}.jsonl",
-                       done_keys(args.out_dir, args.mode))
+                       answered_records(args.out_dir, args.mode))
     log.info("%s: %s", args.mode, counts)
     return counts
 
@@ -480,8 +548,19 @@ def sign_test(wins: int, losses: int) -> float | None:
     return min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n)
 
 
+@lru_cache(maxsize=None)
+def factual_ids(prompts: Path = PROMPTS_FILE) -> frozenset[str]:
+    """The ids of the evaluation's factual questions (source.kind "factual": nine facts, each asked in both
+    languages)."""
+    return frozenset(item["id"] for item in read_jsonl(prompts) if item.get("source", {}).get("kind") == "factual")
+
+
 def cell_keys(rec: dict[str, Any]) -> list[str]:
-    return ["all", rec["task"], rec["lang"], f"{rec['task']}/{rec['lang']}"]
+    """The cells a judgment counts in: all, its task, its language, both; and "factual" (the factual questions) or
+    "other" (every other prompt), alone and by language. SFT mix v5 teaches the nine facts of the factual questions
+    in other wordings, so its models are also compared on the prompts that no training data answers ("other")."""
+    part = "factual" if rec["id"] in factual_ids() else "other"
+    return ["all", rec["task"], rec["lang"], f"{rec['task']}/{rec['lang']}", part, f"{part}/{rec['lang']}"]
 
 
 def latest(records: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -489,7 +568,7 @@ def latest(records: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
     replies get new judgments under new keys, and their old judgments stay in the files; this drops them."""
     best: dict[tuple[Any, ...], dict[str, Any]] = {}
     for r in records:
-        slot = (r["mode"], tuple(r["models"]), r["id"])
+        slot = (r["mode"], *slot_of(r["models"], r.get("pair"), r["id"]))
         old = best.get(slot)
         rank = (r.get("parsed") is not None, r.get("time", 0.0))
         if old is None or rank >= (old.get("parsed") is not None, old.get("time", 0.0)):
@@ -533,7 +612,7 @@ def summarize_pairwise(records: list[dict[str, Any]]) -> dict[str, Any]:
         cells: dict[str, dict[str, Any]] = {}
         for iid, it in by_item.items():
             v = it["verdicts"]
-            rec = {"task": it["task"], "lang": it["lang"]}
+            rec = {"id": iid, "task": it["task"], "lang": it["lang"]}
             for cell in cell_keys(rec):
                 c = cells.setdefault(cell, {"items": 0, "wins": 0, "ties": 0, "losses": 0, "incomplete": 0,
                                             "orders_agree": 0})
@@ -563,10 +642,8 @@ def load_judgments(out_dir: Path) -> tuple[list[dict[str, Any]], list[dict[str, 
     versions = sorted({r["prompt_version"] for r in point + pair})
     if len(judges) > 1 or len(versions) > 1:
         raise SystemExit(f"{out_dir} mixes judges {judges} or prompt versions {versions}; keep one per folder")
-    for r in point:
-        r["parsed"] = parse_pointwise(r["raw"]) if r.get("raw") else r.get("parsed")
-    for r in pair:
-        r["parsed"] = parse_pairwise(r["raw"]) if r.get("raw") else r.get("parsed")
+    for r in point + pair:
+        r["parsed"] = verdict(r)
     return (latest(point), latest(pair), judges[0] if judges else None, versions[0] if versions else None)
 
 
@@ -574,6 +651,8 @@ def summary(out_dir: Path) -> dict[str, Any]:
     point, pair, judge_id, version = load_judgments(out_dir)
     return {"judge": judge_id, "prompt_version": version,
             "criteria": list(CRITERIA), "scale": "1-5; overall = mean of the three criteria",
+            "cells": "all, task, language, task/language; factual: the factual questions (source.kind in "
+                     f"eval/prompts.jsonl, {len(factual_ids())} prompts); other: every other prompt",
             "pointwise": summarize_pointwise(point), "pairwise": summarize_pairwise(pair)}
 
 
