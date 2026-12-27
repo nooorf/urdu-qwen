@@ -2,6 +2,13 @@
 
 Last updated 2026-12-26. The plan is in [plan.md](plan.md), and the reasons behind each choice are in [decisions.md](decisions.md).
 
+## Update 2026-12-27 (laptop): final model uploaded, report byline
+
+- `runs/cpt2-sft-v5/merged` and the run's small files copied from the VM (`tukl-workstation`, over Tailscale) to the laptop; sha256 matches the VM.
+- `hub/upload_cpt2.py stage`, `check`, `push` from the laptop: [noorfatima4428/qwen2.5-0.5b-urdu-en-chat-cpt2](https://huggingface.co/noorfatima4428/qwen2.5-0.5b-urdu-en-chat-cpt2) is public; the Hub's weights match the evaluated files by sha256. The demo's default now works.
+- Report byline: Noor Fatima, Syed Abdul Ahad (user decision). Rebuilt on the VM: 6 pages (macOS Chrome prints the same HTML to 7, so build the PDF on the VM).
+- Open: the GitHub repo is private; the user gives the instructor access. Report wording (lead with the 3.73 "other" Urdu score; say translation accuracy is about 1/5 for every model) suggested, not decided.
+
 ## Resume here (session 2026-12-25/26, on the VM: basic questions answered wrongly, SFT v5, v5 is the main model)
 
 Set `HF_HOME=~/.cache/huggingface` for every command on the VM. The work of this session and the one before (2026-12-19 to 2026-12-26) went to `main` in one commit on 2026-12-26: the user asked Claude to commit and push it this once (the rule in CLAUDE.md, that the user commits, stands). Nothing was uploaded to the Hub: it still has only the v1 repos.

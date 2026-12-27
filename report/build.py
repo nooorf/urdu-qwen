@@ -32,7 +32,7 @@ log = logging.getLogger("report")
 HERE = ROOT / "report"
 RESULTS = ROOT / "results"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-AUTHORS = "Noor Fatima"
+AUTHORS = "Noor Fatima, Syed Abdul Ahad"
 COURSE = "CS 417 semester project, NUST SEECS"
 
 # The final pipeline: CPT of all weights (cpt2-u75), then SFT on mix v5. MAIN is the final model, DIRECT the same SFT

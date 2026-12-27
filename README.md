@@ -147,7 +147,7 @@ final models is therefore also reported without those 18 prompts (`factual` and 
 
 ## Models and demo
 
-- `noorfatima4428/qwen2.5-0.5b-urdu-en-chat-cpt2`: the final model (`cpt2-sft-v5`: full CPT + SFT v5, merged). It is staged in `runs/hub-cpt2/` and goes up with `hub/upload_cpt2.py push`; until then use the local copy, `runs/cpt2-sft-v5/merged`.
+- [noorfatima4428/qwen2.5-0.5b-urdu-en-chat-cpt2](https://huggingface.co/noorfatima4428/qwen2.5-0.5b-urdu-en-chat-cpt2): the final model (`cpt2-sft-v5`: full CPT + SFT v5, merged)
 - [noorfatima4428/qwen2.5-0.5b-urdu-en-chat](https://huggingface.co/noorfatima4428/qwen2.5-0.5b-urdu-en-chat): the first chat model (v1: LoRA CPT + SFT, merged)
 - [noorfatima4428/qwen2.5-0.5b-urdu-cpt-lora](https://huggingface.co/noorfatima4428/qwen2.5-0.5b-urdu-cpt-lora): the v1 CPT LoRA adapter
 - [noorfatima4428/qwen2.5-0.5b-urdu-en-sft-lora](https://huggingface.co/noorfatima4428/qwen2.5-0.5b-urdu-en-sft-lora): the v1 SFT LoRA adapter
@@ -155,8 +155,8 @@ final models is therefore also reported without those 18 prompts (`factual` and 
 Research use only (see the model cards). The demo is a Gradio chat that runs on a laptop CPU (2-10 s a reply on an M2):
 
 ```bash
-.venv/bin/python demo/app.py --model runs/cpt2-sft-v5/merged    # the local copy; then http://127.0.0.1:7860
-.venv/bin/python demo/app.py                 # the Hub model, once uploaded (downloads 1 GB once)
+.venv/bin/python demo/app.py                 # the final model from the Hub (downloads 1 GB once); then http://127.0.0.1:7860
+.venv/bin/python demo/app.py --model runs/cpt2-sft-v5/merged    # a local copy, offline
 ```
 
 The page has its own look (`demo/style.css`, `demo/ui.js`, `demo/star.svg`): warm black with a marigold accent

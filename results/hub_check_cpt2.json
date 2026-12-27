@@ -2,7 +2,7 @@
   "stage_manifest": {
     "user": "noorfatima4428",
     "run": "cpt2-sft-v5",
-    "git_commit": "8d2b336436fe3c85c007a3b8f1e225dd24e62d30",
+    "git_commit": "2f1782cd9dfb994323965c12263d1c083908774b",
     "repos": {
       "noorfatima4428/qwen2.5-0.5b-urdu-en-chat-cpt2": {
         "README.md": "3555bbb7694795ab20ffa7a7b129dc8db34610d7f453974ed1d0392598a94062",
